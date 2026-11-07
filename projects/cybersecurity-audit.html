@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cybersecurity Audit: Risk-Based Security &amp; Digital Resilience | Cliffable</title>
+    <meta name="description"
+        content="A practical cybersecurity audit case study covering risk assessment, security prioritisation, controlled remediation, verification and digital resilience.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cliffable.com/projects/cybersecurity-audit.html">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../styles.css">
+
+    <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-L41X6NGBMK');
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <div class="logo">
+                <a href="/">
+                    <img src="/assets/logos/cliffable-logo-white-v2.svg" alt="Cliffable logo" height="60">
+                </a>
+            </div>
+
+            <nav class="main-nav">
+                <a href="/projects/">Projects</a>
+                <a href="/engineering-notes/">Engineering Notes</a>
+                <a href="/about.html">About</a>
+                <a href="/contact.html">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Cybersecurity Audit: A Risk-Based Approach to Security and Digital Resilience</h1>
+                <p class="project-date">Completed November 2026</p>
+                <p>
+                    A practical cybersecurity audit applying risk assessment, defence-in-depth principles,
+                    controlled remediation and verification to improve security and recovery readiness.
+                    The project focused on making proportionate, evidence-based security decisions rather
+                    than treating every recommendation as equally urgent.
+                </p>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+
+                <!-- CONTEXT -->
+                <h2>Context</h2>
+                <div class="content-block">
+                    <p>
+                        A series of high-profile cybersecurity incidents and newly disclosed
+                        vulnerabilities in widely used software during October 2026 prompted
+                        me to take a broader look at cybersecurity. These events highlighted
+                        how quickly the threat landscape can change and reinforced the
+                        importance of reviewing security arrangements proactively rather
+                        than waiting for an incident.
+                    </p>
+
+                    <p>
+                        Security is an ongoing process, not a one-time configuration task.
+                        As digital environments grow, access permissions, configurations,
+                        dependencies and recovery arrangements all need periodic review.
+                    </p>
+                    <p>
+                        This was a self-directed, practical security assessment designed to identify and
+                        prioritise risks, evaluate existing controls and strengthen operational resilience.
+                        It was not a penetration test or an independent security certification.
+                    </p>
+                    <p><strong>Key constraints:</strong></p>
+                    <ul>
+                        <li>Prioritise improvements according to risk and potential impact.</li>
+                        <li>Avoid unnecessary disruption to systems and established workflows.</li>
+                        <li>Verify changes rather than assuming a configuration is effective.</li>
+                        <li>Keep sensitive findings, configurations and recovery information private.</li>
+                    </ul>
+                </div>
+
+                <!-- SCOPE -->
+                <h2>Audit Scope</h2>
+                <div class="content-block">
+                    <div class="project-architecture">
+                        <a href="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-scope.png"
+                            class="lightbox-trigger">
+                            <img src="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-scope.png"
+                                alt="Illustrative cybersecurity audit scope covering identity, endpoints, networks, infrastructure, monitoring and recovery"
+                                class="architecture-diagram" loading="lazy">
+                        </a>
+                    </div>
+                    <p>
+                        The assessment considered six broad security disciplines: identity and access,
+                        endpoint security, networking, infrastructure, monitoring and recovery. Reviewing
+                        these areas together helped identify how preventive, detective and recovery
+                        controls complement one another.
+                    </p>
+                </div>
+
+                <!-- KEY DECISIONS -->
+                <h2>Key Decisions</h2>
+                <div class="content-block">
+                    <div class="decision">
+                        <p><strong>Prioritise meaningful risk reduction</strong></p>
+                        <p class="decision-detail"><strong>Why:</strong> A security improvement is most valuable when it
+                            addresses a credible risk with meaningful consequences.</p>
+                        <p class="decision-detail"><strong>Trade-off:</strong> Lower-priority enhancements may be
+                            deferred rather than pursued solely for completeness.</p>
+                    </div>
+
+                    <div class="decision">
+                        <p><strong>Make changes incrementally and verify them</strong></p>
+                        <p class="decision-detail"><strong>Why:</strong> Security changes can affect availability and
+                            access, so controlled implementation and testing are essential.</p>
+                        <p class="decision-detail"><strong>Trade-off:</strong> A staged approach takes longer than
+                            applying numerous changes at once, but makes failures easier to isolate and reverse.</p>
+                    </div>
+
+                    <div class="decision">
+                        <p><strong>Treat recovery as a security requirement</strong></p>
+                        <p class="decision-detail"><strong>Why:</strong> Prevention alone is insufficient if services or
+                            data cannot be restored following an incident.</p>
+                        <p class="decision-detail"><strong>Trade-off:</strong> Recovery planning and testing require
+                            continuing effort beyond initial security hardening.</p>
+                    </div>
+                </div>
+
+                <!-- RISK PRIORITISATION -->
+                <h2>Risk Prioritisation</h2>
+                <div class="content-block">
+                    <div class="project-architecture">
+                        <a href="../assets/images/projects/cybersecurity-audit/cybersecurity-risk-assessment-matrix.png"
+                            class="lightbox-trigger">
+                            <img src="../assets/images/projects/cybersecurity-audit/cybersecurity-risk-assessment-matrix.png"
+                                alt="Illustrative cybersecurity risk matrix showing priority based on likelihood and impact"
+                                class="architecture-diagram" loading="lazy">
+                        </a>
+                    </div>
+                    <p>
+                        Risk-based prioritisation helped distinguish issues requiring prompt attention
+                        from improvements that could be reviewed later. Likelihood and potential impact
+                        were useful starting points, but the assessment also considered implementation
+                        effort, dependencies and the possibility of introducing new operational risks.
+                    </p>
+                    <p>
+                        The matrix is illustrative and does not show actual audit findings or risk ratings.
+                        Its purpose is to explain the decision-making framework, not to disclose a security profile.
+                    </p>
+                </div>
+
+                <!-- CHALLENGES -->
+                <h2>Challenges</h2>
+                <div class="content-block">
+                    <div class="challenge">
+                        <p><strong>Balancing security with operational continuity</strong></p>
+                        <p class="challenge-detail">
+                            A theoretically stronger control is not always the best immediate choice if
+                            implementing it could disrupt an important workflow. Assessing potential
+                            consequences before making changes helped keep the process proportionate.
+                        </p>
+                    </div>
+
+                    <div class="challenge">
+                        <p><strong>Distinguishing configured controls from effective controls</strong></p>
+                        <p class="challenge-detail">
+                            A setting being enabled does not necessarily establish that it works as intended.
+                            The audit therefore placed emphasis on verification, including checking resulting
+                            behaviour and validating recovery procedures where appropriate.
+                        </p>
+                    </div>
+
+                    <div class="challenge">
+                        <p><strong>Maintaining a manageable audit process</strong></p>
+                        <p class="challenge-detail">
+                            The breadth of security topics made it important to track progress, document
+                            decisions and separate immediate remediation from ongoing review. A structured
+                            tracker prevented less urgent work from obscuring higher-priority tasks.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- METHODOLOGY -->
+                <h2>Audit Methodology</h2>
+                <div class="content-block">
+                    <div class="project-architecture">
+                        <a href="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-workflow.png"
+                            class="lightbox-trigger">
+                            <img src="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-workflow.png"
+                                alt="Five-stage cybersecurity audit workflow: inventory, assess, prioritise, remediate and verify, followed by continuous improvement"
+                                class="architecture-diagram" loading="lazy">
+                        </a>
+                    </div>
+                    <p>
+                        I followed a repeatable five-stage process: inventory, assess, prioritise,
+                        remediate and verify. This provided a consistent way to review different types
+                        of security controls while retaining an audit trail of decisions and follow-up work.
+                    </p>
+                    <ul>
+                        <li><strong>Inventory:</strong> Identify the assets, services and processes within scope.</li>
+                        <li><strong>Assess:</strong> Review relevant controls and consider possible weaknesses.</li>
+                        <li><strong>Prioritise:</strong> Evaluate likelihood, impact and operational consequences.</li>
+                        <li><strong>Remediate:</strong> Apply proportionate improvements through controlled changes.
+                        </li>
+                        <li><strong>Verify:</strong> Check results, document evidence and schedule further review.</li>
+                    </ul>
+                    <p>
+                        Documentation was part of the process throughout, making it easier to distinguish
+                        completed work from deferred improvements and ongoing maintenance.
+                    </p>
+                </div>
+
+                <!-- OUTCOME -->
+                <h2>Outcome</h2>
+                <div class="content-block">
+                    <p>
+                        The initial audit phase resulted in a more structured approach to identifying,
+                        addressing and reviewing security risks. It strengthened the emphasis on controlled
+                        implementation, evidence-based verification and recovery readiness.
+                    </p>
+                    <ul>
+                        <li>Established a repeatable audit and risk-prioritisation process.</li>
+                        <li>Identified and addressed security weaknesses through targeted remediation.</li>
+                        <li>Reviewed the effectiveness of selected controls and recovery processes.</li>
+                        <li>Documented decisions and established a basis for continuing security reviews.</li>
+                    </ul>
+                    <p>
+                        This was a practical review with defined limitations, not proof that every possible
+                        vulnerability had been identified or eliminated. Detailed findings and technical
+                        configurations are intentionally excluded from this public case study.
+                    </p>
+                    <p>
+                        Related work is available on the <a href="/projects/">Cliffable projects page</a>.
+                    </p>
+                </div>
+
+                <!-- LESSONS LEARNED -->
+                <h2>Lessons Learned</h2>
+                <div class="content-block">
+                    <ul>
+                        <li><strong>Security is about managing risk:</strong> Controls should be selected based on their
+                            effectiveness, proportionality and operational impact.</li>
+                        <li><strong>Verification matters:</strong> Testing the outcome of a change provides stronger
+                            assurance than relying on a configuration checklist alone.</li>
+                        <li><strong>Recovery is part of resilience:</strong> Maintaining access to services and data
+                            after an incident is as important as reducing the chance of one.</li>
+                        <li><strong>Operational context shapes decisions:</strong> Security improvements must be
+                            sustainable and should not introduce disproportionate disruption.</li>
+                        <li><strong>Security requires continued review:</strong> New services, changing threats and
+                            evolving dependencies make reassessment necessary.</li>
+                    </ul>
+                    <p>
+                        The most useful outcome was not a claim of complete security, but a clearer,
+                        repeatable method for assessing risks, making defensible decisions and verifying
+                        improvements over time.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-contact">
+                <p class="footer-heading">Contact</p>
+                <div class="footer-links">
+                    <a href="mailto:mailcliffsmith@gmail.com">Email</a>
+                    <a href="https://www.linkedin.com/in/cliff-smith-london/" target="_blank"
+                        rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://github.com/cliffable" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-meta">
+                <p>© 2026 Cliff Smith</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="lightbox" class="lightbox">
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <script>
+        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+
+        lightboxTriggers.forEach(trigger => {
+            trigger.addEventListener('click', event => {
+                event.preventDefault();
+                lightbox.style.display = 'flex';
+                lightboxImg.src = trigger.href;
+            });
+        });
+
+        lightbox.addEventListener('click', () => {
+            lightbox.style.display = 'none';
+            lightboxImg.src = '';
+        });
+    </script>
+</body>
+
+</html>
