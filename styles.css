@@ -660,6 +660,36 @@ footer {
     font-size: 1.05rem;
   }
 
+  .homepage-certifications {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .certifications-grid,
+  .training-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .certification-card,
+  .training-card {
+    width: 100%;
+  }
+
+  .homepage-certifications a {
+    flex-shrink: 0;
+  }
+
+  .homepage-certifications img {
+    width: 90px;
+  }
+
+  .hero .homepage-certifications p {
+    flex-basis: 100%;
+  }
+
   .about-photo {
     width: 110px;
     height: 110px;
