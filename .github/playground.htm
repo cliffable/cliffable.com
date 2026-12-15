@@ -14,10 +14,10 @@ label { display:flex; align-items:center; justify-content:space-between; margin:
 input { width:68px; height:30px; }
 input,button,select,textarea { border:0; border-radius:5px; padding:4px; font:inherit; }
 select,textarea,iframe { width:100%; }
-button { padding:7px 12px; cursor:pointer; background:#a6eaff; color:#07172f; }
+button:disabled {opacity:.55;cursor:default} button { padding:7px 9px; cursor:pointer; background:#a6eaff; color:#07172f; }
 iframe { height:100%; background:white; border:none; }
 textarea { height:90px; font:12px monospace; }
-.actions { position:sticky; top:-18px; padding:12px 0; background:#07172f; }
+.actions { display:flex; flex-wrap:wrap; gap:6px; position:sticky; top:-18px; padding:12px 0; background:#07172f; }
 @media(max-width:740px){body{grid-template-columns:1fr; grid-template-rows:40dvh 60dvh}}
 </style>
 </head>
@@ -36,6 +36,8 @@ textarea { height:90px; font:12px monospace; }
 </select>
 <div class="actions">
 <button id="mode">Dark mode</button>
+<button id="undo">Undo</button>
+<button id="redo">Redo</button>
 <button id="reset">Reset all</button>
 </div>
 <div id="fields"></div>
@@ -52,7 +54,23 @@ const rules = [...document.styleSheets[0].cssRules].slice(0,2);
 const defaults = rules.map(rule => Object.fromEntries([...rule.style].map(k=>[k,rule.style.getPropertyValue(k).trim()])));
 let values = structuredClone(defaults);
 let dark = false;
+const past = [], future = [];
+function remember() {
+  past.push({values:structuredClone(values), dark});
+  if (past.length > 100) past.shift();
+  future.length = 0;
+}
+function restore(from, to) {
+  if (!from.length) return;
+  to.push({values, dark});
+  ({values, dark} = from.pop());
+  controls();
+}
+get('undo').onclick = () => restore(past, future);
+get('redo').onclick = () => restore(future, past);
 function paint() {
+  get('undo').disabled = !past.length;
+  get('redo').disabled = !future.length;
   output.value = values.map((group,i) => rules[i].selectorText+' {\n'+
     Object.entries(group).map(([key,val])=>'  '+key+': '+val+';').join('\n')+'\n}').join('\n');
   get('status').textContent = '';
@@ -85,8 +103,14 @@ function controls() {
       input.step = unit ? 1 : 0.1;
       input.min = unit ? 0 : 1;
     }
+    // One history entry per picker session, including continuous colour drags.
+    let editing = false;
+    input.onpointerdown = input.onchange = input.onblur = () => { editing = false; };
     input.oninput = () => {
       if (!input.value || !input.validity.valid) return;
+      if (group[key] === input.value + unit) return;
+      if (!editing) remember();
+      editing = true;
       group[key] = input.value + unit;
       paint();
     };
@@ -96,7 +120,7 @@ function controls() {
   paint();
 }
 get('mode').onclick = () => { dark = !dark; controls(); };
-get('reset').onclick = () => { values = structuredClone(defaults); controls(); };
+get('reset').onclick = () => { remember(); values = structuredClone(defaults); controls(); };
 get('copy').onclick = async () => {
   try { await navigator.clipboard.writeText(output.value); get('status').textContent = 'Copied'; }
   catch { output.select(); get('status').textContent = 'Use ⌘C or Ctrl+C'; }

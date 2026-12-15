@@ -20,3 +20,7 @@ Copy a template into the corresponding project or note directory. Replace the sa
 ```
 
 SVGs are local Lucide icons under assets/icons with the licence alongside them. No build step is required. Merging to main triggers the existing deployment workflow. Review before merging.
+
+Undo and Redo restore complete palette and sizing snapshots, including Reset all. History lasts for the current playground session, up to 100 changes. The notes controls set the Engineering Notes colours independently. Highlight is used for dates in dark mode.
+
+Service badges use the shared map in scripts/layout.js. Put a matching SVG under assets/icons/services and add its name to the map for a new service. Unknown tags display as plain text. The service artwork comes from the Gilbarbara Logos collection via Iconify (CC0, https://github.com/gilbarbara/logos). Trademarks belong to their respective owners. The shared About fallback in scripts/layout.js uses the homepage biography. Update it alongside the three original About sections if changing the bio.

@@ -17,6 +17,68 @@
     if (location.pathname.startsWith(a.pathname)) a.setAttribute('aria-current', 'true');
   }
 
+  const main = document.querySelector('main');
+  if (main && !main.querySelector('section.about')) {
+    main.insertAdjacentHTML('beforeend', `<section class="about">
+      <div class="container">
+        <h3>About</h3>
+
+        <div class="about-content">
+          <img src="/assets/images/profile/cliff-smith-headshot.jpg"
+            alt="Cliff Smith cloud engineering portfolio headshot" class="about-photo">
+
+          <div class="about-text">
+            <p>
+              I’m transitioning into cloud architecture, focused on designing and building real-world systems on AWS.
+            </p>
+
+            <p>
+              Through hands-on projects, I explore how cloud services fit together in practice from networking and
+              DNS to scalable, production-ready architectures.
+            </p>
+
+            <p>
+              This site documents that journey, with a focus on clarity, structure, and implementation.
+            </p>
+            <p>
+              Background in music and education (BMus Hons). AWS Certified Solutions Architect – Associate,
+              AWS Certified AI Practitioner, and AWS Certified Cloud Practitioner.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>`);
+  }
+  const icons = new Map(Object.entries({
+    "AWS": "aws",
+    "Zoom": "zoom-icon",
+    "OpenAI": "openai-icon",
+    "WordPress": "wordpress-icon",
+    "GitHub Actions": "github-actions",
+    "Lambda": "aws-lambda",
+    "SQS": "aws-sqs",
+    "SES": "aws-ses",
+    "Lightsail": "aws-lightsail",
+    "CloudFront": "aws-cloudfront",
+    "WAF": "aws-waf",
+    "VPC": "aws-vpc",
+    "EC2": "aws-ec2",
+    "IAM": "aws-iam",
+    "EventBridge": "aws-eventbridge",
+    "SNS": "aws-sns",
+    "CloudFormation": "aws-cloudformation",
+    "S3": "aws-s3"
+}));
+  for (const tag of document.querySelectorAll('.hero div.tags span')) {
+    const label = tag.textContent.trim().replace(/^(AWS|Amazon) /, '');
+    const icon = icons.get(label);
+    if (!icon) continue;
+    const img = new Image(20, 20);
+    img.alt = '';
+    img.src = '/assets/icons/services/' + icon + '.svg';
+    tag.prepend(img);
+  }
+
   const meta = document.querySelector('.engineering-note-article-meta');
   if (meta) {
     const labels = meta.textContent.split('•');
