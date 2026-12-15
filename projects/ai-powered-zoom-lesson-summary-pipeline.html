@@ -16,7 +16,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 
+  <script src="/scripts/theme.js"></script>
   <link rel="stylesheet" href="../styles.css">
+  <script defer src="/scripts/layout.js"></script>
 
   <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
@@ -69,7 +71,7 @@
           detailed guitar lesson notes using an event-driven production
           application built with AWS, Zoom and OpenAI.
         </p>
-
+        <div class="tags"><span>Zoom</span><span>AWS Lambda</span><span>Amazon SQS</span><span>OpenAI</span><span>Amazon SES</span></div>
       </div>
     </section>
 
@@ -93,9 +95,12 @@
             I spent several hours trying to adapt Zoom's native summaries. Although I could design custom templates, I could not find a way to apply them to my lessons. A higher-tier subscription appeared to be required, but the requirements were unclear and even attempting a paid upgrade did not resolve the problem.
           </p>
 
-          <p>
-            I therefore built a custom application, retaining Zoom for meetings and transcription while gaining control over the AI model, prompt, formatting and delivery. This provides control over the output at the cost of maintaining the application and its integrations.
-          </p>
+          <aside class="callout" data-kind="decision">
+            <div>
+              <strong>Design decision</strong>
+              <p>I therefore built a custom application, retaining Zoom for meetings and transcription while gaining control over the AI model, prompt, formatting and delivery. This provides control over the output at the cost of maintaining the application and its integrations.</p>
+            </div>
+          </aside>
 
         </div>
 
