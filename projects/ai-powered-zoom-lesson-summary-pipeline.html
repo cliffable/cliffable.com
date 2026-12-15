@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AI-Powered Zoom Lesson Summary Pipeline | Cliffable</title>
+  <meta name="description"
+    content="An event-driven serverless application integrating AWS, Zoom and OpenAI to automatically generate structured guitar lesson summaries from meeting transcripts.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cliffable.com/projects/ai-powered-zoom-lesson-summary-pipeline.html">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles.css">
+
+  <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-L41X6NGBMK');
+  </script>
+</head>
+
+<body>
+
+  <header>
+    <div class="container header-inner">
+
+      <div class="logo">
+        <a href="/">
+          <img src="/assets/logos/cliffable-logo-white-v2.svg" alt="Cliffable logo" height="60">
+        </a>
+      </div>
+
+      <nav class="main-nav">
+        <a href="/projects/">Projects</a>
+        <a href="/engineering-notes/">Engineering Notes</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+
+        <h1>AI-Powered Zoom Lesson Summary Pipeline</h1>
+
+        <p class="project-date">Completed December 2026</p>
+
+        <p>
+          Replacing generic Zoom meeting summaries with concise, technically
+          detailed guitar lesson notes using an event-driven production
+          application built with AWS, Zoom and OpenAI.
+        </p>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+
+        <!-- CONTEXT -->
+        <h2>Context</h2>
+
+        <div class="content-block">
+
+          <p>
+            This project was developed for <a href="https://cliffsmithguitarlessons.co.uk/" target="_blank" rel="noopener noreferrer">Cliff Smith Guitar Lessons</a>, my business providing one-to-one online guitar tuition via Zoom.
+          </p>
+
+          <p>
+            Zoom's built-in AI Companion summaries were long and repetitive, often including social conversation and meeting logistics while omitting useful technical instructions. Pupils needed practical notes to refer to between lessons, not a general meeting record.
+          </p>
+
+          <p>
+            I spent several hours trying to adapt Zoom's native summaries. Although I could design custom templates, I could not find a way to apply them to my lessons. A higher-tier subscription appeared to be required, but the requirements were unclear and even attempting a paid upgrade did not resolve the problem.
+          </p>
+
+          <p>
+            I therefore built a custom application, retaining Zoom for meetings and transcription while gaining control over the AI model, prompt, formatting and delivery. This provides control over the output at the cost of maintaining the application and its integrations.
+          </p>
+
+        </div>
+
+        <!-- ARCHITECTURE -->
+        <h2>Architecture</h2>
+
+        <div class="content-block">
+
+          <div class="project-architecture">
+            <a href="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/ai-powered-zoom-lesson-summary-pipeline-architecture.png" class="lightbox-trigger">
+              <img src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/ai-powered-zoom-lesson-summary-pipeline-architecture.png"
+                alt="Serverless architecture using Zoom webhooks, AWS Lambda, Amazon SQS, Secrets Manager, OpenAI, Amazon SES, CloudWatch and SNS"
+                class="architecture-diagram">
+            </a>
+          </div>
+
+          <p>
+            The Python application runs in AWS Europe (London), using an event-driven serverless architecture.
+          </p>
+
+          <ul>
+            <li>A Zoom transcript-completed webhook triggers a Lambda function that places the meeting identifiers on an Amazon SQS queue.</li>
+            <li>A second Lambda function retrieves the transcript through the Zoom API and extracts the pupil name from speaker labels where possible. A single OpenAI request generates the notes and provides fallback name identification.</li>
+            <li>AWS Secrets Manager stores Zoom OAuth credentials and the OpenAI API key.</li>
+            <li>Amazon SES emails the generated notes to the teacher for review before forwarding to the pupil.</li>
+            <li>Persistent processing failures are transferred to a dead-letter queue (DLQ), monitored by CloudWatch with email alerts through Amazon SNS.</li>
+          </ul>
+
+        </div>
+
+        <!-- SUMMARY COMPARISON -->
+        <h2>Comparison with Zoom AI Companion</h2>
+
+        <div class="content-block">
+
+          <p>
+            Comparing two summaries from the same guitar lesson highlighted differences in repetition, technical detail, relevance and length.
+          </p>
+
+          <div class="project-architecture">
+            <a href="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-comparison.png" class="lightbox-trigger">
+              <img src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-comparison.png"
+                alt="Comparison of Zoom and custom AI lesson notes across repetition, technical detail, relevance and length"
+                class="architecture-diagram" loading="lazy">
+            </a>
+          </div>
+
+          <p>
+            For example, Zoom repeats advice about muting the low E string across five sections. The custom summary specifies which finger to use and which chords require muting. It also includes instructions absent from the Zoom version, such as the placement of an optional upstrum in 6/8 time and the direction of the opening strum in a syncopated riff.
+          </p>
+
+          <p>
+            This is a qualitative comparison of one lesson, not a statistical benchmark or an independent accuracy assessment against the transcript.
+          </p>
+
+        </div>
+
+        <!-- KEY DECISIONS -->
+        <h2>Key Decisions</h2>
+
+        <div class="content-block">
+
+          <div class="decision">
+            <p><strong>Event-driven serverless processing</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> Webhook notifications avoid scheduled polling, while Lambda suits intermittent lesson-processing demand.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> Reliance on webhook delivery, function execution limits and external API availability.</p>
+          </div>
+
+          <div class="decision">
+            <p><strong>Decoupling with Amazon SQS</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> Separates webhook reception from longer-running transcript retrieval and AI processing, with automatic retries.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> Requires careful configuration of visibility timeouts and failure handling.</p>
+          </div>
+
+          <div class="decision">
+            <p><strong>Balancing reliability with simplicity</strong></p>
+            <p class="decision-detail">
+              <strong>Why:</strong> SQS retries, a dead-letter queue
+              and automated alerts provide failure recovery and
+              operational visibility without additional database infrastructure.
+            </p>
+            <p class="decision-detail">
+              <strong>Trade-off:</strong> SQS can deliver the same message
+              more than once. A DynamoDB-based mechanism to prevent
+              duplicate emails was considered but deferred, as duplicate
+              processing had not become an operational problem.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- AI MODEL EVALUATION -->
+        <h2>AI Model Evaluation</h2>
+
+        <div class="content-block">
+
+          <p>
+            Models were evaluated using real guitar lesson transcripts, prioritising musical accuracy,
+            technical detail, readability and inference cost over generic benchmarks.
+          </p>
+
+          <ul>
+            <li><strong>Amazon Nova Lite:</strong> Insufficient accuracy for specialist lesson summaries; later used for fallback pupil identification.</li>
+            <li><strong>Amazon Nova 2 Lite:</strong> Improved on Nova Lite but remained unreliable.</li>
+            <li><strong>Amazon Nova Pro:</strong> The initial summary-generation benchmark, but still made errors in chord interpretation and the context of technical advice.</li>
+            <li><strong>Amazon Ergo 1.0:</strong> Tested for inference and Lambda integration; not formally benchmarked against the other models.</li>
+            <li><strong>OpenAI GPT-6.1 Terra:</strong> Evaluated alongside Sol in Playground comparisons.</li>
+            <li><strong>OpenAI GPT-6.2 Sol:</strong> Selected for production with medium reasoning effort. Manual comparisons showed better preservation of lesson-specific instructions and musical detail, although omissions remained possible.</li>
+          </ul>
+
+          <p>
+            On 15 December 2026, fallback pupil identification was consolidated into the existing OpenAI request.
+            This removed the remaining Bedrock dependency, separate inference call and two redundant IAM policies.
+            If neither speaker labels nor AI reliably identify the pupil, the email uses a generic subject.
+          </p>
+
+        </div>
+
+        <!-- PROMPT ENGINEERING -->
+        <h2>Prompt Engineering</h2>
+
+        <div class="content-block">
+
+          <p>
+            The prompt organises lesson notes under eight optional
+            subject headings:
+          </p>
+
+          <ul>
+            <li>Songs &amp; repertoire</li>
+            <li>Playing technique</li>
+            <li>Rhythm &amp; timing</li>
+            <li>Music theory &amp; fretboard</li>
+            <li>Improvisation &amp; performance skills</li>
+            <li>Recording &amp; production</li>
+            <li>Sound &amp; equipment</li>
+            <li>Other useful advice</li>
+          </ul>
+
+          <p>
+            Only relevant headings are included. Practice instructions appear within their subject sections, using bullets and nested bullets for multi-step exercises rather than a separate, repetitive action list.
+          </p>
+
+          <p>
+            Different summary lengths were tested to find a balance between preserving useful musical detail and producing a document pupils would be likely to read. Shorter outputs risked losing important instructions; longer outputs recreated the original problem.
+          </p>
+
+          <p>
+            The final design specifies a maximum of 1,100 words with no minimum. Python validates the JSON structure and word count, requesting one shorter regeneration if necessary and rejecting invalid or still over-length output.
+          </p>
+
+        </div>
+
+        <!-- SECURITY AND RELIABILITY -->
+        <h2>Security and Reliability</h2>
+
+        <div class="content-block">
+
+          <h3>Security and privacy</h3>
+
+          <ul>
+            <li>Separate IAM permissions for the two Lambda functions.</li>
+            <li>API credentials held in AWS Secrets Manager.</li>
+            <li>HTTPS for external API communication and server-side encryption for SQS queues.</li>
+            <li>OpenAI response storage disabled using <code>store: false</code>; this does not guarantee zero provider data retention.</li>
+            <li>Teacher review before forwarding, to help catch AI inaccuracies or incorrect pupil identification.</li>
+          </ul>
+
+          <h3>Failure handling and monitoring</h3>
+
+          <p>
+            Failed messages become available for retry after the 30-minute visibility timeout. The standard source queue retains messages for four days, with a maximum receive count of five before redrive to a DLQ with 14-day retention.
+          </p>
+
+          <p>
+            A CloudWatch alarm monitors visible DLQ messages using a five-minute evaluation period and sends an email via SNS when the alarm enters the ALARM state.
+          </p>
+
+        </div>
+
+        <!-- TESTING AND VALIDATION -->
+        <h2>Testing and Validation</h2>
+
+        <div class="content-block">
+
+          <p>
+            Historical transcripts stored in Amazon S3 were used with a dedicated processor Lambda test mode to evaluate models and refine prompts without requiring live Zoom meetings.
+          </p>
+
+          <p>
+            Testing covered transcript retrieval, summary quality, formatting, length validation and SES delivery. A historical transcript verified primary pupil identification; a synthetic transcript with ambiguous speaker labels verified OpenAI fallback, including the correct email subject. The fallback test passed again after Bedrock permissions were removed.
+          </p>
+
+          <p>
+            The SNS notification channel was tested and the CloudWatch alarm configuration verified. A full end-to-end failure test was deferred to avoid disrupting production.
+          </p>
+
+        </div>
+
+        <!-- COST -->
+        <h2>Cost</h2>
+
+        <div class="content-block">
+
+          <p>
+            Serverless infrastructure suits intermittent processing and avoids dedicated application servers. AI inference costs vary with transcript length, model choice, reasoning effort and output size. AWS Secrets Manager and monitoring also introduce ongoing costs.
+          </p>
+
+          <p>
+            A dedicated OpenAI project and API key provide spending visibility, with a $30 monthly project budget, notifications at 25%, 50%, 80% and 100%, and a separate automatic credit recharge limit. These are not guaranteed hard spending caps.
+          </p>
+
+          <p>
+            A representative monthly operating cost has not yet been established.
+          </p>
+
+        </div>
+
+        <!-- OUTCOME -->
+        <h2>Outcome</h2>
+
+        <div class="content-block">
+
+          <p>
+            The application is operational in production, replacing generic meeting summaries with specialist guitar lesson notes in my existing teaching workflow. It automates transcript processing and email delivery while retaining teacher oversight.
+          </p>
+
+          <div class="project-architecture">
+            <a href="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-features.png" class="lightbox-trigger">
+              <img src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-features.png"
+                alt="Feature comparison of native Zoom summaries and custom AI lesson notes"
+                class="architecture-diagram" loading="lazy">
+            </a>
+          </div>
+
+          <p>
+            The feature comparison reflects my experience of the Zoom functionality available during development, not all subscription tiers.
+          </p>
+
+          <p>
+            Related projects can be viewed on the <a href="/projects/">AWS architecture projects page</a>.
+          </p>
+
+        </div>
+
+        <!-- NEXT STEPS -->
+        <h2>Next Steps</h2>
+
+        <div class="content-block">
+
+          <ul>
+            <li>Monitor production usage and establish average monthly operating costs.</li>
+            <li>Continue refining summary accuracy, relevance and consistency.</li>
+            <li>Reassess model selection as new AI models become available.</li>
+            <li>Consider sending summaries directly to pupils once accuracy
+              and consistency have been demonstrated, with reliable
+              verification of pupil identity and email address.</li>
+          </ul>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+
+      <div class="footer-contact">
+        <p class="footer-heading">Contact</p>
+
+        <div class="footer-links">
+          <a href="mailto:mailcliffsmith@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/cliff-smith-london/" target="_blank"
+            rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://github.com/cliffable" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <p>&copy; 2026 Cliff Smith</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    lightboxTriggers.forEach(trigger => {
+      trigger.addEventListener('click', event => {
+        event.preventDefault();
+        lightbox.style.display = 'flex';
+        lightboxImg.src = trigger.href;
+        lightboxImg.alt = trigger.querySelector('img').alt;
+      });
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+      lightboxImg.src = '';
+      lightboxImg.alt = '';
+    });
+  </script>
+
+</body>
+
+</html>
