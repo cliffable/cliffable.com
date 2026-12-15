@@ -116,14 +116,19 @@
     link.textContent = name;
     link.onclick = () => { if (!wide.matches) contents.open = false; };
     nav.append(link);
-    const kind = [
-      [/^key decisions|design decision/i, 'decision'],
-      [/^costs?\b/i, 'cost'],
-      [/^challenges?/i, 'challenge'],
-      [/^security|^preventive controls/i, 'security'],
-      [/^outcome|^lessons learned|^what I learned|^conclusion/i, 'result']
-    ].find(([pattern]) => pattern.test(name));
-    if (kind) h.dataset.kind = kind[1];
+
+    // Projects already group the body. Group the paragraphs and figures in
+    // notes without moving the heading or changing its navigation target.
+    let body = h.nextElementSibling;
+    if (!body?.matches('.content-block')) {
+      body = document.createElement('div');
+      h.after(body);
+      while (body.nextSibling && body.nextSibling.nodeName !== 'H2') {
+        body.append(body.nextSibling);
+      }
+    }
+    body.classList.add('article-body');
+    if (index % 2 === 1) body.classList.add('tinted');
     return link;
   });
   let current;

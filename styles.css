@@ -1105,13 +1105,13 @@ h4 { font-size: 1.22rem; color: var(--heading); }
 .contents a:is(:hover,[aria-current]) { color: var(--accent); border-color: currentColor; font-weight: 600; }
 .contents a:focus-visible { outline-offset: -3px; }
 
-/* Callouts use the original article headings and text. */
+/* Only explicitly marked callouts use icons. */
 [data-kind] { --tone: var(--accent); --icon: url('/assets/icons/lightbulb.svg'); }
 [data-kind=cost] { --icon: url('/assets/icons/coins.svg'); }
 [data-kind=security] { --icon: url('/assets/icons/shield-check.svg'); }
 [data-kind=result] { --icon: url('/assets/icons/circle-check.svg'); }
 [data-kind=challenge] { --icon: url('/assets/icons/triangle-alert.svg'); }
-.reading-layout [data-kind], .callout[data-kind] {
+.callout[data-kind] {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -1137,7 +1137,7 @@ h4 { font-size: 1.22rem; color: var(--heading); }
   .logo img { height: 38px; }
   .hero p { font-size: 1em; }
   .tags span { padding: 3px 9px; font-size: .78rem; }
-  .reading-layout [data-kind] { font-size: 1.24em; padding: 14px; }
+  .callout[data-kind] { padding: 14px; }
   .engineering-note-card, .homepage-engineering-notes .engineering-note-card:first-child { padding: 16px; }
   .engineering-note-thumbnail img { height: auto; }
   .decision-detail, .challenge-detail { margin-left: 0; }
@@ -1180,18 +1180,15 @@ main:has(.about-page,.contact-intro) section.about img { display: none; }
   outline: 1px solid var(--line);
   border-radius: calc(var(--border-radius) * .6);
 }
-.project-architecture, .engineering-note-inline-image,
-.reading-layout .content-block:has(.project-architecture,.architecture-diagram,.architecture-comparison),
-.reading-layout h2:nth-of-type(even) + .content-block {
+/* Section headings stay on the page background in both themes. */
+.article-body.tinted,
+.article-body:not(.tinted) :is(.project-architecture, .engineering-note-inline-image) {
   background: var(--surface);
   border-radius: var(--border-radius);
   padding: clamp(14px, 2vw, 26px);
 }
-.content-block .project-architecture { padding: 0; margin-bottom: 22px; }
-.content-block > :last-child { margin-bottom: 0; }
+.article-body > :first-child { margin-top: 0; }
+.article-body > :last-child { margin-bottom: 0; }
+.article-body .project-architecture:not(:last-child) { margin-bottom: 22px; }
 .engineering-note-featured-image { padding-bottom: 18px; }
 .engineering-note-featured-image .engineering-note-image-caption { margin-bottom: 0; }
-.engineering-note-content-section .reading-layout h2:not([data-kind]) {
-  border-bottom: 3px solid var(--callout-background);
-  padding-bottom: 12px;
-}

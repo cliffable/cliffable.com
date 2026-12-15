@@ -8,7 +8,7 @@ To keep changes, copy both themes, replace the first two rules in styles.css (fr
 
 ## New content
 
-Copy a template into the corresponding project or note directory. Replace the sample tags and dates. Keep section headings as h2 inside the article container. The contents list uses these headings and respects existing IDs. Use a unique ID when you want a stable anchor. Topic colours and icons are selected by heading text in scripts/layout.js. To highlight a paragraph, use the following markup. Supported kinds are decision, cost, security, challenge and result.
+Copy a template into the corresponding project or note directory. Replace the sample tags and dates. Keep section headings as h2 inside the article container. The contents list uses these headings and respects existing IDs. Use a unique ID when you want a stable anchor. Headings remain plain. Every second section body uses the surface colour in both themes. To highlight a paragraph, use the following markup. Supported kinds are decision, cost, security, challenge and result.
 
 ```html
 <aside class="callout" data-kind="decision">
