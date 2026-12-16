@@ -1171,6 +1171,7 @@ body:has(.engineering-notes-hero, .engineering-note-article-hero),
 .tags img { background: white; border-radius: 4px; padding: 2px; width: 23px; height: 23px; object-fit: contain; }
 :is(.hero .project-date,.hero .engineering-note-date) { color: var(--highlight); }
 section.about, #engineering-notes, .engineering-notes-list, #projects, main:has(.projects-grid) section:has(.projects-grid) { background: var(--surface); }
+:root:not([data-theme="dark"]) main section:has(.featured-cards) { background: var(--background); }
 section.about .about-text { max-width: none; }
 main:has(.about-page,.contact-intro) section.about img { display: none; }
 .engineering-note-card { background: var(--background); }
