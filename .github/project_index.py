@@ -80,7 +80,8 @@ def build():
     for heading, slugs in [("Featured Projects", featured), ("All Projects", others)]:
         if slugs:
             body = "\n\n".join(cards[s] for s in slugs)
-            groups.append(f'        <h2>{heading}</h2>\n        <div class="projects-grid">\n{body}\n        </div>')
+            grid = "projects-grid featured-cards" if slugs is featured else "projects-grid"
+            groups.append(f'        <h2>{heading}</h2>\n        <div class="{grid}">\n{body}\n        </div>')
     index = PROJECTS / "index.html"
     before, rest = index.read_text(encoding="utf-8").split(START)
     _, after = rest.split(END)

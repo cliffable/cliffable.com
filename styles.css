@@ -1219,3 +1219,4 @@ main p a:hover, .contents a:hover, .engineering-note-link:hover {
 }
 
 .projects-grid + h2 { margin-top: 3.5rem; }
+.featured-cards .project-card { border-color: var(--image-border); }
