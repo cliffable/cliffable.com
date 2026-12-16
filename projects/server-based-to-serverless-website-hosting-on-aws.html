@@ -79,51 +79,58 @@
         <section>
             <div class="container">
 
-                <!-- CONTEXT -->
-                <h2>Context</h2>
+                <!-- REQUIREMENT -->
+                <h2 id="context">Requirement</h2>
 
                 <div class="content-block">
-
                     <p>
                         This project was completed as part of the AWS Solutions Architect Associate module of the
                         <a href="https://digitalcloud.training/cloud-mastery-bootcamp/" target="_blank"
-                            rel="noopener noreferrer">
-                            Digital Cloud Training Cloud Mastery Bootcamp
-                        </a>.
+                            rel="noopener noreferrer">Digital Cloud Training Cloud Mastery Bootcamp</a>.
                     </p>
 
                     <p>
-                        The lab simulated the migration of a legacy portfolio website from a single-server deployment to
-                        AWS.
+                        The brief was to migrate a legacy portfolio website from a single-server deployment to a
+                        highly available AWS infrastructure, before transitioning the frontend to a serverless
+                        hosting architecture.
+                    </p>
+
+                    <p>
+                        The website needed to retain its existing functionality throughout the migration, including
+                        four independent serverless microservices. Both architectures needed to provide secure HTTPS
+                        delivery, scalability and reliable access to the application.
+                    </p>
+
+                    <p>
                         A pre-built website application, Amazon Machine Image (AMI) and four CloudFormation templates
-                        were
-                        provided as the project baseline. My role was to deploy, configure and integrate these
-                        components,
-                        build a highly available AWS infrastructure, and then migrate the frontend to a serverless
-                        hosting
-                        architecture while preserving the existing microservices.
+                        were provided as the project baseline.
+                    </p>
+                </div>
+
+                <!-- SOLUTION -->
+                <h2 id="solution">Solution</h2>
+
+                <div class="content-block">
+                    <p>
+                        I deployed and configured a highly available EC2-based architecture spanning two Availability
+                        Zones, incorporating application load balancing, Auto Scaling and private networking.
                     </p>
 
                     <p>
-                        To better understand and document the solution, I produced my own architecture diagrams
-                        throughout
-                        the project rather than relying on the reference diagram supplied with the lab.
+                        I integrated and tested the four serverless microservices before migrating the frontend to a
+                        private Amazon S3 bucket, secured using CloudFront Origin Access Control (OAC).
                     </p>
 
-                    <p><strong>My responsibilities included:</strong></p>
+                    <p>
+                        The resulting architecture eliminated the need for dedicated web servers, load balancing and
+                        associated networking infrastructure, reducing operational complexity and potential running
+                        costs while preserving the application's functionality.
+                    </p>
 
-                    <ul>
-                        <li>Deploying and configuring the EC2-hosted application</li>
-                        <li>Integrating and testing four serverless microservices</li>
-                        <li>Configuring IAM permissions, Function URLs, APIs and S3 event notifications</li>
-                        <li>Building a custom VPC spanning two Availability Zones</li>
-                        <li>Implementing Application Load Balancing, Auto Scaling, CloudFront, ACM and Route 53</li>
-                        <li>Migrating the frontend from EC2 to a private Amazon S3 bucket</li>
-                        <li>Securing the S3 origin using CloudFront Origin Access Control (OAC)</li>
-                        <li>Troubleshooting CORS, caching and application integration issues</li>
-                        <li>Documenting and comparing the server-based and serverless architectures</li>
-                    </ul>
-
+                    <p>
+                        I produced my own architecture diagrams throughout the project to document both solutions
+                        and illustrate the differences between them.
+                    </p>
                 </div>
 
                 <!-- SERVER-BASED ARCHITECTURE -->
