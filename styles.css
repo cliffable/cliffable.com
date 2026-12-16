@@ -4,7 +4,8 @@
   --heading: #1a1f26;
   --body-text: #333a41;
   --muted: #485767;
-  --header-background: #191b1f;
+  --header-background: #ffffff;
+  --header-text: #191b1f;
   --hero-gradient-start: #f4f6f9;
   --hero-gradient-end: #d0d8e4;
   --accent: #b45309;
@@ -13,7 +14,7 @@
   --callout-background: #f0f3f7;
   --highlight: #92400e;
   --hover: #92400e;
-  --header-accent: #fb923c;
+  --header-accent: #e57724;
   --image-border: #e57724;
   --border-radius: 12px;
   --content-width: 1160px;
@@ -27,6 +28,7 @@
   --body-text: #e0e2e5;
   --muted: #c3cad3;
   --header-background: #191b1f;
+  --header-text: #ffffff;
   --hero-gradient-start: #272a2e;
   --hero-gradient-end: #313945;
   --accent: #fb923c;
@@ -989,9 +991,10 @@ body { font-size: var(--font-size-body); overflow-wrap: anywhere; }
 header { background: var(--header-background); border: none; padding: 17px 0; }
 .logo a { display: flex; }
 .logo img { height: 49px; }
+:root:not([data-theme="dark"]) header .logo img { content: url("/assets/logos/cliffable-logo-black-v2.svg"); }
 .header-inner { gap: 30px; }
 .main-nav { margin-left: auto; gap: clamp(16px, 3vw, 38px); }
-.main-nav a, .main-nav a:hover { color: white; }
+.main-nav a, .main-nav a:hover { color: var(--header-text); }
 footer .footer-meta { color: var(--body-text); }
 .main-nav a { border-bottom: 3px solid transparent; padding: 7px 0; }
 .main-nav a:is([aria-current], :hover) { border-color: var(--header-accent); }
@@ -1002,7 +1005,7 @@ footer .footer-meta { color: var(--body-text); }
   border: 1px solid #74777b;
   background: transparent;
   padding: 3px;
-  color: white;
+  color: var(--header-text);
 }
 .theme-switch span { padding: 6px 9px; border-radius: 24px; }
 .theme-switch span::before, [data-kind]::before {
