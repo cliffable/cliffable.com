@@ -80,10 +80,6 @@
         <section class="hero engineering-note-article-hero">
             <div class="container engineering-note-container">
 
-                <p class="engineering-note-article-meta">
-                    AWS • DNS • Networking
-                </p>
-
                 <p class="engineering-note-date">
                     Published 5 June 2026
                 </p>
@@ -96,27 +92,12 @@
                     CloudFront, ACM and S3.
                 </p>
 
-            </div>
-        </section>
-
-        <!-- FEATURED IMAGE -->
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/domain-redirect-architecture.png"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/domain-redirect-architecture.png"
-                        alt="AWS domain redirect architecture diagram using Route 53, CloudFront, ACM and S3 redirect buckets">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    HTTPS redirect architecture for apex and www domains, using Route 53, CloudFront, ACM and S3
-                    redirect
-                    buckets.
-                </p>
+                <div class="tags">
+                    <span>Amazon Route 53</span>
+                    <span>Amazon CloudFront</span>
+                    <span>AWS Certificate Manager</span>
+                    <span>Amazon S3</span>
+                </div>
 
             </div>
         </section>
@@ -210,6 +191,22 @@
                     <li>CloudFront forwards the request to the S3 website redirect bucket</li>
                     <li>S3 returns a 301 permanent redirect to https://cliffable.com</li>
                 </ul>
+
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/domain-redirect-architecture.png"
+                        class="lightbox-trigger">
+
+                        <img src="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/domain-redirect-architecture.png"
+                            alt="AWS domain redirect architecture diagram using Route 53, CloudFront, ACM and S3 redirect buckets">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        HTTPS redirect architecture for apex and www domains, using Route 53, CloudFront, ACM and S3
+                        redirect
+                        buckets.
+                    </p>
+                </div>
 
                 <p>
                     To support this design, I first created ACM certificates in <strong>us-east-1</strong>, because
