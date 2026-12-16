@@ -79,10 +79,6 @@
         <section class="hero engineering-note-article-hero">
             <div class="container engineering-note-container">
 
-                <p class="engineering-note-article-meta">
-                    WordPress • AWS Lightsail • Infrastructure
-                </p>
-
                 <p class="engineering-note-date">
                     Published 12 June 2026
                 </p>
@@ -94,26 +90,12 @@
                     server sizing, WordPress hardening, DNS management and domain operations.
                 </p>
 
-            </div>
-        </section>
-
-        <!-- FEATURED IMAGE -->
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/a-wordpress-infrastructure-review/wordpress-infrastructure-review-before-and-after.png"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/a-wordpress-infrastructure-review/wordpress-infrastructure-review-before-and-after.png"
-                        alt="Before and after comparison of a WordPress infrastructure review">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    Infrastructure changes made following a review prompted by monitoring alerts, security concerns and
-                    domain management issues.
-                </p>
+                <div class="tags">
+                    <span>WordPress</span>
+                    <span>Amazon Lightsail</span>
+                    <span>Amazon CloudWatch</span>
+                    <span>Amazon Route 53</span>
+                </div>
 
             </div>
         </section>
@@ -246,6 +228,21 @@
                     a cleaner WordPress configuration. The .co.uk domain uses Route 53 for DNS, while the .com domain
                     remains with Cloudflare for now because the registrar-side transfer process is delayed.
                 </p>
+
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/a-wordpress-infrastructure-review/wordpress-infrastructure-review-before-and-after.png"
+                        class="lightbox-trigger">
+
+                        <img src="../assets/images/engineering-notes/a-wordpress-infrastructure-review/wordpress-infrastructure-review-before-and-after.png"
+                            alt="Before and after comparison of a WordPress infrastructure review">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        Infrastructure changes made following a review prompted by monitoring alerts, security concerns and
+                        domain management issues.
+                    </p>
+                </div>
 
                 <p>
                     The next planned improvement is to place the .co.uk WordPress site behind CloudFront and AWS WAF.
