@@ -52,6 +52,9 @@
   const icons = new Map(Object.entries({
     "AWS": "aws",
     "Zoom": "zoom-icon",
+    "Python": "python",
+    "Secrets Manager": "aws-secrets-manager",
+    "CloudWatch": "aws-cloudwatch",
     "OpenAI": "openai-icon",
     "WordPress": "wordpress-icon",
     "GitHub Actions": "github-actions",

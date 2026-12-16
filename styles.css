@@ -1211,3 +1211,9 @@ main p a:hover, .contents a:hover, .engineering-note-link:hover {
 
 /* Balance the two desktop rows of hosting service badges. */
 .hero .hosting-services { max-width: 960px; }
+
+/* Group related badges on desktop and let them wrap together on small screens. */
+.tags .badge-row { display: contents; }
+@media (min-width: 1024px) {
+  .tags .badge-row { display: flex; flex-wrap: wrap; gap: inherit; width: 100%; }
+}
