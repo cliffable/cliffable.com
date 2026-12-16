@@ -1039,6 +1039,8 @@ h4 { font-size: 1.22rem; color: var(--heading); }
 }
 :root:not([data-theme="dark"]) main > .hero:first-child { background-position: bottom; }
 .page-end > footer { background: transparent; }
+header { box-shadow: inset 0 -1px var(--header-accent); }
+.page-end > footer { box-shadow: inset 0 1px var(--header-accent); }
 .hero { padding: var(--section-spacing) 0; }
 .hero h1 {
   max-width: 25ch;
