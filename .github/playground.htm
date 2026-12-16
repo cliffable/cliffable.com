@@ -90,18 +90,19 @@ function controls() {
   get('mode').textContent = dark ? 'Light mode' : 'Dark mode';
   const fields = get('fields');
   fields.replaceChildren();
-  for (const key of Object.keys(defaults[0])) {
+  for (const key of Object.keys(dark ? {...defaults[0], ...defaults[1]} : defaults[0])) {
     const group = dark && key in values[1] ? values[1] : values[0];
     const val = group[key];
     const label = document.createElement('label');
     const input = document.createElement('input');
-    const unit = val.endsWith('px') ? 'px' : '';
-    label.textContent = key.slice(2).replaceAll('-', ' ') + (unit ? ' (px)' : '');
+    const unit = val.endsWith('px') ? 'px' : val.endsWith('%') ? '%' : '';
+    label.textContent = key.slice(2).replaceAll('-', ' ') + (unit ? ' (' + unit + ')' : '');
     input.type = val.startsWith('#') ? 'color' : 'number';
     input.value = unit ? parseFloat(val) : val;
     if (input.type==='number') {
       input.step = unit ? 1 : 0.1;
-      input.min = unit ? 0 : 1;
+      input.min = unit === '%' ? 1 : unit ? 0 : 1;
+      if (unit === '%') input.max = 100;
     }
     // One history entry per picker session, including continuous colour drags.
     let editing = false;
