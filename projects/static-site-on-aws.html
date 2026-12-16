@@ -73,28 +73,78 @@
           <a href="https://github.com/cliffable/cliffable.com" target="_blank" rel="noopener noreferrer">View source on
             GitHub →</a>
         </p>
-        <div class="tags"><span>S3</span><span>CloudFront</span><span>GitHub Actions</span></div>
+        <div class="tags">
+          <div class="badge-row">
+            <span>Amazon S3</span>
+            <span>Amazon CloudFront</span>
+            <span>Amazon Route 53</span>
+            <span>AWS Certificate Manager</span>
+            <span>AWS IAM</span>
+          </div>
+          <div class="badge-row">
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>GitHub Actions</span>
+            <span>OpenID Connect</span>
+            <span>Python</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="container">
 
-        <h2>Context</h2>
+        <h2 id="context">Requirement</h2>
 
         <div class="content-block">
           <p>
-            This project was built to create a fast, secure and low-maintenance portfolio site on AWS.
-            It is used in production to serve <a href="/">this website</a>.
+            I needed a fast, secure and low-maintenance website to showcase my cloud engineering projects,
+            technical documentation and AWS architecture designs.
           </p>
 
-          <p><strong>Key constraints:</strong></p>
-          <ul>
-            <li>Keep the architecture simple and low cost</li>
-            <li>Serve the site securely over HTTPS</li>
-            <li>Maintain minimal operational overhead</li>
-            <li>Make updates easy to manage and recover</li>
-          </ul>
+          <p>
+            The website needed to support a custom domain, secure HTTPS delivery and global content distribution
+            while keeping infrastructure costs and operational overhead to a minimum.
+          </p>
+
+          <p>
+            As the portfolio expanded, I also needed a reliable publishing workflow that would allow me to develop
+            and test changes locally, maintain a complete version history, automate deployment and recover previous
+            versions when necessary.
+          </p>
+
+          <p>
+            The website itself would also serve as a practical demonstration of my ability to design, deploy and
+            maintain production infrastructure on AWS.
+          </p>
+        </div>
+
+        <h2 id="solution">Solution</h2>
+
+        <div class="content-block">
+          <p>
+            I designed and built Cliffable using a serverless architecture, hosting the website files in a private
+            Amazon S3 bucket and delivering content globally through Amazon CloudFront, secured using Origin Access
+            Control (OAC).
+          </p>
+
+          <p>
+            I configured Amazon Route 53 for DNS management and AWS Certificate Manager (ACM) for HTTPS,
+            subsequently extending the architecture to support permanent redirects from secondary domains.
+          </p>
+
+          <p>
+            I implemented a CI/CD pipeline using GitHub Actions to automate deployment, including sitemap generation,
+            synchronisation with Amazon S3 and CloudFront cache invalidation.
+          </p>
+
+          <p>
+            The pipeline uses OpenID Connect (OIDC) to assume an AWS IAM role, eliminating the need to store
+            long-lived AWS credentials in GitHub.
+          </p>
+
+          <p>The resulting infrastructure hosts the <a href="/">website you are currently viewing</a>.</p>
         </div>
 
         <h2>Architecture</h2>
