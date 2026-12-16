@@ -74,10 +74,6 @@
         <section class="hero engineering-note-article-hero">
             <div class="container engineering-note-container">
 
-                <p class="engineering-note-article-meta">
-                    Operations • Monitoring • AWS
-                </p>
-
                 <p class="engineering-note-date">
                     Published 29 May 2026
                 </p>
@@ -91,26 +87,13 @@
                     left behind after migration.
                 </p>
 
-            </div>
-        </section>
-
-        <!-- FEATURED IMAGE -->
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/the-night-monitoring-paid-for-itself/csgl-cpu-utilization-alarm.png"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/the-night-monitoring-paid-for-itself/csgl-cpu-utilization-alarm.png"
-                        alt="AWS Lightsail CPU utilization alarm triggered during a production outage investigation">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    CPU utilisation alarm received shortly before the outage, providing the first indication that the
-                    instance was under stress.
-                </p>
+                <div class="tags">
+                    <span>WordPress</span>
+                    <span>Amazon Lightsail</span>
+                    <span>Amazon Route 53</span>
+                    <span>Amazon CloudWatch</span>
+                    <span>Amazon SNS</span>
+                </div>
 
             </div>
         </section>
@@ -147,6 +130,21 @@
                     <li>CPU utilisation above threshold</li>
                     <li>Status check failure alarm</li>
                 </ul>
+
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/the-night-monitoring-paid-for-itself/csgl-cpu-utilization-alarm.png"
+                        class="lightbox-trigger">
+
+                        <img src="../assets/images/engineering-notes/the-night-monitoring-paid-for-itself/csgl-cpu-utilization-alarm.png"
+                            alt="AWS Lightsail CPU utilization alarm triggered during a production outage investigation">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        CPU utilisation alarm received shortly before the outage, providing the first indication that the
+                        instance was under stress.
+                    </p>
+                </div>
 
                 <p>
                     Unlike the earlier false alarm, this time multiple independent signals were reporting the same
