@@ -71,6 +71,7 @@
     "DynamoDB": "aws-dynamodb",
     "IAM": "aws-iam",
     "EventBridge": "aws-eventbridge",
+    "EventBridge Scheduler": "aws-eventbridge",
     "SNS": "aws-sns",
     "CloudFormation": "aws-cloudformation",
     "S3": "aws-s3"
