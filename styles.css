@@ -1027,33 +1027,12 @@ main p a { text-decoration: underline; text-underline-offset: 3px; }
 h2, h3, h4 { line-height: 1.25; letter-spacing: -.025em; }
 h2 { font-size: clamp(1.7rem, 3.1vw, 2.4rem); margin-bottom: 20px; }
 h4 { font-size: 1.22rem; color: var(--heading); }
-:root:not([data-theme="dark"]) header,
-.hero, .page-end, main > section.about, footer {
+.hero, section.about, [data-theme="dark"] .page-end, [data-theme="dark"] footer {
   background: linear-gradient(108deg, var(--hero-gradient-start), var(--hero-gradient-end));
   border: none;
 }
-/* Align the gradient across the navigation and title, including wrapped mobile headers. */
-:root:not([data-theme="dark"]) :is(header, main > .hero:first-child) {
-  background-size: 100% var(--masthead-height, 100%);
-  background-repeat: no-repeat;
-}
-:root:not([data-theme="dark"]) main > .hero:first-child { background-position: bottom; }
-.page-end > footer { background: transparent; }
-/* Reverse the tonal shift without letting the line meet the background colour. */
-header, .page-end > footer { position: relative; }
-header::after, .page-end > footer::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(to right,
-    color-mix(in srgb, var(--line) 84%, var(--muted)),
-    color-mix(in srgb, var(--line) 89%, var(--muted)));
-  opacity: .7;
-}
-header::after { bottom: 0; }
-.page-end > footer::before { top: 0; }
+footer { background: var(--header-background); border: none; }
+[data-theme="dark"] .page-end > :is(section.about, footer) { background: transparent; }
 .hero { padding: var(--section-spacing) 0; }
 .hero h1 {
   max-width: 25ch;

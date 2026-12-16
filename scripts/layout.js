@@ -18,16 +18,6 @@
   }
 
   const main = document.querySelector('main');
-  const header = document.querySelector('header');
-  const hero = main?.querySelector(':scope > .hero:first-child');
-  if (header && hero && window.ResizeObserver) {
-    const alignGradient = new ResizeObserver(() => {
-      const height = header.offsetHeight + hero.offsetHeight;
-      document.body.style.setProperty('--masthead-height', height + 'px');
-    });
-    alignGradient.observe(header, { box: 'border-box' });
-    alignGradient.observe(hero, { box: 'border-box' });
-  }
   if (main && !main.querySelector('section.about')) {
     main.insertAdjacentHTML('beforeend', `<section class="about">
       <div class="container">
@@ -59,7 +49,7 @@
       </div>
     </section>`);
   }
-  // Give About and Contact one uninterrupted gradient.
+  // Share a continuous gradient across About and Contact in dark mode.
   const about = main?.querySelector('section.about:last-child');
   const footer = document.querySelector('footer');
   if (about && footer && main.nextElementSibling === footer) {
