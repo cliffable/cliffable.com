@@ -1024,10 +1024,11 @@ main p a { text-decoration: underline; text-underline-offset: 3px; }
 h2, h3, h4 { line-height: 1.25; letter-spacing: -.025em; }
 h2 { font-size: clamp(1.7rem, 3.1vw, 2.4rem); margin-bottom: 20px; }
 h4 { font-size: 1.22rem; color: var(--heading); }
-.hero, footer {
+.hero, .page-end, main > section.about, footer {
   background: linear-gradient(108deg, var(--hero-gradient-start), var(--hero-gradient-end));
   border: none;
 }
+.page-end > footer { background: transparent; }
 .hero { padding: var(--section-spacing) 0; }
 .hero h1 {
   max-width: 25ch;
@@ -1150,10 +1151,10 @@ pre { overflow-x: auto; padding: 18px; background: var(--surface); border-radius
 .hero div.tags span { display: inline-flex; gap: 8px; align-items: center; padding-inline: 10px; }
 .tags img { background: white; border-radius: 4px; padding: 2px; width: 23px; height: 23px; object-fit: contain; }
 :is(.hero .project-date,.hero .engineering-note-date) { color: var(--highlight); }
-section.about, #engineering-notes, .engineering-notes-list, #projects, main:has(.projects-grid) section:has(.projects-grid) { background: var(--surface); }
+#engineering-notes, .engineering-notes-list, #projects, main:has(.projects-grid) section:has(.projects-grid) { background: var(--surface); }
 :root:not([data-theme="dark"]) main section:is(:has(.featured-cards), .engineering-notes-list) { background: var(--background); }
 section.about .about-text { max-width: none; }
-main:has(.about-page,.contact-intro) section.about img { display: none; }
+main:has(.about-page,.contact-intro) + .page-end section.about img { display: none; }
 .engineering-note-card { background: var(--background); }
 .project-card, .engineering-note-card, .homepage-engineering-notes .engineering-note-card:first-child {
   background: color-mix(in srgb, var(--surface) 65%, var(--background));

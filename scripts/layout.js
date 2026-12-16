@@ -49,6 +49,16 @@
       </div>
     </section>`);
   }
+  // Give About and Contact one uninterrupted gradient.
+  const about = main?.querySelector('section.about:last-child');
+  const footer = document.querySelector('footer');
+  if (about && footer && main.nextElementSibling === footer) {
+    const end = document.createElement('div');
+    end.className = 'page-end';
+    footer.before(end);
+    end.append(about, footer);
+  }
+
   const icons = new Map(Object.entries({
     "Cybersecurity": "audit-cybersecurity",
     "Risk Assessment": "audit-risk-assessment",
