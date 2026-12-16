@@ -24,3 +24,17 @@ SVGs are local Lucide icons under assets/icons with the licence alongside them. 
 Undo and Redo restore complete palette and sizing snapshots, including Reset all. History lasts for the current playground session, up to 100 changes. The notes controls set the Engineering Notes colours independently. Highlight controls the hero date in both modes. Header accent sets the toggle and navigation underline. Image border controls the fine outline around diagrams and screenshots in articles.
 
 Service badges use the shared map in scripts/layout.js. Put a matching SVG under assets/icons/services and add its name to the map for a new service. Unknown tags display as plain text. The EC2 Auto Scaling service icon comes from @aws/pdk 0.26.15 (assets/aws-arch/compute/ec2_auto_scaling/service_icon.svg). OpenID uses Font Awesome 5 Brands by Dave Gandy via Iconify (https://github.com/FortAwesome/Font-Awesome, https://creativecommons.org/licenses/by/4.0/). The remaining service artwork comes from the Gilbarbara Logos collection via Iconify (CC0, https://github.com/gilbarbara/logos). Trademarks belong to their respective owners. The shared About fallback in scripts/layout.js uses the homepage biography. Update it alongside the three original About sections if changing the bio.
+
+## Projects index
+
+Deployment builds the static index before generating the sitemap. To preview new cards locally, run
+`python3 .github/project_index.py` from the repository root and refresh Live Server. Commit the
+generated index to keep local previews current. The homepage is managed separately.
+
+New pages in `projects/` using the project template supply the H1, meta description, first image
+after the H1 and original completion month. Undated pages stay off the index. Newer completions
+come first, with filenames breaking ties. Updates do not affect ordering.
+
+Edit the three filenames in `featured` in `.github/project_cards.json` to choose and order the
+featured cards. Omit the .html extension. Optional overrides preserve existing card wording and
+images. Use title, summary, src and alt as needed, with site-root image paths.

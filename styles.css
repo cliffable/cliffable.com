@@ -1217,3 +1217,5 @@ main p a:hover, .contents a:hover, .engineering-note-link:hover {
 @media (min-width: 1024px) {
   .tags .badge-row { display: flex; flex-wrap: wrap; gap: inherit; width: 100%; }
 }
+
+.projects-grid + h2 { margin-top: 3.5rem; }

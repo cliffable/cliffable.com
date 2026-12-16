@@ -1,0 +1,91 @@
+"""Run python3 .github/project_index.py before previewing new projects locally."""
+import calendar
+import json
+import re
+from html import escape
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urljoin
+
+PROJECTS = Path(__file__).resolve().parents[1] / "projects"
+START = "        <!-- Generated projects: start -->"
+END = "        <!-- Generated projects: end -->"
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.fields = {}
+        self.capture = None
+        self.main = False
+        self.feed(path.read_text(encoding="utf-8"))
+        self.fields["src"] = urljoin("/projects/" + path.name, self.fields["src"]) if "src" in self.fields else ""
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "meta" and a.get("name") == "description":
+            self.fields["summary"] = a["content"]
+        if tag == "h1":
+            self.main = True
+            self.capture = "title"
+        if "project-date" in a.get("class", "").split():
+            self.capture = "date"
+        if self.main and tag == "img" and a.get("src") and "src" not in self.fields:
+            self.fields.update(src=a["src"], alt=a.get("alt", ""))
+
+    def handle_data(self, data):
+        if self.capture:
+            self.fields[self.capture] = self.fields.get(self.capture, "") + data
+
+    def handle_endtag(self, tag):
+        if tag in ("h1", "p"):
+            self.capture = None
+
+
+def card(slug, fields):
+    if not fields.get("src"):
+        raise ValueError(f"{slug}: add a project image or set a card image override")
+    title, src, alt, summary = (escape(fields[k].strip()) for k in ("title", "src", "alt", "summary"))
+    return f'''          <a href="/projects/{escape(slug)}.html" class="project-card-link">
+            <div class="project-card">
+              <h3>{title}</h3>
+              <img src="{src}" alt="{alt}">
+              <p>{summary}</p>
+            </div>
+          </a>'''
+
+
+def build():
+    config = json.loads(Path(__file__).with_name("project_cards.json").read_text(encoding="utf-8"))
+    featured = config["featured"]
+    if len(set(featured)) != 3 or len(featured) != 3:
+        raise ValueError("Choose three distinct featured project filenames without .html")
+    cards, dates = {}, {}
+    for path in sorted(PROJECTS.glob("*.html")):
+        if path.name == "index.html":
+            continue
+        fields = Page(path).fields
+        if "date" not in fields:
+            continue
+        match = re.match(r"Completed\s+([A-Za-z]+)\s+(\d{4})\b", fields["date"].strip())
+        if not match or match[1] not in calendar.month_name:
+            raise ValueError(f"{path}: expected Completed Month YYYY")
+        slug = path.stem
+        dates[slug] = (int(match[2]), list(calendar.month_name).index(match[1]))
+        fields.update(config["overrides"].get(slug, {}))
+        cards[slug] = card(slug, fields)
+
+    others = sorted((s for s in cards if s not in featured), key=dates.get, reverse=True)
+    groups = []
+    for heading, slugs in [("Featured Projects", featured), ("All Projects", others)]:
+        if slugs:
+            body = "\n\n".join(cards[s] for s in slugs)
+            groups.append(f'        <h2>{heading}</h2>\n        <div class="projects-grid">\n{body}\n        </div>')
+    index = PROJECTS / "index.html"
+    before, rest = index.read_text(encoding="utf-8").split(START)
+    _, after = rest.split(END)
+    index.write_text(before + START + "\n" + "\n\n".join(groups) + "\n" + END + after, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    build()

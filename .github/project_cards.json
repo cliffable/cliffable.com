@@ -1,0 +1,46 @@
+{
+  "featured": [
+    "ai-powered-zoom-lesson-summary-pipeline",
+    "csgl-lightsail-wordpress",
+    "server-based-to-serverless-website-hosting-on-aws"
+  ],
+  "overrides": {
+    "ai-powered-zoom-lesson-summary-pipeline": {
+      "summary": "A production serverless application integrating AWS, Zoom and OpenAI to generate specialist guitar lesson summaries, covering AI model evaluation, prompt engineering, secure API integration and automated failure handling.",
+      "alt": "Event-driven AWS serverless architecture integrating Zoom, Lambda, SQS, OpenAI, SES and automated failure monitoring"
+    },
+    "server-based-to-serverless-website-hosting-on-aws": {
+      "summary": "A case study comparing highly available EC2 hosting with a serverless architecture, covering multi-AZ infrastructure, load balancing, Auto Scaling, microservice integration and migration to Amazon S3 and CloudFront.",
+      "alt": "AWS architecture diagram showing migration from an EC2-based website to serverless hosting with Amazon S3 and CloudFront"
+    },
+    "designing-an-event-driven-website-monitoring-system": {
+      "summary": "A serverless AWS project combining a secure static website architecture with automated availability checks, scheduled Lambda execution and email notifications through Amazon SNS.",
+      "alt": "AWS event-driven website monitoring architecture using CloudFront, private S3, EventBridge Scheduler, Lambda and SNS"
+    },
+    "static-site-on-aws": {
+      "title": "Static Website with CI/CD (S3 + CloudFront)",
+      "summary": "A production-ready static website on AWS with CI/CD using S3, CloudFront, Route 53, ACM and GitHub Actions, delivering secure HTTPS and global content distribution.",
+      "alt": "AWS architecture diagram showing S3 static website hosting with CloudFront and Route 53"
+    },
+    "csgl-lightsail-wordpress": {
+      "title": "WordPress on AWS Lightsail: Architecture Evolution",
+      "summary": "A real-world AWS production project covering WordPress migration, backup and recovery redesign, monitoring, incident response, DNS consolidation, CloudFront, AWS WAF and protected origin access.",
+      "src": "/assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png",
+      "alt": "Production WordPress architecture using Route 53, CloudFront, AWS WAF and Amazon Lightsail"
+    },
+    "designing-a-secure-aws-infrastructure": {
+      "summary": "A security-focused AWS architecture project designed from requirements, featuring private networking, Gateway VPC Endpoints, least-privilege IAM and validation without internet access.",
+      "alt": "Secure AWS infrastructure with private EC2, bastion host, Gateway VPC Endpoints and least-privilege IAM"
+    },
+    "cybersecurity-audit": {
+      "title": "Cybersecurity Audit: Risk-Based Security & Digital Resilience",
+      "summary": "A practical, risk-based cybersecurity assessment covering security controls, risk prioritisation, remediation and verification. Focused on reducing exposure, strengthening resilience and applying proportionate security improvements.",
+      "alt": "Cybersecurity audit scope covering identity, endpoint security, networking, infrastructure, monitoring and recovery"
+    },
+    "secure-aws-vpc-with-bastion-host": {
+      "title": "Secure Virtual Private Cloud with Bastion Host",
+      "summary": "A secure AWS networking project using public and private subnets, a bastion host, NAT Gateway and route tables to isolate private EC2 instances while maintaining controlled administrative and outbound internet access.",
+      "alt": "AWS VPC architecture with bastion host, private subnet, NAT Gateway and route tables"
+    }
+  }
+}
