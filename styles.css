@@ -1024,6 +1024,14 @@ header :focus-visible { outline-color: var(--header-accent); }
 main a, .engineering-note-link, .engineering-note-card h2 a:hover { color: var(--accent); font-weight: 600; }
 main p a { text-decoration: underline; text-underline-offset: 3px; }
 .button { background: var(--heading); border: 0; color: var(--background); border-radius: var(--border-radius); }
+:root:not([data-theme="dark"]) :is(#projects, #engineering-notes) .button {
+  background: var(--header-accent);
+  color: var(--heading);
+}
+:root:not([data-theme="dark"]) :is(#projects, #engineering-notes) .button:hover {
+  background: color-mix(in srgb, var(--header-accent) 90%, white);
+  opacity: 1;
+}
 h2, h3, h4 { line-height: 1.25; letter-spacing: -.025em; }
 h2 { font-size: clamp(1.7rem, 3.1vw, 2.4rem); margin-bottom: 20px; }
 h4 { font-size: 1.22rem; color: var(--heading); }
