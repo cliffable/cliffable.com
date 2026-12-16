@@ -991,7 +991,7 @@ body { font-size: var(--font-size-body); overflow-wrap: anywhere; }
 header { background: var(--header-background); border: none; padding: 17px 0; }
 .logo a { display: flex; }
 .logo img { height: 49px; }
-:root:not([data-theme="dark"]) header .logo img { content: url("/assets/logos/cliffable-logo-orange-v2.svg"); }
+:root:not([data-theme="dark"]) header .logo img { content: url("/assets/logos/cliffable-logo-black-v2.svg"); }
 .header-inner { gap: 30px; }
 .main-nav { margin-left: auto; gap: clamp(16px, 3vw, 38px); }
 .main-nav a, .main-nav a:hover { color: var(--header-text); }
