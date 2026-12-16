@@ -1220,4 +1220,4 @@ main p a:hover, .contents a:hover, .engineering-note-link:hover {
   padding: clamp(16px, 2vw, 24px);
 }
 .project-purpose h3 { margin: 0 0 8px; font-size: 1.3em; }
-.project-purpose p { margin: 0; }
+.project-purpose p:last-child { margin-bottom: 0; }

@@ -78,30 +78,44 @@
     <section>
       <div class="container">
 
-        <!-- CONTEXT -->
-        <h2>Context</h2>
+        <!-- REQUIREMENT -->
+        <h2 id="context">Requirement</h2>
 
         <div class="content-block">
-
           <p>
-            This project was developed for <a href="https://cliffsmithguitarlessons.co.uk/" target="_blank" rel="noopener noreferrer">Cliff Smith Guitar Lessons</a>, my business providing one-to-one online guitar tuition via Zoom.
+            I needed a way to automatically generate concise, accurate and personalised lesson summaries for pupils of
+            <a href="https://cliffsmithguitarlessons.co.uk/" target="_blank" rel="noopener noreferrer">Cliff Smith Guitar Lessons</a>,
+            my online guitar teaching business.
           </p>
 
           <p>
-            Zoom's built-in AI Companion summaries were long and repetitive, often including social conversation and meeting logistics while omitting useful technical instructions. Pupils needed practical notes to refer to between lessons, not a general meeting record.
+            The summaries needed to capture the technical details of each lesson and give pupils clear guidance on
+            what to practise and how to practise it.
           </p>
 
           <p>
-            I spent several hours trying to adapt Zoom's native summaries. Although I could design custom templates, I could not find a way to apply them to my lessons. A higher-tier subscription appeared to be required, but the requirements were unclear and even attempting a paid upgrade did not resolve the problem.
+            Zoom's built-in AI Companion summaries were long and repetitive, often including social conversation
+            and meeting logistics while omitting important musical and technical instructions.
+          </p>
+
+          <p>
+            Despite spending several hours exploring Zoom's customisation options, including creating custom templates
+            and attempting a subscription upgrade, I was unable to configure the service to meet these requirements.
           </p>
 
           <aside class="project-purpose" aria-labelledby="purpose-title">
-            <h3 id="purpose-title">Why I built it</h3>
-            <p>I wanted pupils to know what to practise and how to practise it. The application turns each
-              Zoom transcript into concise lesson notes that capture the technical details we worked on.
-              I review the notes before sending them to the pupil.</p>
+            <h3 id="purpose-title">Solution</h3>
+            <p>
+              I designed and built a serverless application integrating AWS, Zoom and OpenAI to automatically
+              generate structured lesson summaries from Zoom transcripts.
+            </p>
+            <p>
+              Lesson content is organised under eight predefined headings, with only those relevant to each lesson included.
+            </p>
+            <p>
+              Each summary is automatically emailed to me for review before I forward it to the pupil.
+            </p>
           </aside>
-
         </div>
 
         <!-- ARCHITECTURE -->
