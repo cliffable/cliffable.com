@@ -19,7 +19,7 @@
   --highlight: #92400e;
   --hover: #92400e;
   --header-accent: #fb923c;
-  --callout-edge: #e57724;
+  --image-border: #e57724;
   --border-radius: 12px;
   --content-width: 1160px;
   --font-size-body: 17px;
@@ -46,7 +46,7 @@
   --highlight: #fb923c;
   --hover: #fdba74;
   --header-accent: #fb923c;
-  --callout-edge: #fb923c;
+  --image-border: #fb923c;
 }
 
 /* RESET */
@@ -598,7 +598,6 @@ li {
   height: auto;
   margin: 0 auto;
   border-radius: 8px;
-  border: 1px solid #e5e5e5;
   cursor: zoom-in;
 }
 
@@ -1171,8 +1170,7 @@ body:has(.engineering-notes-hero, .engineering-note-article-hero),
 .hero div.tags span { display: inline-flex; gap: 8px; align-items: center; padding-inline: 10px; }
 .tags img { background: white; border-radius: 4px; padding: 2px; width: 23px; height: 23px; object-fit: contain; }
 :is(.hero .project-date,.hero .engineering-note-date) { color: var(--highlight); }
-section.about, #engineering-notes, .engineering-notes-list, #projects, main:has(.projects-grid) section:has(.projects-grid),
-.engineering-note-featured-image { background: var(--surface); }
+section.about, #engineering-notes, .engineering-notes-list, #projects, main:has(.projects-grid) section:has(.projects-grid) { background: var(--surface); }
 section.about .about-text { max-width: none; }
 main:has(.about-page,.contact-intro) section.about img { display: none; }
 .engineering-note-card { background: var(--background); }
@@ -1180,8 +1178,7 @@ main:has(.about-page,.contact-intro) section.about img { display: none; }
   background: color-mix(in srgb, var(--surface) 65%, var(--background));
   border-color: var(--line);
 }
-.project-card img, .engineering-note-thumbnail img, .engineering-note-featured-image img,
-.engineering-note-inline-image img, .architecture-diagram {
+.project-card img, .engineering-note-thumbnail img {
   outline: 1px solid var(--line);
   border-radius: calc(var(--border-radius) * .6);
 }
@@ -1197,10 +1194,9 @@ main:has(.about-page,.contact-intro) section.about img { display: none; }
 .article-section.tinted { background: var(--surface); }
 .article-section > h2 { scroll-margin-top: 40px; }
 .article-section .article-body { margin-bottom: 0; }
-.article-section:not(.tinted) :is(.project-architecture, .engineering-note-inline-image) {
-  background: var(--surface);
-  border-radius: var(--border-radius);
-  padding: clamp(14px, 2vw, 26px);
+.engineering-note-featured-image img, .engineering-note-inline-image img, .architecture-diagram {
+  border: 1px solid var(--image-border);
+  border-radius: calc(var(--border-radius) * .6);
 }
 .article-body > :first-child { margin-top: 0; }
 .article-body > :last-child { margin-bottom: 0; }
@@ -1212,12 +1208,3 @@ main p a:hover, .contents a:hover, .engineering-note-link:hover {
   color: var(--hover);
   opacity: 1;
 }
-.project-purpose {
-  border-left: 5px solid var(--callout-edge);
-  border-radius: 0 var(--border-radius) var(--border-radius) 0;
-  background: var(--callout-background);
-  margin-top: 26px;
-  padding: clamp(16px, 2vw, 24px);
-}
-.project-purpose h3 { margin: 0 0 8px; font-size: 1.3em; }
-.project-purpose p:last-child { margin-bottom: 0; }

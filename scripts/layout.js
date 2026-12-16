@@ -107,7 +107,6 @@
   resize();
   wide.addEventListener('change', resize);
 
-  let tintNext = false;
   const links = headings.map((h, index) => {
     const name = h.textContent.trim().replace(/\s+/g, ' ');
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
@@ -131,9 +130,7 @@
     body.classList.add('article-body');
     const section = document.createElement('div');
     section.className = 'article-section';
-    section.classList.toggle('tinted', tintNext);
-    // A shaded closing callout already supplies the contrast before the next heading.
-    tintNext = !tintNext && !body.querySelector(':scope > .project-purpose:last-child');
+    section.classList.toggle('tinted', index % 2 === 1);
     h.before(section);
     section.append(h, body);
     return link;
