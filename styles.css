@@ -27,7 +27,7 @@
   --heading: #f7f8f9;
   --body-text: #e0e2e5;
   --muted: #c3cad3;
-  --header-background: #191b1f;
+  --header-background: #141414;
   --header-text: #ffffff;
   --hero-gradient-start: #202020;
   --hero-gradient-end: #303030;
@@ -1036,12 +1036,11 @@ main p a { text-decoration: underline; text-underline-offset: 3px; }
 h2, h3, h4 { line-height: 1.25; letter-spacing: -.025em; }
 h2 { font-size: clamp(1.7rem, 3.1vw, 2.4rem); margin-bottom: 20px; }
 h4 { font-size: 1.22rem; color: var(--heading); }
-.hero, section.about, [data-theme="dark"] .page-end, [data-theme="dark"] footer {
+.hero, section.about {
   background: linear-gradient(108deg, var(--hero-gradient-start), var(--hero-gradient-end));
   border: none;
 }
 footer { background: var(--header-background); border: none; }
-[data-theme="dark"] .page-end > :is(section.about, footer) { background: transparent; }
 .hero { padding: var(--section-spacing) 0; }
 .hero h1 {
   max-width: 25ch;
