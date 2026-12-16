@@ -50,6 +50,15 @@
     </section>`);
   }
   const icons = new Map(Object.entries({
+    "Cybersecurity": "audit-cybersecurity",
+    "Risk Assessment": "audit-risk-assessment",
+    "Identity & Access Management": "audit-identity-access-management",
+    "Endpoint Security": "audit-endpoint-security",
+    "Network Security": "audit-network-security",
+    "Infrastructure Security": "audit-infrastructure-security",
+    "Monitoring & Alerting": "audit-monitoring-alerting",
+    "Disaster Recovery": "audit-disaster-recovery",
+    "Defence in Depth": "audit-defence-in-depth",
     "AWS": "aws",
     "Zoom": "zoom-icon",
     "Python": "python",
