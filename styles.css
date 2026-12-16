@@ -1204,7 +1204,7 @@ main:has(.contact-intro) + .page-end section.about img { display: none; }
 .article-section > h2 { scroll-margin-top: 40px; }
 .article-section .article-body { margin-bottom: 0; }
 [data-theme="dark"] :is(.architecture-diagram, .engineering-note-featured-image img,
-  .engineering-note-inline-image img, .project-card img, .engineering-note-thumbnail img) {
+  .engineering-note-inline-image img, .project-card img, .engineering-note-thumbnail img, #lightbox-img) {
   filter: brightness(var(--diagram-brightness));
 }
 .engineering-note-featured-image img, .engineering-note-inline-image img, .architecture-diagram {
