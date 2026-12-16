@@ -8,7 +8,7 @@ To keep changes, copy both themes, replace the first two rules in styles.css (fr
 
 ## New content
 
-Copy a template into the corresponding project or note directory. Replace the sample tags and dates. Keep section headings as h2 inside the article container. The contents list uses these headings and respects existing IDs. Use a unique ID when you want a stable anchor. Headings remain plain. Every second section body uses the surface colour in both themes. To highlight a paragraph, use the following markup. Supported kinds are decision, cost, security, challenge and result.
+Copy a template into the corresponding project or note directory. Replace the sample tags and dates. Keep section headings as h2 inside the article container. The contents list uses these headings and respects existing IDs. Use a unique ID when you want a stable anchor. Headings remain plain. Every second section, including its heading, uses the surface colour in both themes. To highlight a paragraph, use the following markup. Supported kinds are decision, cost, security, challenge and result.
 
 ```html
 <aside class="callout" data-kind="decision">
@@ -21,6 +21,6 @@ Copy a template into the corresponding project or note directory. Replace the sa
 
 SVGs are local Lucide icons under assets/icons with the licence alongside them. No build step is required. Merging to main triggers the existing deployment workflow. Review before merging.
 
-Undo and Redo restore complete palette and sizing snapshots, including Reset all. History lasts for the current playground session, up to 100 changes. The notes controls set the Engineering Notes colours independently. Highlight is used for dates in dark mode.
+Undo and Redo restore complete palette and sizing snapshots, including Reset all. History lasts for the current playground session, up to 100 changes. The notes controls set the Engineering Notes colours independently. Highlight controls the hero date in both modes. Header accent sets the toggle and navigation underline. Callout edge sets the orange rule on the lesson summary project.
 
 Service badges use the shared map in scripts/layout.js. Put a matching SVG under assets/icons/services and add its name to the map for a new service. Unknown tags display as plain text. The service artwork comes from the Gilbarbara Logos collection via Iconify (CC0, https://github.com/gilbarbara/logos). Trademarks belong to their respective owners. The shared About fallback in scripts/layout.js uses the homepage biography. Update it alongside the three original About sections if changing the bio.

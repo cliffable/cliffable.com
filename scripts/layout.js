@@ -118,7 +118,7 @@
     nav.append(link);
 
     // Projects already group the body. Group the paragraphs and figures in
-    // notes without moving the heading or changing its navigation target.
+    // notes and keep the original heading as the navigation target.
     let body = h.nextElementSibling;
     if (!body?.matches('.content-block')) {
       body = document.createElement('div');
@@ -128,7 +128,11 @@
       }
     }
     body.classList.add('article-body');
-    if (index % 2 === 1) body.classList.add('tinted');
+    const section = document.createElement('div');
+    section.className = 'article-section';
+    section.classList.toggle('tinted', index % 2 === 1);
+    h.before(section);
+    section.append(h, body);
     return link;
   });
   let current;
