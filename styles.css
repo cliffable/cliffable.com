@@ -1073,7 +1073,7 @@ footer { background: var(--header-background); border: none; }
   font-size: .85rem;
   font-weight: 600;
 }
-.hero + section:not(:where(#projects)) { border-top: none; }
+.hero + section { border-top: none; }
 .project-card, .engineering-note-card, .comparison-table-wrapper { box-shadow: 0 5px 22px #09274c0a; }
 .project-card { padding: 22px; background: var(--background); }
 .project-card-link:hover .project-card { border-color: var(--accent); box-shadow: 0 8px 25px #0c469122; }
@@ -1165,7 +1165,7 @@ pre { overflow-x: auto; padding: 18px; background: var(--surface); border-radius
 .tags img { background: white; border-radius: 4px; padding: 2px; width: 23px; height: 23px; object-fit: contain; }
 :is(.hero .project-date,.hero .engineering-note-date) { color: var(--highlight); }
 #engineering-notes, .engineering-notes-list, #projects, main:has(.projects-grid) section:has(.projects-grid) { background: var(--surface); }
-:root:not([data-theme="dark"]) main section:is(:has(.featured-cards), .engineering-notes-list) { background: var(--background); }
+:root:not([data-theme="dark"]) main section:is(:has(.featured-cards), .engineering-notes-list, #projects, #engineering-notes) { background: var(--background); }
 section.about .about-text { max-width: none; }
 main:has(.about-page,.contact-intro) + .page-end section.about img { display: none; }
 .engineering-note-card { background: var(--background); }
