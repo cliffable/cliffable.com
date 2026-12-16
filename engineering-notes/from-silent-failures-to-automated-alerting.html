@@ -82,10 +82,6 @@
         <section class="hero engineering-note-article-hero">
             <div class="container engineering-note-container">
 
-                <p class="engineering-note-article-meta">
-                    Operations • Monitoring • AWS
-                </p>
-
                 <p class="engineering-note-date">
                     Published May 2026
                 </p>
@@ -98,26 +94,13 @@
                     stability and operational visibility.
                 </p>
 
-            </div>
-        </section>
-
-        <!-- FEATURED IMAGE -->
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/from-silent-failures-to-automated-alerting/csgl-lightsail-production-architecture.png"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/from-silent-failures-to-automated-alerting/csgl-lightsail-production-architecture.png"
-                        alt="AWS Lightsail WordPress production architecture with monitoring and alerting">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    Production Lightsail WordPress architecture with Route 53 health checks, CloudWatch alarms, SNS
-                    notifications and snapshot-based recovery.
-                </p>
+                <div class="tags">
+                    <span>WordPress</span>
+                    <span>Amazon Lightsail</span>
+                    <span>Amazon Route 53</span>
+                    <span>Amazon CloudWatch</span>
+                    <span>Amazon SNS</span>
+                </div>
 
             </div>
         </section>
@@ -184,6 +167,21 @@
                     <li>SNS sends email notifications when alarms move into the ALARM state</li>
                     <li>Lightsail alarms provide instance-level visibility into resource pressure and status failures</li>
                 </ul>
+
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/from-silent-failures-to-automated-alerting/csgl-lightsail-production-architecture.png"
+                        class="lightbox-trigger">
+
+                        <img src="../assets/images/engineering-notes/from-silent-failures-to-automated-alerting/csgl-lightsail-production-architecture.png"
+                            alt="AWS Lightsail WordPress production architecture with monitoring and alerting">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        Production Lightsail WordPress architecture with Route 53 health checks, CloudWatch alarms, SNS
+                        notifications and snapshot-based recovery.
+                    </p>
+                </div>
 
                 <h2>Testing the alerting path</h2>
 
