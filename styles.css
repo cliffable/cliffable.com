@@ -1073,7 +1073,7 @@ footer { background: var(--header-background); border: none; }
   font-size: .85rem;
   font-weight: 600;
 }
-.hero + section { border-top: none; }
+.hero + section:not(:where(#projects)) { border-top: none; }
 .project-card, .engineering-note-card, .comparison-table-wrapper { box-shadow: 0 5px 22px #09274c0a; }
 .project-card { padding: 22px; background: var(--background); }
 .project-card-link:hover .project-card { border-color: var(--accent); box-shadow: 0 8px 25px #0c469122; }
