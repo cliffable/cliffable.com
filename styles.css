@@ -11,11 +11,6 @@
   --surface: #f0f3f7;
   --line: #cbd3de;
   --callout-background: #f0f3f7;
-  --notes-start: #f5f6f7;
-  --notes-end: #d7dadd;
-  --notes-accent: #b45309;
-  --notes-surface: #f3f3f4;
-  --notes-callout: #f3f3f4;
   --highlight: #92400e;
   --hover: #92400e;
   --header-accent: #fb923c;
@@ -38,11 +33,6 @@
   --surface: #2a2e34;
   --line: #49515c;
   --callout-background: #2a2e34;
-  --notes-start: #292a2d;
-  --notes-end: #373a3f;
-  --notes-accent: #fb923c;
-  --notes-surface: #2d2e31;
-  --notes-callout: #2d2e31;
   --highlight: #fb923c;
   --hover: #fdba74;
   --header-accent: #fb923c;
@@ -1158,20 +1148,11 @@ pre { overflow-x: auto; padding: 18px; background: var(--surface); border-radius
 .callout strong { display: block; font-size: 1.28em; margin-bottom: 6px; }
 .callout p { margin: 0; }
 
-/* Engineering Notes have their own palette, including their index. */
-body:has(.engineering-notes-hero, .engineering-note-article-hero),
-#engineering-notes {
-  --accent: var(--notes-accent);
-  --surface: var(--notes-surface);
-  --callout-background: var(--notes-callout);
-  --hero-gradient-start: var(--notes-start);
-  --hero-gradient-end: var(--notes-end);
-}
 .hero div.tags span { display: inline-flex; gap: 8px; align-items: center; padding-inline: 10px; }
 .tags img { background: white; border-radius: 4px; padding: 2px; width: 23px; height: 23px; object-fit: contain; }
 :is(.hero .project-date,.hero .engineering-note-date) { color: var(--highlight); }
 section.about, #engineering-notes, .engineering-notes-list, #projects, main:has(.projects-grid) section:has(.projects-grid) { background: var(--surface); }
-:root:not([data-theme="dark"]) main section:has(.featured-cards) { background: var(--background); }
+:root:not([data-theme="dark"]) main section:is(:has(.featured-cards), .engineering-notes-list) { background: var(--background); }
 section.about .about-text { max-width: none; }
 main:has(.about-page,.contact-intro) section.about img { display: none; }
 .engineering-note-card { background: var(--background); }
