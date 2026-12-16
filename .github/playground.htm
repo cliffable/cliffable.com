@@ -91,6 +91,7 @@ function controls() {
   const fields = get('fields');
   fields.replaceChildren();
   for (const key of Object.keys(defaults[0])) {
+    if (!dark && key === '--header-background') continue;
     const group = dark && key in values[1] ? values[1] : values[0];
     const val = group[key];
     const label = document.createElement('label');

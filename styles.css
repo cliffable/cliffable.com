@@ -1027,10 +1027,17 @@ main p a { text-decoration: underline; text-underline-offset: 3px; }
 h2, h3, h4 { line-height: 1.25; letter-spacing: -.025em; }
 h2 { font-size: clamp(1.7rem, 3.1vw, 2.4rem); margin-bottom: 20px; }
 h4 { font-size: 1.22rem; color: var(--heading); }
+:root:not([data-theme="dark"]) header,
 .hero, .page-end, main > section.about, footer {
   background: linear-gradient(108deg, var(--hero-gradient-start), var(--hero-gradient-end));
   border: none;
 }
+/* Align the gradient across the navigation and title, including wrapped mobile headers. */
+:root:not([data-theme="dark"]) :is(header, main > .hero:first-child) {
+  background-size: 100% var(--masthead-height, 100%);
+  background-repeat: no-repeat;
+}
+:root:not([data-theme="dark"]) main > .hero:first-child { background-position: bottom; }
 .page-end > footer { background: transparent; }
 .hero { padding: var(--section-spacing) 0; }
 .hero h1 {
