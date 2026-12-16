@@ -1,0 +1,58 @@
+{
+  "migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf": {
+    "summary": "How production instability and sustained hostile traffic led to a migration behind CloudFront and AWS WAF, with Route 53 consolidation, protected origin access and staged production testing.",
+    "topics": "AWS • Security • Operations",
+    "src": "/assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png",
+    "alt": "Current CSGL production architecture showing Route 53, CloudFront, AWS WAF and a protected AWS Lightsail WordPress origin"
+  },
+  "aws-cost-protection-strategy": {
+    "summary": "How a billing audit led to a layered AWS cost protection strategy using budget alerts, monthly reviews, region restrictions and IAM guardrails to reduce the risk of unexpected charges.",
+    "topics": "AWS • FinOps • IAM"
+  },
+  "a-wordpress-infrastructure-review": {
+    "summary": "A security alert prompted a wider review of my WordPress infrastructure, leading to improvements across server configuration, domain management, DNS architecture and operational security.",
+    "topics": "WordPress • AWS Lightsail • Infrastructure",
+    "src": "/assets/images/engineering-notes/a-wordpress-infrastructure-review/wordpress-infrastructure-review-before-and-after.png",
+    "alt": "Before and after comparison of a WordPress infrastructure review",
+    "home_summary": "How a security alert and monitoring alarms led to a broader review of my WordPress infrastructure, exposing weaknesses in security, domain management and operational processes."
+  },
+  "organising-domains-dns-and-ssl-in-aws": {
+    "summary": "How I consolidated Cliffable domains into a dedicated AWS account and built HTTPS redirects for secondary domains using Route 53, CloudFront, ACM and S3.",
+    "topics": "AWS • DNS • Networking"
+  },
+  "when-a-1gb-lightsail-instance-wasnt-enough": {
+    "summary": "A production outage revealed how little headroom remained on a 1 GB Lightsail instance, leading to a deeper look at capacity planning, memory pressure and the decision to upgrade.",
+    "topics": "AWS • Capacity • Operations"
+  },
+  "the-night-monitoring-paid-for-itself": {
+    "summary": "How monitoring and alerting detected a real production outage and helped trace the root cause to memory exhaustion, migration PHP settings and a stale plugin reference.",
+    "topics": "AWS • Monitoring • Operations"
+  },
+  "from-silent-failures-to-automated-alerting": {
+    "title": "From silent failures to automated alerting",
+    "summary": "How intermittent WordPress outages after a Lightsail migration led to swap configuration, Route 53 health checks, CloudWatch alarms and SNS email notifications for automated failure detection.",
+    "topics": "AWS • Monitoring • Operations",
+    "src": "/assets/images/engineering-notes/from-silent-failures-to-automated-alerting/cloudwatch-alarm-email-alert.png",
+    "alt": "CloudWatch alarm email notification showing a website down alert",
+    "month_only": "Published May 2026",
+    "full_date": "Published 26 May 2026"
+  },
+  "rethinking-backups-after-a-failed-restore": {
+    "title": "Rethinking backups after a failed restore",
+    "summary": "How a failed WordPress restore test exposed weaknesses in my backup strategy and led to a simpler, recovery-first approach using AWS Lightsail snapshots, Lambda automation and monitoring.",
+    "topics": "AWS • Operations • Backups",
+    "src": "/assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-production-architecture.png",
+    "alt": "AWS Lightsail backup and recovery architecture diagram",
+    "month_only": "Published May 2026",
+    "full_date": "Published 25 May 2026"
+  },
+  "improving-my-local-development-workflow": {
+    "summary": "How Live Server and automatic code formatting improved the speed, structure and efficiency of building Cliffable locally.",
+    "topics": "VS Code • Workflow • Static Sites",
+    "src": "/assets/images/engineering-notes/improving-my-local-development-workflow/vscode-automatic-html-formatting.png"
+  },
+  "building-my-first-cicd-pipeline": {
+    "topics": "AWS • CI/CD • GitHub Actions",
+    "alt": "Automated deployment pipeline architecture diagram"
+  }
+}

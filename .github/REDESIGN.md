@@ -38,3 +38,20 @@ come first, with filenames breaking ties. Updates do not affect ordering.
 Edit the three filenames in `featured` in `.github/project_cards.json` to choose and order the
 featured cards. Omit the .html extension. Optional overrides preserve existing card wording and
 images. Use title, summary, src and alt as needed, with site-root image paths.
+
+## Engineering Notes
+
+The deployment workflow runs `python3 .github/notes_index.py` before the sitemap and S3 sync.
+Run the same command from the repository root to refresh both lists for local preview.
+Deployment generates the HTML in the build workspace and does not commit it back to GitHub.
+
+Add each article as a separate HTML file in engineering-notes using the template. Supply a full
+publication date such as Published 17 December 2026, an H1, topics or badges, and an introduction.
+The first article image supplies the thumbnail. The index lists all notes newest first and the
+homepage shows the first four. Same-day notes use reverse filename order. Only add a note to
+the deployment branch when ready to publish.
+
+Existing card copy, custom thumbnails and the two legacy month-only date mappings are preserved
+in .github/note_cards.json. Optional fields keyed by filename without .html include summary,
+home_summary, title, topics, src and alt. Use root-relative thumbnail paths. Leave the generated
+regions in both index files intact.

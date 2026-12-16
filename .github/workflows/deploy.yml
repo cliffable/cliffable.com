@@ -29,6 +29,9 @@ jobs:
       - name: Generate projects index
         run: python3 .github/project_index.py
 
+      - name: Generate Engineering Notes index and homepage cards
+        run: python3 .github/notes_index.py
+
       - name: Generate sitemap
         run: python3 scripts/generate-sitemap.py
 
