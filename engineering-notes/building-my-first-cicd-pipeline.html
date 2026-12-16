@@ -64,10 +64,6 @@
         <section class="hero engineering-note-article-hero">
             <div class="container engineering-note-container">
 
-                <p class="engineering-note-article-meta">
-                    AWS • CI/CD • GitHub Actions
-                </p>
-
                 <p class="engineering-note-date">
                     Published 23 May 2026
                 </p>
@@ -79,23 +75,18 @@
                     CloudFront invalidation.
                 </p>
 
-            </div>
-        </section>
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/building-my-first-cicd-pipeline/automated-deployment-pipeline.png"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/building-my-first-cicd-pipeline/automated-deployment-pipeline.png"
-                        alt="GitHub Actions automated deployment pipeline architecture diagram">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    From local code changes to automated live deployment.
-                </p>
+                <div class="tags">
+                    <div class="badge-row">
+                        <span>GitHub</span>
+                        <span>GitHub Actions</span>
+                        <span>OpenID Connect</span>
+                    </div>
+                    <div class="badge-row">
+                        <span>AWS IAM</span>
+                        <span>Amazon S3</span>
+                        <span>Amazon CloudFront</span>
+                    </div>
+                </div>
 
             </div>
         </section>
@@ -131,6 +122,21 @@
                     The automated deployment pipeline connects GitHub, GitHub Actions and AWS into a single workflow
                     that deploys website updates automatically whenever new code is pushed to the repository.
                 </p>
+
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/building-my-first-cicd-pipeline/automated-deployment-pipeline.png"
+                        class="lightbox-trigger">
+
+                        <img src="../assets/images/engineering-notes/building-my-first-cicd-pipeline/automated-deployment-pipeline.png"
+                            alt="GitHub Actions automated deployment pipeline architecture diagram">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        From local code changes to automated live deployment.
+                    </p>
+                </div>
+
                 <p>
                     When code is pushed to the main branch, GitHub Actions automatically triggers a workflow defined
                     inside the repository. The workflow authenticates to AWS using OpenID Connect (OIDC), temporarily
