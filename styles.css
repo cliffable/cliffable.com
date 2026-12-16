@@ -1081,6 +1081,7 @@ footer { background: var(--header-background); border: none; }
   padding-block: clamp(32px, 4vw, var(--section-spacing));
 }
 .about-profile > section:nth-of-type(odd):not(.hero) { background: var(--surface); }
+:root:not([data-theme="dark"]) .about-profile > .about-page + section { background: var(--background); }
 .about-profile .about-text > :last-child { margin-bottom: 0; }
 .project-card, .engineering-note-card, .comparison-table-wrapper { box-shadow: 0 5px 22px #09274c0a; }
 .project-card { padding: 22px; background: var(--background); }
@@ -1175,7 +1176,7 @@ pre { overflow-x: auto; padding: 18px; background: var(--surface); border-radius
 #engineering-notes, .engineering-notes-list, #projects, main:has(.projects-grid) section:has(.projects-grid) { background: var(--surface); }
 :root:not([data-theme="dark"]) main section:is(:has(.featured-cards), .engineering-notes-list, #projects, #engineering-notes) { background: var(--background); }
 section.about .about-text { max-width: none; }
-main:has(.about-page,.contact-intro) + .page-end section.about img { display: none; }
+main:has(.contact-intro) + .page-end section.about img { display: none; }
 .engineering-note-card { background: var(--background); }
 .project-card, .engineering-note-card, .homepage-engineering-notes .engineering-note-card:first-child {
   background: color-mix(in srgb, var(--surface) 65%, var(--background));

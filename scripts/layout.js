@@ -18,7 +18,7 @@
   }
 
   const main = document.querySelector('main');
-  if (main && !main.querySelector('section.about')) {
+  if (main && !main.matches('.about-profile') && !main.querySelector('section.about')) {
     main.insertAdjacentHTML('beforeend', `<section class="about">
       <div class="container">
         <h3>About</h3>
