@@ -69,6 +69,8 @@
     "Lightsail": "aws-lightsail",
     "CloudFront": "aws-cloudfront",
     "WAF": "aws-waf",
+    "NAT Gateway": "nat-gateway",
+    "Gateway VPC Endpoints": "gateway-endpoints",
     "VPC": "aws-vpc",
     "EC2": "aws-ec2",
     "Elastic Load Balancing": "aws-elb",

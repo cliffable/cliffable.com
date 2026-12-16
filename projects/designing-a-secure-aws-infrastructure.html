@@ -72,42 +72,72 @@
                     Designing, implementing and validating a secure AWS architecture with private networking, controlled
                     administrative access, Gateway VPC Endpoints and a custom least-privilege IAM policy.
                 </p>
-        <div class="tags"><span>AWS</span><span>VPC</span><span>EC2</span><span>IAM</span></div>
-      </div>
+                <div class="tags">
+                    <div class="badge-row">
+                        <span>Amazon VPC</span>
+                        <span>Amazon EC2</span>
+                        <span>AWS IAM</span>
+                        <span>Amazon S3</span>
+                    </div>
+                    <div class="badge-row">
+                        <span>Amazon DynamoDB</span>
+                        <span>NAT Gateway</span>
+                        <span>Gateway VPC Endpoints</span>
+                        <span>Python</span>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section>
             <div class="container">
 
-                <!-- CONTEXT -->
-                <h2>Context</h2>
+                <h2 id="context">Requirement</h2>
 
                 <div class="content-block">
                     <p>
-                        This project was built as a security-focused AWS infrastructure challenge. I was given a set of
-                        technical
-                        and security requirements, but not a finished architecture to reproduce.
+                        As part of a security-focused AWS infrastructure challenge, I was given a set of technical and
+                        security requirements and tasked with designing, implementing and validating an appropriate
+                        architecture.
                     </p>
 
                     <p>
-                        Unlike previous labs, I designed the complete architecture in PowerPoint, including the route
-                        tables and IAM permissions policy, before creating any AWS resources. I then implemented the
-                        design, diagnosed the issues that arose and validated the
-                        completed
-                        infrastructure using a supplied Python script.
+                        The workload needed to run on an EC2 instance in a private subnet, with no public IP address
+                        and controlled SSH access for administration. Internet connectivity was required temporarily to
+                        install Python dependencies.
                     </p>
 
-                    <p><strong>Key requirements:</strong></p>
+                    <p>
+                        The instance also required read-only access to Amazon S3 and read and write access to Amazon
+                        DynamoDB, with delete operations prohibited. Access to both services needed to remain available
+                        after internet connectivity was removed.
+                    </p>
+                </div>
 
-                    <ul>
-                        <li>Place the workload EC2 instance in a private subnet with no public IP address.</li>
-                        <li>Provide secure SSH administration without exposing the private instance directly to the
-                            internet.</li>
-                        <li>Allow temporary internet access only while installing the required Python packages.</li>
-                        <li>Provide read-only access to Amazon S3.</li>
-                        <li>Provide read and write access to DynamoDB while preventing delete operations.</li>
-                        <li>Maintain access to S3 and DynamoDB after removing all workload internet connectivity.</li>
-                    </ul>
+                <h2 id="solution">Solution</h2>
+
+                <div class="content-block">
+                    <p>
+                        I designed the complete architecture in PowerPoint before creating any AWS resources, including
+                        the network topology, routing configuration and IAM permissions policy.
+                    </p>
+
+                    <p>
+                        I implemented a custom VPC with public and private subnets, using a bastion host for SSH
+                        administration and a NAT Gateway to provide temporary outbound internet connectivity.
+                    </p>
+
+                    <p>
+                        I configured Gateway VPC Endpoints for Amazon S3 and DynamoDB to enable private connectivity to
+                        both services, and wrote a custom least-privilege IAM policy to enforce the required
+                        permissions.
+                    </p>
+
+                    <p>
+                        After removing the internet route from the private subnet, I validated the completed
+                        architecture using a supplied Python script, confirming that all connectivity and access
+                        requirements had been met.
+                    </p>
                 </div>
 
                 <!-- ARCHITECTURE -->
