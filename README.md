@@ -130,3 +130,11 @@ Estimated total: **~$0.50–$1/month at low traffic**
 - Add more project pages
 - Improve deployment automation
 - Expand architecture documentation
+
+---
+
+## Copyright and reuse
+
+© 2026 Cliff Smith. All rights reserved. This repository is public for portfolio review. Please [contact me](https://cliffable.com/contact.html) for permission before reusing my original code or content, unless your use is already permitted.
+
+See the [copyright notice](LICENSE) for the scope of this reservation, earlier MIT grants and third-party materials.

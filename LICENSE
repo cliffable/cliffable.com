@@ -1,21 +1,25 @@
-MIT License
+Cliffable copyright notice
 
-Copyright (c) 2026 Cliff Smith
+Copyright © 2026 Cliff Smith. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This notice applies to original material in this repository to the extent
+that Cliff Smith owns the rights in it. This includes website code, templates,
+written content, original graphics, diagrams, photographs and branding.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The repository is public so that visitors can inspect the work as part of
+Cliff Smith's professional portfolio. This notice grants no permission to
+copy, modify, redistribute, publish, sell or otherwise reuse the material.
+Please obtain prior written permission from the rights holder for any use
+that is not already permitted.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+This notice does not limit rights under applicable law, GitHub's Terms of
+Service or any licence previously granted. Third-party materials, including
+icons, logos and certification badges, remain subject to their respective
+owners' rights and terms.
+
+Earlier MIT-licensed material
+
+This change takes effect on 16 December 2026 for revisions containing this
+notice. Material previously made available under the MIT licence remains
+available under that licence as previously granted. The original notice and
+terms are preserved in .github/previous-MIT.txt for that material only.
