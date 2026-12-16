@@ -1208,3 +1208,6 @@ main p a:hover, .contents a:hover, .engineering-note-link:hover {
   color: var(--hover);
   opacity: 1;
 }
+
+/* Balance the two desktop rows of hosting service badges. */
+.hero .hosting-services { max-width: 960px; }
