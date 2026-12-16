@@ -1050,7 +1050,10 @@ footer { background: var(--header-background); border: none; }
   line-height: 1.12;
   text-wrap: balance;
 }
-.hero p { max-width: 74ch; font-size: 1.1em; }
+.contact-details { background: var(--background); }
+.contact-intro .contact-photo { display: block; margin-bottom: 18px; }
+.contact-intro p:last-child { margin-bottom: 0; }
+.hero p, .contact-intro p { max-width: 74ch; font-size: 1.1em; }
 .hero .project-date, .hero .engineering-note-date {
   color: var(--accent);
   font-size: .82rem;
@@ -1074,7 +1077,7 @@ footer { background: var(--header-background); border: none; }
   font-weight: 600;
 }
 .hero + section { border-top: none; }
-.about-profile .page-hero h1 { max-width: none; margin: 0; }
+.hero.page-hero h1 { max-width: none; margin: 0; }
 .about-profile > section:not(.hero) {
   background: var(--background);
   border: none;
@@ -1154,7 +1157,7 @@ footer { background: var(--header-background); border: none; }
   .container { padding-inline: 17px; }
   .hero, section { padding-block: calc(var(--section-spacing) * .68); }
   .logo img { height: 38px; }
-  .hero p { font-size: 1em; }
+  .hero p, .contact-intro p { font-size: 1em; }
   .tags span { padding: 3px 9px; font-size: .78rem; }
   .callout[data-kind] { padding: 14px; }
   .engineering-note-card, .homepage-engineering-notes .engineering-note-card:first-child { padding: 16px; }
