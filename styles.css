@@ -23,18 +23,18 @@
   --section-spacing: 48px;
 }
 [data-theme="dark"] {
-  --background: #242527;
+  --background: #141414;
   --heading: #f7f8f9;
   --body-text: #e0e2e5;
   --muted: #c3cad3;
   --header-background: #191b1f;
   --header-text: #ffffff;
-  --hero-gradient-start: #272a2e;
-  --hero-gradient-end: #313945;
+  --hero-gradient-start: #202020;
+  --hero-gradient-end: #303030;
   --accent: #fb923c;
-  --surface: #2a2e34;
+  --surface: #252525;
   --line: #49515c;
-  --callout-background: #2a2e34;
+  --callout-background: #252525;
   --highlight: #fb923c;
   --hover: #fdba74;
   --header-accent: #fb923c;
