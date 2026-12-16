@@ -1082,6 +1082,8 @@ footer { background: var(--header-background); border: none; }
 }
 .about-profile > section:nth-of-type(odd):not(.hero) { background: var(--surface); }
 :root:not([data-theme="dark"]) .about-profile > .about-page + section { background: var(--background); }
+:root:not([data-theme="dark"]) .about-profile > :is(.about-page, .about-page + section) { padding-bottom: 0; }
+:root:not([data-theme="dark"]) .about-profile > :is(.about-page + section, .about-page + section + section) { padding-top: clamp(28px, 3vw, 36px); }
 .about-profile .about-text > :last-child { margin-bottom: 0; }
 .project-card, .engineering-note-card, .comparison-table-wrapper { box-shadow: 0 5px 22px #09274c0a; }
 .project-card { padding: 22px; background: var(--background); }
