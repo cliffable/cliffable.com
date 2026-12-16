@@ -80,10 +80,6 @@
         <section class="hero engineering-note-article-hero">
             <div class="container engineering-note-container">
 
-                <p class="engineering-note-article-meta">
-                    AWS • Security • Operations
-                </p>
-
                 <p class="engineering-note-date">
                     Published 4 September 2026
                 </p>
@@ -96,26 +92,20 @@
                     disrupting the website or business email.
                 </p>
 
-            </div>
-        </section>
-
-        <!-- FEATURED IMAGE -->
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png"
-                        alt="Current production architecture showing Route 53, CloudFront, AWS WAF and a protected AWS Lightsail WordPress origin">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    Current CSGL production architecture after migrating public traffic through
-                    Route 53, CloudFront and AWS WAF.
-                </p>
+                <div class="tags">
+                    <div class="badge-row">
+                        <span>WordPress</span>
+                        <span>Amazon Lightsail</span>
+                        <span>Amazon CloudFront</span>
+                        <span>AWS WAF</span>
+                    </div>
+                    <div class="badge-row">
+                        <span>Amazon Route 53</span>
+                        <span>AWS Certificate Manager</span>
+                        <span>Amazon CloudWatch</span>
+                        <span>Amazon SNS</span>
+                    </div>
+                </div>
 
             </div>
         </section>
@@ -128,7 +118,7 @@
                 <h2>Why change a working production architecture?</h2>
 
                 <p>
-                    Cliff Smith Guitar Lessons is a live WordPress business website running on
+                    <a href="https://cliffsmithguitarlessons.co.uk/" target="_blank" rel="noopener noreferrer">Cliff Smith Guitar Lessons</a> is a live WordPress business website running on
                     AWS Lightsail in eu-west-2. The architecture already included monitoring,
                     alerting, automated snapshots and a tested recovery process.
                 </p>
@@ -460,6 +450,21 @@ ServerAlias origin.cliffsmithguitarlessons.co.uk</code></pre>
                     The migration changed the public edge of the architecture without replacing
                     the existing Lightsail workload, monitoring, alerting or backup systems.
                 </p>
+
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png"
+                        class="lightbox-trigger">
+
+                        <img src="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png"
+                            alt="Current production architecture showing Route 53, CloudFront, AWS WAF and a protected AWS Lightsail WordPress origin">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        Current CSGL production architecture after migrating public traffic through
+                        Route 53, CloudFront and AWS WAF.
+                    </p>
+                </div>
 
                 <ul>
                     <li>Domains and authoritative DNS consolidated in Route 53</li>
