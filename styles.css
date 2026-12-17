@@ -810,7 +810,10 @@ html:has(.lightbox[open]) { overflow: hidden; }
     rgba(20, 20, 20, 0.72);
   transform: rotate(45deg);
 }
-.lightbox button:focus-visible { outline: 2px solid white; outline-offset: -2px; }
+.lightbox button:focus-visible::before {
+  filter: invert(1);
+  transform: rotate(45deg) scale(1.2);
+}
 :is(.comparison-table-wrapper, pre)[tabindex]:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
