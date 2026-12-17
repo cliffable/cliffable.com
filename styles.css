@@ -1042,7 +1042,31 @@ h4 { font-size: 1.22rem; color: var(--heading); }
   border: none;
 }
 footer { background: var(--header-background); border: none; }
-.hero { padding: var(--section-spacing) 0; }
+.hero {
+  padding: var(--section-spacing) 0;
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("assets/images/server-racks.webp") right 53% / cover no-repeat;
+  filter: grayscale(1);
+  opacity: 0.075;
+  mask-image: linear-gradient(90deg, transparent 16%, #0003 40%, black 80%);
+}
+
+@media (max-width: 700px) {
+  .hero::before {
+    background-position: 88% center;
+    mask-image: linear-gradient(90deg, transparent, #000b);
+  }
+}
+
 .hero h1 {
   max-width: 25ch;
   font-size: clamp(2rem, 4.55vw, 3.55rem);
