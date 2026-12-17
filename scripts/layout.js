@@ -75,6 +75,8 @@
     "Secrets Manager": "aws-secrets-manager",
     "CloudWatch": "aws-cloudwatch",
     "OpenAI": "openai-icon",
+    "Adobe Illustrator": "adobe-illustrator",
+    "Adobe Photoshop": "adobe-photoshop",
     "WordPress": "wordpress-icon",
     "VS Code": "visual-studio-code",
     "Live Server": "live-server",
