@@ -26,7 +26,8 @@ The goal was to create a low-cost, production-style static website architecture 
 - Amazon CloudFront
 - Amazon Route 53
 - AWS Certificate Manager (ACM)
-- HTML / CSS
+- HTML, CSS and JavaScript
+- GitHub Actions, Python and Pillow
 
 ---
 
@@ -40,6 +41,16 @@ User → Route 53 → CloudFront → S3
 - **CloudFront** — CDN for caching, HTTPS, and global delivery
 - **Route 53** — DNS routing for cliffable.com
 - **ACM (AWS Certificate Manager)** — SSL certificate for HTTPS
+
+---
+
+## Deployment
+
+A push to `main` runs the [deployment workflow](.github/workflows/deploy.yml). It checks for accidental noindex tags, generates WebP thumbnails, updates the indexes and homepage cards, and builds the sitemap.
+
+The workflow stages public files in a temporary folder, assumes an AWS role via OIDC, syncs that folder to S3 and invalidates CloudFront. The sync removes objects missing from the staged site. When adding a new top-level page, browser script or asset type, check the file selection in the workflow.
+
+[Read the CI/CD engineering note](https://cliffable.com/engineering-notes/building-my-first-cicd-pipeline.html)
 
 ---
 
@@ -128,7 +139,6 @@ Estimated total: **~$0.50–$1/month at low traffic**
 ## Next Steps
 
 - Add more project pages
-- Improve deployment automation
 - Expand architecture documentation
 
 ---

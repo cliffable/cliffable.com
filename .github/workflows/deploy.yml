@@ -42,6 +42,26 @@ jobs:
       - name: Generate sitemap
         run: python3 scripts/generate-sitemap.py
 
+      - name: Prepare public website files
+        shell: bash
+        run: |
+          site="$RUNNER_TEMP/public-site"
+          mkdir "$site"
+          cp --parents index.html about.html contact.html privacy.html styles.css sitemap.xml \
+            projects/*.html engineering-notes/*.html \
+            scripts/{analytics-consent,layout,theme}.js \
+            assets/fonts/OFL.txt assets/fonts/*.woff2 assets/icons/LICENSE \
+            favicon/*.{png,ico,webmanifest} "$site/"
+          if [[ -f robots.txt ]]; then cp robots.txt "$site/"; fi
+          find assets/images assets/icons assets/logos -type f ! -path '*/.*' \
+            -iregex '.*\.\(png\|jpe?g\|svg\|webp\|gif\|avif\)' \
+            -exec cp --parents -t "$site/" {} +
+          # Stop before sync --delete if essential build output is missing.
+          for file in index.html projects/index.html engineering-notes/index.html sitemap.xml; do
+            test -s "$site/$file"
+          done
+          compgen -G "$site/assets/images/thumbnails/*.webp" > /dev/null
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -49,7 +69,7 @@ jobs:
           aws-region: eu-west-2
 
       - name: Sync files to S3
-        run: aws s3 sync . s3://cliffable.com --delete --exclude ".git/*" --exclude ".github/*"
+        run: aws s3 sync "$RUNNER_TEMP/public-site/" s3://cliffable.com --delete
 
       - name: Invalidate CloudFront cache
         run: aws cloudfront create-invalidation --distribution-id E23DXCUNR3EV6E --paths "/*"
