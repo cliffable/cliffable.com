@@ -52,7 +52,7 @@
     if (choice) {
       timer = setTimeout(refresh, Math.min(2147483647, Math.max(1, choice.until - Date.now())));
     }
-    if (!choice || editing) {
+    if (editing || (!choice && !document.querySelector('main.privacy-page'))) {
       if (!panel.open) panel.showModal();
     } else if (panel.open) panel.close();
     status.textContent = choice ? 'Current choice: ' + (allow ? 'accepted.' : 'rejected.') : '';
@@ -74,6 +74,7 @@
       <p>Your browser remembers either choice for 180 days if storage is available.
       Change it any time in Cookie settings in the footer. Rejecting stops analytics and clears these cookies.</p>
     </details>
+    <a class="privacy-link" href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
     <p role="status"></p>
     <div class="analytics-actions">
       <button type="button" value="yes">Accept</button>
