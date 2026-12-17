@@ -155,8 +155,7 @@
           </p>
 
           <p>
-            The site is built as static HTML and CSS, with updates managed locally and version-controlled in GitHub
-            before deployment to AWS.
+            I use HTML and CSS for the pages, with JavaScript for features such as the theme switcher and interactive contents panel. I manage changes in GitHub.
           </p>
 
           <p>
@@ -276,14 +275,28 @@
           </div>
 
           <p>
-            Deployment is automated through GitHub Actions. Changes pushed to the main branch trigger a workflow that
-            syncs the site files to S3 and creates a CloudFront invalidation so updates are published automatically.
+            When I <a href="/projects/designing-the-cliffable-brand.html">redesigned Cliffable in December 2026</a>,
+            I kept the same AWS architecture. The biggest change behind the scenes was how I publish new work.
+            I used to update several pages by hand each time I added an Engineering Note.
           </p>
 
           <p>
-            This pipeline removes manual S3 uploads and creates a repeatable deployment workflow. GitHub Actions uses
-            OIDC to assume a least-privilege AWS IAM role, then deploys updated site files and invalidates CloudFront so
-            changes are reflected immediately on the live site.
+            Now, when I push to <code>main</code>, GitHub Actions builds the Projects and Engineering Notes
+            indexes, updates the homepage cards and generates the XML sitemap. A Python script uses Pillow to
+            create WebP thumbnails for the cards.
+          </p>
+
+          <p>
+            The workflow copies only the files visitors need into a separate folder, leaving build scripts and
+            templates out of S3. It checks the finished HTML for indexing restrictions before syncing that
+            folder to S3 and invalidating the CloudFront cache.
+          </p>
+
+          <p>
+            One useful test came from the <a href="/engineering-notes/building-my-first-cicd-pipeline.html">CI/CD
+            Engineering Note</a> itself. The original check stopped the build because the article mentioned
+            <code>noindex</code>. I changed the check to look for instructions in robots meta tags so I could
+            explain the safeguard without triggering it.
           </p>
 
         </div>
@@ -363,17 +376,8 @@
 
         <div class="content-block">
           <p>
-            Continue expanding the site with new projects and Engineering Notes, while refining the content,
-            architecture
-            diagrams
-            and publishing workflow.
-          </p>
-
-          <p>
-            Future improvements may include automating updates to the homepage and Engineering Notes index page,
-            reducing the
-            manual
-            steps required when publishing new content.
+            As I add projects and Engineering Notes, I’ll review the generated listings and check how the
+            diagrams and thumbnails display on mobile devices.
           </p>
         </div>
 
