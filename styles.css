@@ -1260,3 +1260,39 @@ main p a:hover, .contents a:hover, .engineering-note-link:hover {
 
 .projects-grid + h2 { margin-top: 3.5rem; }
 .featured-cards .project-card { border-color: var(--image-border); }
+
+/* Project title watermarks */
+.project-watermark .container {
+  position: relative;
+  --icon-size: min(21vw, 340px);
+  --icon-right: clamp(-140px, (var(--content-width) - 94vw) / 2, 3vw);
+}
+.project-watermark h1::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--icon-right);
+  transform: translateY(-50%);
+  width: var(--icon-size);
+  aspect-ratio: 1;
+  background: var(--heading);
+  mask: var(--watermark) center / contain no-repeat;
+  opacity: .075;
+  pointer-events: none;
+}
+@media (min-width: 1101px) {
+  .project-watermark .container > * {
+    margin-right: calc(var(--icon-size) + var(--icon-right));
+  }
+}
+@media (max-width: 1100px) {
+  .project-watermark h1 {
+    --icon-size: clamp(56px, 18vw, 96px);
+    --icon-right: 0px;
+    position: relative;
+    max-width: none;
+    min-height: var(--icon-size);
+    padding-right: calc(var(--icon-size) + 12px);
+    overflow-wrap: anywhere;
+  }
+}
