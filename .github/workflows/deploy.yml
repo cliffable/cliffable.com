@@ -13,7 +13,28 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
 
+    env:
+      AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      S3_BUCKET_NAME: ${{ vars.S3_BUCKET_NAME }}
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+
     steps:
+      - name: Check deployment variables
+        shell: bash
+        run: |
+          for key in AWS_ROLE_ARN AWS_REGION S3_BUCKET_NAME CLOUDFRONT_DISTRIBUTION_ID; do
+            if [[ -z "${!key:-}" ]]; then
+              echo "::error::Missing GitHub Actions variable $key"
+              exit 1
+            fi
+          done
+          # A bucket name must not include a path or URI scheme.
+          [[ "$S3_BUCKET_NAME" =~ ^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$ ]] || {
+            echo "::error::Invalid S3_BUCKET_NAME"
+            exit 1
+          }
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
@@ -65,11 +86,11 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::143876479570:role/GitHubActionsDeployCliffable
-          aws-region: eu-west-2
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
 
       - name: Sync files to S3
-        run: aws s3 sync "$RUNNER_TEMP/public-site/" s3://cliffable.com --delete
+        run: aws s3 sync "$RUNNER_TEMP/public-site/" "s3://$S3_BUCKET_NAME" --delete
 
       - name: Invalidate CloudFront cache
-        run: aws cloudfront create-invalidation --distribution-id E23DXCUNR3EV6E --paths "/*"
+        run: aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*"
