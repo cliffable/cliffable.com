@@ -5,6 +5,9 @@
     "server-based-to-serverless-website-hosting-on-aws"
   ],
   "overrides": {
+    "designing-the-cliffable-brand": {
+      "sort_month": "December 2026"
+    },
     "ai-powered-zoom-lesson-summary-pipeline": {
       "summary": "A production serverless application integrating AWS, Zoom and OpenAI to generate specialist guitar lesson summaries, covering AI model evaluation, prompt engineering, secure API integration and automated failure handling.",
       "alt": "Event-driven AWS serverless architecture integrating Zoom, Lambda, SQS, OpenAI, SES and automated failure monitoring"

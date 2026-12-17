@@ -65,14 +65,18 @@ def build():
         if path.name == "index.html":
             continue
         fields = Page(path).fields
-        if "date" not in fields:
+        slug = path.stem
+        overrides = config["overrides"].get(slug, {})
+        # Undated projects can use a documented milestone for ordering only.
+        month = overrides.get("sort_month")
+        date = f"Completed {month}" if month else fields.get("date")
+        if not date:
             continue
-        match = re.match(r"Completed\s+([A-Za-z]+)\s+(\d{4})\b", fields["date"].strip())
+        match = re.match(r"Completed\s+([A-Za-z]+)\s+(\d{4})\b", date.strip())
         if not match or match[1] not in calendar.month_name:
             raise ValueError(f"{path}: expected Completed Month YYYY")
-        slug = path.stem
         dates[slug] = (int(match[2]), list(calendar.month_name).index(match[1]))
-        fields.update(config["overrides"].get(slug, {}))
+        fields.update(overrides)
         cards[slug] = card(slug, fields)
 
     others = sorted((s for s in cards if s not in featured), key=dates.get, reverse=True)
