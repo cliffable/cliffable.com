@@ -1,33 +1,31 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+  <!--
+    Publishing checklist
+    1. Copy into /engineering-notes/ with a unique lowercase, hyphenated filename.
+       Edit the copy. Keep the template itself excluded from search results.
+    2. Replace bracketed text, remove unused examples and set the canonical URL
+       to the published page. Set the robots meta content to "index, follow".
+    3. Enter the actual date in this format: Published 4 September 2026.
+       The listing uses the H1, intro paragraph and first article image.
+    4. Replace the sample AWS Lambda and Amazon S3 badges.
+       Replace the sample watermark with the relevant transparent SVG.
+       For no watermark, remove project-watermark and its style attribute.
+       Match badge names to scripts/layout.js. Use one span per badge.
+    5. Check the image paths, alt text, links and footer year. Use unique H2s
+       for automatic navigation and alternating sections. About is automatic.
+    6. Preview both themes and run python3 .github/notes_index.py
+       from the repository root to check the generated cards before committing.
+  -->
 
-    <!--
-    ENGINEERING NOTE TEMPLATE
-
-    Duplicate this file for new Engineering Notes articles.
-
-    BEFORE PUBLISHING:
-    - Change robots from "noindex, nofollow" to "index, follow"
-    - Replace the title
-    - Replace the meta description
-    - Replace the canonical URL
-    - Replace all template placeholders
-    -->
-
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>[Engineering Note Title] | Cliffable</title>
 
     <meta name="description" content="[Short SEO description of the article.]">
-
-    <!-- IMPORTANT: TEMPLATE ONLY
-     Before publishing a live Engineering Note, change the robots tag below to:
-     <meta name="robots" content="index, follow">
-    -->
 
     <meta name="robots" content="noindex, nofollow">
 
@@ -63,6 +61,26 @@
         gtag('config', 'G-L41X6NGBMK');
     </script>
 
+  <style>
+    /* Keep the watermark inside short title blocks. */
+    @media (min-width: 1101px) {
+      .project-watermark h1::after { max-height: calc(100% + 48px); }
+    }
+    dialog.lightbox:modal {
+      display: flex;
+      max-width: none;
+      max-height: none;
+      border: 0;
+      padding: 0;
+    }
+    dialog.lightbox button {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: .6rem 1rem;
+      cursor: pointer;
+    }
+  </style>
 </head>
 
 <body>
@@ -90,53 +108,31 @@
 
         <!-- HERO -->
 
-        <!-- Optional title icon: add project-watermark to the section classes and style="--watermark: url(/assets/icons/services/wordpress-icon.svg)" to the section. -->
-        <section class="hero engineering-note-article-hero">
+        <section class="hero engineering-note-article-hero project-watermark" style="--watermark: url(/assets/icons/watermarks/aws-lambda.svg)">
             <div class="container engineering-note-container">
 
-                <p class="engineering-note-article-meta">
-                    [Category] • [Category] • [Category]
-                </p>
-
-                <p class="engineering-note-date">
-                    Published {{Date}}
-                </p>
-
+                <p class="engineering-note-date">Published [Day Month Year]</p>
                 <h1>[Engineering Note Title]</h1>
-
-                <p class="engineering-note-intro">
-                    [Short article summary.]
-                </p>
-
+                <p class="engineering-note-intro">[Short article summary.]</p>
+                <div class="tags">
+                    <span>AWS Lambda</span>
+                    <span>Amazon S3</span>
+                </div>
             </div>
         </section>
-
-        <!-- FEATURED IMAGE -->
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/[article-folder]/[hero-image-file]"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/[article-folder]/[hero-image-file]"
-                        alt="[Featured image description]">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    [Featured image caption.]
-                </p>
-
-            </div>
-        </section>
-
-        <!-- ARTICLE CONTENT -->
 
         <section class="engineering-note-content-section">
             <div class="container engineering-note-container">
+                <h2>[Opening section heading]</h2>
 
-                <h2>[Section Heading]</h2>
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/[article-folder]/[hero-image-file]"
+                        class="lightbox-trigger">
+                        <img src="../assets/images/engineering-notes/[article-folder]/[hero-image-file]"
+                            alt="[Featured image description]">
+                    </a>
+                    <p class="engineering-note-image-caption">[Featured image caption.]</p>
+                </div>
 
                 <p>
                     [Paragraph text.]
@@ -238,43 +234,25 @@
 
     <!-- LIGHTBOX -->
 
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
+    <dialog id="lightbox" class="lightbox" aria-label="Enlarged image">
+    <button type="button" autofocus>Close</button>
+    <img id="lightbox-img" alt="">
+  </dialog>
 
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const image = document.getElementById('lightbox-img');
+    for (const link of document.querySelectorAll('.lightbox-trigger')) {
+      link.addEventListener('click', event => {
+        if (!lightbox.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        image.alt = link.querySelector('img').alt;
+        image.src = link.href;
+        lightbox.showModal();
+      });
+    }
+    lightbox.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('close', () => image.removeAttribute('src'));
+  </script>
 </body>
-
 </html>
-```
