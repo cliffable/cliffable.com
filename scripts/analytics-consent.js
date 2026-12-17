@@ -52,36 +52,33 @@
     if (choice) {
       timer = setTimeout(refresh, Math.min(2147483647, Math.max(1, choice.until - Date.now())));
     }
-    panel.hidden = !!choice && !editing;
+    if (!choice || editing) {
+      if (!panel.open) panel.showModal();
+    } else if (panel.open) panel.close();
     status.textContent = choice ? 'Current choice: ' + (allow ? 'accepted.' : 'rejected.') : '';
   }
 
-  const panel = document.createElement('section');
+  const panel = document.createElement('dialog');
+  if (!panel.showModal) return;
   panel.className = 'analytics-choice';
   panel.setAttribute('aria-labelledby', 'analytics-title');
+  panel.setAttribute('aria-describedby', 'analytics-description');
   panel.innerHTML = `
-    <div class="container">
-      <div>
-        <h2 id="analytics-title" tabindex="-1">Analytics cookies</h2>
-        <p>May I use Google Analytics to see which pages people visit and how they use Cliffable?
-        You can use the whole site either way.</p>
-        <details>
-          <summary>How your choice works</summary>
-          <p>If you accept, Google receives information such as page addresses, referring sites,
-          device details and cookie identifiers. The _ga and _ga_L41X6NGBMK cookies help distinguish
-          visitors and sessions for up to 180 days. Advertising features are switched off in the site tag.
-          <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer">How Google uses this data</a>.</p>
-          <p>Cliff Smith uses these statistics to improve Cliffable. This browser remembers either choice
-          for 180 days if storage is available. Change it any time in Cookie settings in the footer.
-          Rejecting stops future analytics and clears these cookies on this site.
-          <a href="/contact.html">Contact Cliff Smith</a> about your data.</p>
-        </details>
-        <span role="status"></span>
-      </div>
-      <div class="analytics-actions">
-        <button type="button" value="yes">Accept analytics</button>
-        <button type="button" value="no">Reject analytics</button>
-      </div>
+    <h2 id="analytics-title" tabindex="-1" autofocus>Analytics cookies</h2>
+    <p id="analytics-description">Google Analytics cookies help me see which pages people visit.</p>
+    <details>
+      <summary>Cookie details</summary>
+      <p>If you accept, Google receives page addresses, referring sites, device details and cookie identifiers.
+      The _ga and _ga_L41X6NGBMK cookies distinguish visitors and sessions for up to 180 days.
+      <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer" target="_blank">How Google uses this data</a>.</p>
+      <p>Your browser remembers either choice for 180 days if storage is available.
+      Change it any time in Cookie settings in the footer. Rejecting stops analytics and clears these cookies.
+      <a href="/contact.html" target="_blank" rel="noopener">Contact Cliff Smith</a>.</p>
+    </details>
+    <p role="status"></p>
+    <div class="analytics-actions">
+      <button type="button" value="yes">Accept</button>
+      <button type="button" value="no">Reject</button>
     </div>`;
   const status = panel.querySelector('[role=status]');
   const settings = document.createElement('button');
@@ -89,13 +86,14 @@
   settings.className = 'analytics-settings';
   settings.textContent = 'Cookie settings';
   document.querySelector('footer .footer-meta').append(settings);
-  const main = document.querySelector('main');
-  main.before(panel);
+  document.body.append(panel);
+  panel.onclose = () => {
+    editing = false;
+    panel.querySelector('details').open = false;
+  };
   settings.onclick = () => {
     editing = true;
-    panel.hidden = false;
-    panel.querySelector('h2').focus();
-    panel.scrollIntoView({block: 'center'});
+    panel.showModal();
   };
 
   panel.querySelectorAll('button').forEach(button => {
@@ -108,11 +106,8 @@
         temporary = choice;
         try { localStorage.removeItem(key); } catch {}
       }
-      const target = editing ? settings : main;
       editing = false;
       apply(choice);
-      if (target === main) main.tabIndex = -1;
-      target.focus({preventScroll: target === main});
     };
   });
 

@@ -1330,19 +1330,26 @@ main p a:hover, .contents a:hover, .engineering-note-link:hover {
 }
 
 /* Optional analytics */
-.analytics-choice[hidden] { display: none; }
-.analytics-choice { background: var(--surface); color: var(--body-text); padding: 1.2rem 0; }
-.analytics-choice .container { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
-.analytics-choice .container > div:first-child { flex: 1 1 30rem; }
-.analytics-choice h2 { font-size: 1.15rem; margin: 0; }
-.analytics-choice p, .analytics-choice details, .analytics-choice span { font-size: 1rem; margin: .3rem 0; }
+html:has(.analytics-choice[open]) { overflow: hidden; }
+.analytics-choice {
+  margin: auto; width: min(29rem, 92vw); max-height: 90dvh;
+  background: var(--background); color: var(--body-text);
+  border: 0; border-top: 5px solid var(--header-accent);
+  border-radius: var(--border-radius); box-shadow: 0 16px 60px #0004;
+  padding: clamp(1.25rem, 4vw, 2rem); overflow-wrap: anywhere;
+}
+.analytics-choice::backdrop { background: rgb(0 0 0 / 55%); }
+.analytics-choice h2 { font-size: 1.5rem; margin: 0; outline: none; }
+.analytics-choice p { font-size: 1rem; margin: .75rem 0; line-height: 1.55; }
+.analytics-choice p:empty { display: none; }
+.analytics-choice details, .analytics-choice details p { font-size: .9rem; }
 .analytics-choice summary, .analytics-settings { color: var(--accent); cursor: pointer; text-decoration: underline; }
-.analytics-actions { width: min(100%, 23rem); display: flex; flex-wrap: wrap; gap: .6rem; }
+.analytics-actions { display: flex; gap: .75rem; margin-top: 1.25rem; }
 .analytics-actions button {
-  flex: 1 1 9rem; background: var(--background); color: var(--heading);
+  flex: 1 1 0; background: var(--background); color: var(--heading);
   border: 1px solid var(--muted); border-radius: .5rem;
   font: inherit; font-size: .95rem; font-weight: 600; padding: .65rem; cursor: pointer;
 }
 .analytics-actions button:hover { border-color: var(--accent); color: var(--accent); }
 .analytics-settings { font: inherit; border: 0; background: transparent; padding: .35rem 0; }
-.analytics-choice :focus-visible, .analytics-settings:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.analytics-choice :is(button, summary, a):focus-visible, .analytics-settings:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
