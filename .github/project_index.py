@@ -67,9 +67,7 @@ def build():
         fields = Page(path).fields
         slug = path.stem
         overrides = config["overrides"].get(slug, {})
-        # Undated projects can use a documented milestone for ordering only.
-        month = overrides.get("sort_month")
-        date = f"Completed {month}" if month else fields.get("date")
+        date = fields.get("date")
         if not date:
             continue
         match = re.match(r"Completed\s+([A-Za-z]+)\s+(\d{4})\b", date.strip())
@@ -80,6 +78,8 @@ def build():
         cards[slug] = card(slug, fields)
 
     others = sorted((s for s in cards if s not in featured), key=dates.get, reverse=True)
+    # Keep complementary work after cloud projects, preserving date order within each group.
+    others.sort(key=lambda slug: config["overrides"].get(slug, {}).get("list_last", False))
     groups = []
     for heading, slugs in [("Featured Projects", featured), ("All Projects", others)]:
         if slugs:
