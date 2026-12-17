@@ -40,13 +40,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Check live pages for accidental noindex
-        run: |
-          if grep -R "noindex" --include="*.html" --exclude-dir="templates" .; then
-            echo "ERROR: noindex found on a live HTML page."
-            exit 1
-          fi
-
       - name: Install Pillow for card thumbnails
         run: |
           python3 -m venv "$RUNNER_TEMP/thumbnails"
@@ -82,6 +75,30 @@ jobs:
             test -s "$site/$file"
           done
           compgen -G "$site/assets/images/thumbnails/*.webp" > /dev/null
+
+      - name: Check live pages for accidental noindex
+        run: |
+          cd "$RUNNER_TEMP/public-site"
+          python3 - <<'PYTHON'
+          import re
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class RobotsCheck(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  if tag != "meta":
+                      return
+                  fields = dict(attrs)
+                  name = (fields.get("name") or "").strip().lower()
+                  if name in ("robots", "googlebot", "bingbot", "googlebot-news"):
+                      if re.search(r"\b(noindex|none)\b", fields.get("content") or "", re.I):
+                          raise SystemExit(f"Indexing blocked by {name} in {page}")
+
+          for page in Path(".").rglob("*.html"):
+              parser = RobotsCheck()
+              parser.feed(page.read_text(encoding="utf-8"))
+              parser.close()
+          PYTHON
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
