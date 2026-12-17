@@ -160,7 +160,7 @@
                     <a href="../assets/images/engineering-notes/aws-cost-protection-strategy/aws-cost-protection-strategy-budget-thresholds.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/aws-cost-protection-strategy/aws-cost-protection-strategy-budget-thresholds.png"
+                        <img width="1944" height="920" loading="lazy" src="../assets/images/engineering-notes/aws-cost-protection-strategy/aws-cost-protection-strategy-budget-thresholds.png"
                             alt="AWS budget preview showing multiple cost alert thresholds">
 
                     </a>
@@ -222,7 +222,7 @@
                     <a href="../assets/images/engineering-notes/aws-cost-protection-strategy/aws-cost-protection-strategy-instance-launch-blocked.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/aws-cost-protection-strategy/aws-cost-protection-strategy-instance-launch-blocked.png"
+                        <img width="1404" height="168" loading="lazy" src="../assets/images/engineering-notes/aws-cost-protection-strategy/aws-cost-protection-strategy-instance-launch-blocked.png"
                             alt="AWS EC2 launch failure caused by an explicit deny policy">
 
                     </a>
@@ -323,43 +323,5 @@
     </footer>
 
     <!-- LIGHTBOX -->
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>

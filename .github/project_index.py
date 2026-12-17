@@ -7,6 +7,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
 
+from card_images import card_image
+
 PROJECTS = Path(__file__).resolve().parents[1] / "projects"
 START = "        <!-- Generated projects: start -->"
 END = "        <!-- Generated projects: end -->"
@@ -42,14 +44,15 @@ class Page(HTMLParser):
             self.capture = None
 
 
-def card(slug, fields):
+def card(slug, fields, lazy):
     if not fields.get("src"):
         raise ValueError(f"{slug}: add a project image or set a card image override")
-    title, src, alt, summary = (escape(fields[k].strip()) for k in ("title", "src", "alt", "summary"))
+    title, summary = (escape(fields[k].strip()) for k in ("title", "summary"))
+    image = card_image(fields["src"], fields["alt"], lazy)
     return f'''          <a href="/projects/{escape(slug)}.html" class="project-card-link">
             <div class="project-card">
               <h3>{title}</h3>
-              <img src="{src}" alt="{alt}">
+              {image}
               <p>{summary}</p>
             </div>
           </a>'''
@@ -75,7 +78,7 @@ def build():
             raise ValueError(f"{path}: expected Completed Month YYYY")
         dates[slug] = (int(match[2]), list(calendar.month_name).index(match[1]))
         fields.update(overrides)
-        cards[slug] = card(slug, fields)
+        cards[slug] = card(slug, fields, lazy=slug not in featured)
 
     others = sorted((s for s in cards if s not in featured), key=dates.get, reverse=True)
     # Keep complementary work after cloud projects, preserving date order within each group.

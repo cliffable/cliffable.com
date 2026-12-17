@@ -187,7 +187,7 @@
                     <a href="../assets/images/engineering-notes/a-wordpress-infrastructure-review/xilo-domain-management-errors.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/a-wordpress-infrastructure-review/xilo-domain-management-errors.png"
+                        <img width="1774" height="887" loading="lazy" src="../assets/images/engineering-notes/a-wordpress-infrastructure-review/xilo-domain-management-errors.png"
                             alt="Examples of Xilo portal and domain management errors">
 
                     </a>
@@ -233,7 +233,7 @@
                     <a href="../assets/images/engineering-notes/a-wordpress-infrastructure-review/wordpress-infrastructure-review-before-and-after.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/a-wordpress-infrastructure-review/wordpress-infrastructure-review-before-and-after.png"
+                        <img width="3999" height="2250" loading="lazy" src="../assets/images/engineering-notes/a-wordpress-infrastructure-review/wordpress-infrastructure-review-before-and-after.png"
                             alt="Before and after comparison of a WordPress infrastructure review">
 
                     </a>
@@ -311,43 +311,5 @@
     </footer>
 
     <!-- LIGHTBOX -->
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>

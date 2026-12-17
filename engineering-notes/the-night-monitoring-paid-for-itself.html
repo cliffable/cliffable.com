@@ -135,7 +135,7 @@
                     <a href="../assets/images/engineering-notes/the-night-monitoring-paid-for-itself/csgl-cpu-utilization-alarm.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/the-night-monitoring-paid-for-itself/csgl-cpu-utilization-alarm.png"
+                        <img width="993" height="722" loading="lazy" src="../assets/images/engineering-notes/the-night-monitoring-paid-for-itself/csgl-cpu-utilization-alarm.png"
                             alt="AWS Lightsail CPU utilization alarm triggered during a production outage investigation">
 
                     </a>
@@ -182,7 +182,7 @@
                     <a href="../assets/images/engineering-notes/the-night-monitoring-paid-for-itself/csgl-lightsail-production-architecture.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/the-night-monitoring-paid-for-itself/csgl-lightsail-production-architecture.png"
+                        <img width="3999" height="2250" loading="lazy" src="../assets/images/engineering-notes/the-night-monitoring-paid-for-itself/csgl-lightsail-production-architecture.png"
                             alt="AWS Lightsail WordPress production architecture with monitoring and alerting">
 
                     </a>
@@ -334,43 +334,5 @@
     </footer>
 
     <!-- LIGHTBOX -->
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>

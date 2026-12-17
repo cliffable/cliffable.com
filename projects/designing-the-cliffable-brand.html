@@ -48,7 +48,7 @@
     .design-comparison img, #lightbox #lightbox-img.screenshot {
       aspect-ratio: 2048 / 1284; height: auto; object-fit: cover; object-position: bottom; filter: none;
     }
-    #lightbox-img.screenshot { width: min(90vw, 143vh, 2048px); }
+    #lightbox-img.screenshot { width: min(90vw, (100dvh - 132px) * 1.595, 2048px); }
     @media (max-width: 480px) {
       .design-comparison [role="group"] { gap: .25rem; }
       .design-comparison button { flex: 1; padding: .4rem .15rem; font-size: .78rem; min-height: 44px; }
@@ -132,7 +132,7 @@
         <div class="content-block">
           <div class="project-architecture">
             <a href="../assets/images/projects/designing-the-cliffable-brand/cliffable-brand-system.png" class="lightbox-trigger">
-              <img src="../assets/images/projects/designing-the-cliffable-brand/cliffable-brand-system.png"
+              <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/designing-the-cliffable-brand/cliffable-brand-system.png"
                 alt="Cliffable brand design system including logo, icon, typography and website structure"
                 class="architecture-diagram">
             </a>
@@ -319,9 +319,6 @@
 
     </div>
   </footer>
-  <div id="lightbox" class="lightbox">
-    <img id="lightbox-img" src="" alt="">
-  </div>
 
   <script>
     for (const figure of document.querySelectorAll('.design-comparison')) {
@@ -337,30 +334,6 @@
         };
       }
     }
-
-    const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-
-    lightboxTriggers.forEach(trigger => {
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        lightbox.style.display = 'flex';
-        lightboxImg.classList.toggle('screenshot', !!trigger.closest('.design-comparison'));
-        lightboxImg.alt = trigger.querySelector('img').alt;
-        lightboxImg.src = trigger.href;
-      });
-    });
-
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && lightbox.style.display === 'flex') lightbox.click();
-    });
-
-    lightbox.addEventListener('click', () => {
-      lightbox.style.display = 'none';
-      lightboxImg.src = '';
-    });
   </script>
 </body>
-
 </html>

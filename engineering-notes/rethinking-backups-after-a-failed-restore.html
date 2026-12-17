@@ -157,7 +157,7 @@
                     <a href="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-architecture.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-architecture.png"
+                        <img width="3999" height="2250" loading="lazy" src="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-architecture.png"
                             alt="AWS Lightsail snapshot backup strategy diagram">
 
                     </a>
@@ -267,7 +267,7 @@
                     <a href="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-production-architecture.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-production-architecture.png"
+                        <img width="3999" height="2250" loading="lazy" src="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-production-architecture.png"
                             alt="Bitnami WordPress on AWS Lightsail">
 
                     </a>
@@ -369,44 +369,5 @@
     </footer>
 
     <!-- LIGHTBOX -->
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>
-```

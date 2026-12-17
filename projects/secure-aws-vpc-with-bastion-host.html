@@ -139,7 +139,7 @@
           <div class="project-architecture">
             <a href="../assets/images/projects/secure-aws-vpc-with-bastion-host/Secure-AWS-VPC-with-bastion-host.png"
               class="lightbox-trigger">
-              <img src="../assets/images/projects/secure-aws-vpc-with-bastion-host/Secure-AWS-VPC-with-bastion-host.png"
+              <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/secure-aws-vpc-with-bastion-host/Secure-AWS-VPC-with-bastion-host.png"
                 alt="Secure AWS VPC architecture diagram with bastion host, public subnet, private subnet, NAT Gateway, Internet Gateway and route tables"
                 class="architecture-diagram">
             </a>
@@ -324,30 +324,5 @@
 
     </div>
   </footer>
-
-  <div id="lightbox" class="lightbox">
-    <img id="lightbox-img" src="" alt="">
-  </div>
-
-  <script>
-    const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-
-    lightboxTriggers.forEach(trigger => {
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        lightbox.style.display = 'flex';
-        lightboxImg.src = trigger.href;
-      });
-    });
-
-    lightbox.addEventListener('click', () => {
-      lightbox.style.display = 'none';
-      lightboxImg.src = '';
-    });
-  </script>
-
 </body>
-
 </html>

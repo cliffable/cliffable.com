@@ -147,7 +147,7 @@
                     <div class="project-architecture">
                         <a href="/assets/images/projects/designing-a-secure-aws-infrastructure/secure-aws-infrastructure.png"
                             class="lightbox-trigger">
-                            <img src="/assets/images/projects/designing-a-secure-aws-infrastructure/secure-aws-infrastructure.png"
+                            <img width="3999" height="2250" loading="lazy" src="/assets/images/projects/designing-a-secure-aws-infrastructure/secure-aws-infrastructure.png"
                                 alt="Secure AWS infrastructure architecture with a bastion host, private EC2 instance, NAT Gateway, S3 and DynamoDB Gateway VPC Endpoints"
                                 class="architecture-diagram">
                         </a>
@@ -256,7 +256,7 @@
                     <div class="project-architecture">
                         <a href="/assets/images/projects/designing-a-secure-aws-infrastructure/least-privilege-iam-policy.png"
                             class="lightbox-trigger">
-                            <img src="/assets/images/projects/designing-a-secure-aws-infrastructure/least-privilege-iam-policy.png"
+                            <img width="1352" height="989" loading="lazy" src="/assets/images/projects/designing-a-secure-aws-infrastructure/least-privilege-iam-policy.png"
                                 alt="Custom least-privilege AWS IAM policy granting read-only S3 access and read-write DynamoDB access without delete permissions"
                                 class="architecture-diagram">
                         </a>
@@ -420,33 +420,5 @@
 
         </div>
     </footer>
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-            trigger.addEventListener('click', event => {
-                event.preventDefault();
-                lightbox.style.display = 'flex';
-                lightboxImg.src = trigger.href;
-
-                const triggerImage = trigger.querySelector('img');
-                lightboxImg.alt = triggerImage ? triggerImage.alt : '';
-            });
-        });
-
-        lightbox.addEventListener('click', () => {
-            lightbox.style.display = 'none';
-            lightboxImg.src = '';
-            lightboxImg.alt = '';
-        });
-    </script>
 </body>
-
 </html>

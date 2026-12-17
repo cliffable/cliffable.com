@@ -55,3 +55,12 @@ Existing card copy, custom thumbnails and the two legacy month-only date mapping
 in .github/note_cards.json. Optional fields keyed by filename without .html include summary,
 home_summary, title, topics, src and alt. Use root-relative thumbnail paths. Leave the generated
 regions in both index files intact.
+
+### Updating card images
+
+After adding or replacing a diagram, run both commands locally with Pillow installed.
+
+    python3 .github/project_index.py --thumbnails
+    python3 .github/notes_index.py --thumbnails
+
+Commit the generated pages and new WebP files in assets/images/thumbnails. Normal builds use the original image if its matching preview is missing. The two featured homepage project cards are curated separately. When changing their images, copy the corresponding image URL and dimensions from the projects index. Keep the full-size originals for article views.

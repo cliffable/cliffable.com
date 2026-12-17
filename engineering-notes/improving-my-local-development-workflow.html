@@ -144,7 +144,7 @@
                         <a href="../assets/images/engineering-notes/improving-my-local-development-workflow/cliffable-live-server-preview.png"
                             class="lightbox-trigger">
 
-                            <img src="../assets/images/engineering-notes/improving-my-local-development-workflow/cliffable-live-server-preview.png"
+                            <img width="1672" height="941" loading="lazy" src="../assets/images/engineering-notes/improving-my-local-development-workflow/cliffable-live-server-preview.png"
                                 alt="Cliffable website preview running locally with Live Server">
 
                         </a>
@@ -193,7 +193,7 @@
                     <a href="../assets/images/engineering-notes/improving-my-local-development-workflow/vscode-automatic-html-formatting.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/improving-my-local-development-workflow/vscode-automatic-html-formatting.png"
+                        <img width="2745" height="1690" loading="lazy" src="../assets/images/engineering-notes/improving-my-local-development-workflow/vscode-automatic-html-formatting.png"
                             alt="Automatically formatted HTML structure in Visual Studio Code">
 
                     </a>
@@ -290,44 +290,5 @@
 
         </div>
     </footer>
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>
-```

@@ -17,6 +17,33 @@
     if (location.pathname.startsWith(a.pathname)) a.setAttribute('aria-current', 'true');
   }
 
+  // Keep the original links usable without dialog support or with modifier keys.
+  const previews = document.querySelectorAll('a.lightbox-trigger');
+  if (previews.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+    const viewer = document.createElement('dialog');
+    viewer.id = 'lightbox';
+    viewer.className = 'lightbox';
+    viewer.setAttribute('aria-label', 'Enlarged image');
+    viewer.innerHTML = '<button type="button" autofocus>Close</button><img id="lightbox-img" alt="">';
+    document.body.append(viewer);
+    const image = viewer.querySelector('img');
+    for (const link of previews) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        image.alt = link.querySelector('img')?.alt || '';
+        image.classList.toggle('screenshot', !!link.closest('.design-comparison'));
+        image.src = link.href;
+        viewer.showModal();
+      });
+    }
+    viewer.addEventListener('click', () => viewer.close());
+    viewer.addEventListener('close', () => {
+      if (!viewer.open) image.removeAttribute('src');
+    });
+  }
+
   const main = document.querySelector('main');
   if (main && !main.matches('.about-profile') && !main.querySelector('section.about')) {
     main.insertAdjacentHTML('beforeend', `<section class="about">
@@ -24,7 +51,7 @@
         <h3>About</h3>
 
         <div class="about-content">
-          <img src="/assets/images/profile/cliff-smith-headshot.jpg"
+          <img src="/assets/images/profile/cliff-smith-headshot.webp" width="540" height="540" loading="lazy"
             alt="Cliff Smith cloud engineering portfolio headshot" class="about-photo">
 
           <div class="about-text">

@@ -7,6 +7,8 @@ from pathlib import Path
 from textwrap import indent
 from urllib.parse import urljoin
 
+from card_images import card_image
+
 ROOT = Path(__file__).resolve().parents[1]
 START = "<!-- Generated Engineering Notes: start -->"
 END = "<!-- Generated Engineering Notes: end -->"
@@ -83,12 +85,13 @@ def read_notes(root):
     return [data for _, data in notes]
 
 
-def card(note, homepage):
+def card(note, homepage, lazy):
     n = {k: escape(v) for k, v in note.items()}
     url = n["url"]
     image = ""
     if n.get("src"):
-        image = f'<a href="{url}"><img src="{n["src"]}" alt="{n.get("alt", "")}"></a>'
+        thumbnail = card_image(note["src"], note.get("alt", ""), lazy)
+        image = f'<a href="{url}">{thumbnail}</a>'
     summary = n.get("home_summary", n["summary"]) if homepage else n["summary"]
     topics = f'<p class="engineering-note-meta">{n["topics"]}</p>' if n.get("topics") else ""
     return f'''<article class="engineering-note-card">
@@ -112,7 +115,8 @@ def build(root=ROOT):
                                 (root / "engineering-notes/index.html", notes, 8)]:
         before, rest = path.read_text(encoding="utf-8").split(START)
         _, after = rest.split(END)
-        cards = "\n\n".join(card(n, path.parent == root) for n in items)
+        cards = "\n\n".join(card(n, path.parent == root, lazy=path.parent == root or i > 0)
+                              for i, n in enumerate(items))
         pages[path] = before + START + "\n" + indent(cards + "\n" + END, " " * spaces) + after
     for path, content in pages.items():
         path.write_text(content, encoding="utf-8")

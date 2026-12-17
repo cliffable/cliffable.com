@@ -55,20 +55,6 @@
     @media (min-width: 1101px) {
       .project-watermark h1::after { max-height: calc(100% + 48px); }
     }
-    dialog.lightbox:modal {
-      display: flex;
-      max-width: none;
-      max-height: none;
-      border: 0;
-      padding: 0;
-    }
-    dialog.lightbox button {
-      position: absolute;
-      top: 1rem;
-      right: 1rem;
-      padding: .6rem 1rem;
-      cursor: pointer;
-    }
   </style>
 </head>
 
@@ -264,26 +250,5 @@
 
     </div>
   </footer>
-
-  <dialog id="lightbox" class="lightbox" aria-label="Enlarged image">
-    <button type="button" autofocus>Close</button>
-    <img id="lightbox-img" alt="">
-  </dialog>
-
-  <script>
-    const lightbox = document.getElementById('lightbox');
-    const image = document.getElementById('lightbox-img');
-    for (const link of document.querySelectorAll('.lightbox-trigger')) {
-      link.addEventListener('click', event => {
-        if (!lightbox.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
-        event.preventDefault();
-        image.alt = link.querySelector('img').alt;
-        image.src = link.href;
-        lightbox.showModal();
-      });
-    }
-    lightbox.addEventListener('click', () => lightbox.close());
-    lightbox.addEventListener('close', () => image.removeAttribute('src'));
-  </script>
 </body>
 </html>

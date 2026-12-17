@@ -132,7 +132,7 @@
                     <div class="project-architecture">
                         <a href="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-scope.png"
                             class="lightbox-trigger">
-                            <img src="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-scope.png"
+                            <img width="1621" height="970" loading="lazy" src="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-scope.png"
                                 alt="Illustrative cybersecurity audit scope covering identity, endpoints, networks, infrastructure, monitoring and recovery"
                                 class="architecture-diagram" loading="lazy">
                         </a>
@@ -183,7 +183,7 @@
                     <div class="project-architecture">
                         <a href="../assets/images/projects/cybersecurity-audit/cybersecurity-risk-assessment-matrix.png"
                             class="lightbox-trigger">
-                            <img src="../assets/images/projects/cybersecurity-audit/cybersecurity-risk-assessment-matrix.png"
+                            <img width="1619" height="971" loading="lazy" src="../assets/images/projects/cybersecurity-audit/cybersecurity-risk-assessment-matrix.png"
                                 alt="Illustrative cybersecurity risk matrix showing priority based on likelihood and impact"
                                 class="architecture-diagram" loading="lazy">
                         </a>
@@ -237,7 +237,7 @@
                     <div class="project-architecture">
                         <a href="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-workflow.png"
                             class="lightbox-trigger">
-                            <img src="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-workflow.png"
+                            <img width="1672" height="941" loading="lazy" src="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-workflow.png"
                                 alt="Five-stage cybersecurity audit workflow: inventory, assess, prioritise, remediate and verify, followed by continuous improvement"
                                 class="architecture-diagram" loading="lazy">
                         </a>
@@ -327,29 +327,5 @@
             </div>
         </div>
     </footer>
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-            trigger.addEventListener('click', event => {
-                event.preventDefault();
-                lightbox.style.display = 'flex';
-                lightboxImg.src = trigger.href;
-            });
-        });
-
-        lightbox.addEventListener('click', () => {
-            lightbox.style.display = 'none';
-            lightboxImg.src = '';
-        });
-    </script>
 </body>
-
 </html>

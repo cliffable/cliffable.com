@@ -173,7 +173,7 @@
                     <a href="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/cpu-spike-before-instance-upgrade.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/cpu-spike-before-instance-upgrade.png"
+                        <img width="2004" height="1345" loading="lazy" src="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/cpu-spike-before-instance-upgrade.png"
                             alt="AWS Lightsail CPU overview showing a spike before the instance upgrade">
 
                     </a>
@@ -236,7 +236,7 @@
                     <a href="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/csgl-lightsail-1gb-2gb-instances.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/csgl-lightsail-1gb-2gb-instances.png"
+                        <img width="2914" height="633" loading="lazy" src="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/csgl-lightsail-1gb-2gb-instances.png"
                             alt="AWS Lightsail console showing the original 1GB instance and upgraded 2GB instance">
 
                     </a>
@@ -315,43 +315,5 @@
     </footer>
 
     <!-- LIGHTBOX -->
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>

@@ -151,7 +151,7 @@
                     <div class="project-architecture">
                         <a href="../assets/images/projects/server-based-to-serverless-website-hosting-on-aws/server-based-website-architecture.png"
                             class="lightbox-trigger">
-                            <img src="../assets/images/projects/server-based-to-serverless-website-hosting-on-aws/server-based-website-architecture.png"
+                            <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/server-based-to-serverless-website-hosting-on-aws/server-based-website-architecture.png"
                                 alt="Highly available server-based AWS website architecture using CloudFront, an Application Load Balancer, Auto Scaling and EC2 instances across two Availability Zones"
                                 class="architecture-diagram">
                         </a>
@@ -305,7 +305,7 @@
                     <div class="project-architecture">
                         <a href="../assets/images/projects/server-based-to-serverless-website-hosting-on-aws/serverless-website-architecture.png"
                             class="lightbox-trigger">
-                            <img src="../assets/images/projects/server-based-to-serverless-website-hosting-on-aws/serverless-website-architecture.png"
+                            <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/server-based-to-serverless-website-hosting-on-aws/serverless-website-architecture.png"
                                 alt="Serverless AWS website architecture using Route 53, CloudFront, Origin Access Control and a private Amazon S3 bucket with Lambda-based microservices"
                                 class="architecture-diagram">
                         </a>
@@ -366,7 +366,7 @@
 
                             <a href="../assets/images/projects/server-based-to-serverless-website-hosting-on-aws/server-based-website-architecture.png"
                                 class="lightbox-trigger">
-                                <img src="../assets/images/projects/server-based-to-serverless-website-hosting-on-aws/server-based-website-architecture.png"
+                                <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/server-based-to-serverless-website-hosting-on-aws/server-based-website-architecture.png"
                                     alt="Server-based AWS website architecture before migration"
                                     class="architecture-diagram">
                             </a>
@@ -377,7 +377,7 @@
 
                             <a href="../assets/images/projects/server-based-to-serverless-website-hosting-on-aws/serverless-website-architecture.png"
                                 class="lightbox-trigger">
-                                <img src="../assets/images/projects/server-based-to-serverless-website-hosting-on-aws/serverless-website-architecture.png"
+                                <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/server-based-to-serverless-website-hosting-on-aws/serverless-website-architecture.png"
                                     alt="Serverless AWS website architecture after migration"
                                     class="architecture-diagram">
                             </a>
@@ -414,7 +414,7 @@
                         <li>Event-driven application workflows</li>
                     </ul>
 
-                    <div class="comparison-table-wrapper">
+                    <div class="comparison-table-wrapper" tabindex="0" role="region" aria-label="Server-based and serverless hosting comparison">
 
                         <table class="comparison-table">
 
@@ -855,32 +855,5 @@
 
         </div>
     </footer>
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-            trigger.addEventListener('click', event => {
-                event.preventDefault();
-                lightbox.style.display = 'flex';
-                lightboxImg.src = trigger.href;
-                lightboxImg.alt = trigger.querySelector('img').alt;
-            });
-        });
-
-        lightbox.addEventListener('click', () => {
-            lightbox.style.display = 'none';
-            lightboxImg.src = '';
-            lightboxImg.alt = '';
-        });
-    </script>
-
 </body>
-
 </html>

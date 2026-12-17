@@ -142,7 +142,7 @@
 
           <div class="project-architecture">
             <a href="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/ai-powered-zoom-lesson-summary-pipeline-architecture.png" class="lightbox-trigger">
-              <img src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/ai-powered-zoom-lesson-summary-pipeline-architecture.png"
+              <img width="3999" height="2250" loading="lazy" src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/ai-powered-zoom-lesson-summary-pipeline-architecture.png"
                 alt="Serverless architecture using Zoom webhooks, AWS Lambda, Amazon SQS, Secrets Manager, OpenAI, Amazon SES, CloudWatch and SNS"
                 class="architecture-diagram">
             </a>
@@ -175,7 +175,7 @@
 
           <div class="project-architecture">
             <a href="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-comparison.png" class="lightbox-trigger">
-              <img src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-comparison.png"
+              <img width="1122" height="1090" loading="lazy" src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-comparison.png"
                 alt="Comparison of Zoom and custom AI lesson notes across repetition, technical detail, relevance and length"
                 class="architecture-diagram" loading="lazy">
             </a>
@@ -363,7 +363,7 @@
 
           <div class="project-architecture">
             <a href="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-features.png" class="lightbox-trigger">
-              <img src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-features.png"
+              <img width="1632" height="740" loading="lazy" src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-features.png"
                 alt="Feature comparison of native Zoom summaries and custom AI lesson notes"
                 class="architecture-diagram" loading="lazy">
             </a>
@@ -420,32 +420,5 @@
 
     </div>
   </footer>
-
-  <div id="lightbox" class="lightbox">
-    <img id="lightbox-img" src="" alt="">
-  </div>
-
-  <script>
-    const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-
-    lightboxTriggers.forEach(trigger => {
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        lightbox.style.display = 'flex';
-        lightboxImg.src = trigger.href;
-        lightboxImg.alt = trigger.querySelector('img').alt;
-      });
-    });
-
-    lightbox.addEventListener('click', () => {
-      lightbox.style.display = 'none';
-      lightboxImg.src = '';
-      lightboxImg.alt = '';
-    });
-  </script>
-
 </body>
-
 </html>

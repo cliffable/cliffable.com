@@ -150,7 +150,7 @@
                     <div class="project-architecture">
                         <a href="../assets/images/projects/designing-an-event-driven-website-monitoring-system/serverless-website-monitoring-architecture.png"
                             class="lightbox-trigger">
-                            <img src="../assets/images/projects/designing-an-event-driven-website-monitoring-system/serverless-website-monitoring-architecture.png"
+                            <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/designing-an-event-driven-website-monitoring-system/serverless-website-monitoring-architecture.png"
                                 alt="AWS event-driven serverless website monitoring architecture using CloudFront, private S3, EventBridge Scheduler, Lambda and SNS"
                                 class="architecture-diagram">
                         </a>
@@ -373,7 +373,7 @@
                     <div class="project-architecture">
                         <a href="../assets/images/projects/designing-an-event-driven-website-monitoring-system/serverless-website-monitoring-results.png"
                             class="lightbox-trigger">
-                            <img src="../assets/images/projects/designing-an-event-driven-website-monitoring-system/serverless-website-monitoring-results.png"
+                            <img width="1536" height="1024" loading="lazy" src="../assets/images/projects/designing-an-event-driven-website-monitoring-system/serverless-website-monitoring-results.png"
                                 alt="EventBridge website monitoring schedule with successful and failed Amazon SNS email notifications"
                                 class="architecture-diagram">
                         </a>
@@ -511,31 +511,5 @@
 
         </div>
     </footer>
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-            trigger.addEventListener('click', event => {
-                event.preventDefault();
-                lightbox.style.display = 'flex';
-                lightboxImg.src = trigger.href;
-                lightboxImg.alt = trigger.querySelector('img').alt;
-            });
-        });
-
-        lightbox.addEventListener('click', () => {
-            lightbox.style.display = 'none';
-            lightboxImg.src = '';
-            lightboxImg.alt = '';
-        });
-    </script>
 </body>
-
 </html>

@@ -196,7 +196,7 @@
                     <a href="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/domain-redirect-architecture.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/domain-redirect-architecture.png"
+                        <img width="3999" height="2250" loading="lazy" src="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/domain-redirect-architecture.png"
                             alt="AWS domain redirect architecture diagram using Route 53, CloudFront, ACM and S3 redirect buckets">
 
                     </a>
@@ -251,7 +251,7 @@
                     <a href="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/cloudfront-redirect-distribution.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/cloudfront-redirect-distribution.png"
+                        <img width="527" height="447" loading="lazy" src="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/cloudfront-redirect-distribution.png"
                             alt="CloudFront redirect distribution configured with cliffable.co.uk and www.cliffable.co.uk alternate domain names and SSL certificate">
 
                     </a>
@@ -397,44 +397,5 @@
     </footer>
 
     <!-- LIGHTBOX -->
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>
-```
