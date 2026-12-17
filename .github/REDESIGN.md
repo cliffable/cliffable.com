@@ -29,7 +29,7 @@ Service badges use the shared map in scripts/layout.js. Put a matching SVG under
 
 Deployment builds the static index before generating the sitemap. To preview new cards locally, run
 `python3 .github/project_index.py` from the repository root and refresh Live Server. Commit the
-generated index to keep local previews current. The homepage is managed separately.
+generated index to keep local previews current. Homepage project selection and wording remain manual.
 
 New pages in `projects/` using the project template supply the H1, meta description, first image
 after the H1 and original completion month. Undated pages stay off the index. Newer completions
@@ -58,9 +58,15 @@ regions in both index files intact.
 
 ### Updating card images
 
-After adding or replacing a diagram, run both commands locally with Pillow installed.
+Push the original diagram with the article as usual. On deployment from main, GitHub Actions
+installs Pillow in a temporary environment and builds missing WebP previews for project and
+note cards before syncing to S3. Replacing a source image changes its preview URL.
+The homepage project cards use the image from the linked project card, preserving their
+own text and alt descriptions. Keep the project-card-link class and /projects/slug.html links.
+
+The build does not commit generated files to GitHub. Local index generation without Pillow
+uses available previews or the original images. For an optional local preview matching
+deployment, install Pillow 13.0.0 in a virtual environment and run both commands.
 
     python3 .github/project_index.py --thumbnails
     python3 .github/notes_index.py --thumbnails
-
-Commit the generated pages and new WebP files in assets/images/thumbnails. Normal builds use the original image if its matching preview is missing. The two featured homepage project cards are curated separately. When changing their images, copy the corresponding image URL and dimensions from the projects index. Keep the full-size originals for article views.

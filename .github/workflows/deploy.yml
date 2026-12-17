@@ -26,11 +26,18 @@ jobs:
             exit 1
           fi
 
-      - name: Generate projects index
-        run: python3 .github/project_index.py
+      - name: Install Pillow for card thumbnails
+        run: |
+          python3 -m venv "$RUNNER_TEMP/thumbnails"
+          "$RUNNER_TEMP/thumbnails/bin/python" -m pip install --only-binary=:all: --no-deps Pillow==13.0.0
+
+      - name: Generate projects index and homepage project previews
+        run: |
+          "$RUNNER_TEMP/thumbnails/bin/python" .github/project_index.py --thumbnails
 
       - name: Generate Engineering Notes index and homepage cards
-        run: python3 .github/notes_index.py
+        run: |
+          "$RUNNER_TEMP/thumbnails/bin/python" .github/notes_index.py --thumbnails
 
       - name: Generate sitemap
         run: python3 scripts/generate-sitemap.py
@@ -46,4 +53,3 @@ jobs:
 
       - name: Invalidate CloudFront cache
         run: aws cloudfront create-invalidation --distribution-id E23DXCUNR3EV6E --paths "/*"
-        

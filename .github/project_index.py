@@ -2,7 +2,7 @@
 import calendar
 import json
 import re
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin
@@ -58,7 +58,26 @@ def card(slug, fields, lazy):
           </a>'''
 
 
+def refresh_home_images(sources):
+    """Update only the images inside manually curated homepage project links."""
+    home = PROJECTS.parent / "index.html"
+    links = re.compile(
+        r'<a\b(?=[^>]*\bclass="project-card-link")'
+        r'(?=[^>]*\bhref="/projects/([^"/]+)\.html")[^>]*>.*?</a>', re.S
+    )
+
+    def update(link):
+        def preview(match):
+            return card_image(sources[link[1]], unescape(match[1]), lazy=False)
+
+        return re.sub(r'<img\b[^>]*\balt="([^"]*)"[^>]*>', preview, link[0], count=1)
+
+    html = home.read_text(encoding="utf-8")
+    home.write_text(links.sub(update, html), encoding="utf-8")
+
+
 def build():
+    sources = {}
     config = json.loads(Path(__file__).with_name("project_cards.json").read_text(encoding="utf-8"))
     featured = config["featured"]
     if len(set(featured)) != 3 or len(featured) != 3:
@@ -78,8 +97,10 @@ def build():
             raise ValueError(f"{path}: expected Completed Month YYYY")
         dates[slug] = (int(match[2]), list(calendar.month_name).index(match[1]))
         fields.update(overrides)
+        sources[slug] = fields.get("src")
         cards[slug] = card(slug, fields, lazy=slug not in featured)
 
+    refresh_home_images(sources)
     others = sorted((s for s in cards if s not in featured), key=dates.get, reverse=True)
     # Keep complementary work after cloud projects, preserving date order within each group.
     others.sort(key=lambda slug: config["overrides"].get(slug, {}).get("list_last", False))

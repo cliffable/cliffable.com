@@ -1,9 +1,5 @@
-"""Use checked-in thumbnails, falling back to the original if it changes.
+"""Build WebP previews during deployment. Local previews can use the originals."""
 
-To build new WebP previews locally, install Pillow and run each index
-generator with --thumbnails. Commit the thumbnails and regenerated pages.
-Normal builds, including deployment, need only the Python standard library.
-"""
 import sys
 from hashlib import sha256
 from html import escape
