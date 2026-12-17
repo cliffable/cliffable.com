@@ -11,26 +11,16 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cliffable.com/projects/ai-powered-zoom-lesson-summary-pipeline.html">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+  <script src="/scripts/theme.js"></script>
   <link rel="stylesheet" href="../styles.css">
+  <script defer src="/scripts/layout.js"></script>
 
   <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-L41X6NGBMK');
-  </script>
+  <script defer src="/scripts/analytics-consent.js"></script>
 </head>
 
 <body>
@@ -57,7 +47,7 @@
   <main>
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero project-watermark" style="--watermark: url(/assets/icons/services/openai-icon.svg)">
       <div class="container">
 
         <h1>AI-Powered Zoom Lesson Summary Pipeline</h1>
@@ -69,34 +59,68 @@
           detailed guitar lesson notes using an event-driven production
           application built with AWS, Zoom and OpenAI.
         </p>
-
+        <div class="tags">
+          <div class="badge-row">
+            <span>Zoom</span>
+            <span>AWS Lambda</span>
+            <span>Amazon SQS</span>
+            <span>OpenAI</span>
+            <span>Amazon SES</span>
+          </div>
+          <div class="badge-row">
+            <span>Python</span>
+            <span>AWS Secrets Manager</span>
+            <span>AWS IAM</span>
+            <span>Amazon CloudWatch</span>
+            <span>Amazon SNS</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="container">
 
-        <!-- CONTEXT -->
-        <h2>Context</h2>
+        <!-- REQUIREMENT -->
+        <h2 id="context">Requirement</h2>
 
         <div class="content-block">
-
           <p>
-            This project was developed for <a href="https://cliffsmithguitarlessons.co.uk/" target="_blank" rel="noopener noreferrer">Cliff Smith Guitar Lessons</a>, my business providing one-to-one online guitar tuition via Zoom.
+            I needed a way to automatically generate concise, accurate and personalised lesson summaries for pupils of
+            <a href="https://cliffsmithguitarlessons.co.uk/" target="_blank" rel="noopener noreferrer">Cliff Smith Guitar Lessons</a>,
+            my online guitar teaching business.
           </p>
 
           <p>
-            Zoom's built-in AI Companion summaries were long and repetitive, often including social conversation and meeting logistics while omitting useful technical instructions. Pupils needed practical notes to refer to between lessons, not a general meeting record.
+            The summaries needed to capture the technical details of each lesson and give pupils clear guidance on
+            what to practise and how to practise it.
           </p>
 
           <p>
-            I spent several hours trying to adapt Zoom's native summaries. Although I could design custom templates, I could not find a way to apply them to my lessons. A higher-tier subscription appeared to be required, but the requirements were unclear and even attempting a paid upgrade did not resolve the problem.
+            Zoom's built-in AI Companion summaries were long and repetitive, often including social conversation
+            and meeting logistics while omitting important musical and technical instructions.
           </p>
 
           <p>
-            I therefore built a custom application, retaining Zoom for meetings and transcription while gaining control over the AI model, prompt, formatting and delivery. This provides control over the output at the cost of maintaining the application and its integrations.
+            Despite spending several hours exploring Zoom's customisation options, including creating custom templates
+            and attempting a subscription upgrade, I was unable to configure the service to meet these requirements.
           </p>
+        </div>
 
+        <!-- SOLUTION -->
+        <h2 id="purpose-title">Solution</h2>
+
+        <div class="content-block">
+          <p>
+            I designed and built a serverless application integrating AWS, Zoom and OpenAI to automatically
+            generate structured lesson summaries from Zoom transcripts.
+          </p>
+          <p>
+            Lesson content is organised under eight predefined headings, with only those relevant to each lesson included.
+          </p>
+          <p>
+            Each summary is automatically emailed to me for review before I forward it to the pupil.
+          </p>
         </div>
 
         <!-- ARCHITECTURE -->
@@ -106,7 +130,7 @@
 
           <div class="project-architecture">
             <a href="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/ai-powered-zoom-lesson-summary-pipeline-architecture.png" class="lightbox-trigger">
-              <img src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/ai-powered-zoom-lesson-summary-pipeline-architecture.png"
+              <img width="3999" height="2250" loading="lazy" src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/ai-powered-zoom-lesson-summary-pipeline-architecture.png"
                 alt="Serverless architecture using Zoom webhooks, AWS Lambda, Amazon SQS, Secrets Manager, OpenAI, Amazon SES, CloudWatch and SNS"
                 class="architecture-diagram">
             </a>
@@ -114,6 +138,8 @@
 
           <p>
             The Python application runs in AWS Europe (London), using an event-driven serverless architecture.
+            Zoom still handles meetings and transcription. Building the rest of the pipeline gave me control over
+            the AI model, prompt, formatting and delivery. The trade-off is that I maintain the application and its integrations.
           </p>
 
           <ul>
@@ -137,7 +163,7 @@
 
           <div class="project-architecture">
             <a href="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-comparison.png" class="lightbox-trigger">
-              <img src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-comparison.png"
+              <img width="1122" height="1090" loading="lazy" src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-comparison.png"
                 alt="Comparison of Zoom and custom AI lesson notes across repetition, technical detail, relevance and length"
                 class="architecture-diagram" loading="lazy">
             </a>
@@ -325,7 +351,7 @@
 
           <div class="project-architecture">
             <a href="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-features.png" class="lightbox-trigger">
-              <img src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-features.png"
+              <img width="1632" height="740" loading="lazy" src="/assets/images/projects/ai-powered-zoom-lesson-summary-pipeline/zoom-vs-custom-ai-lesson-summary-features.png"
                 alt="Feature comparison of native Zoom summaries and custom AI lesson notes"
                 class="architecture-diagram" loading="lazy">
             </a>
@@ -377,37 +403,11 @@
       </div>
 
       <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
         <p>&copy; 2026 Cliff Smith</p>
       </div>
 
     </div>
   </footer>
-
-  <div id="lightbox" class="lightbox">
-    <img id="lightbox-img" src="" alt="">
-  </div>
-
-  <script>
-    const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-
-    lightboxTriggers.forEach(trigger => {
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        lightbox.style.display = 'flex';
-        lightboxImg.src = trigger.href;
-        lightboxImg.alt = trigger.querySelector('img').alt;
-      });
-    });
-
-    lightbox.addEventListener('click', () => {
-      lightbox.style.display = 'none';
-      lightboxImg.src = '';
-      lightboxImg.alt = '';
-    });
-  </script>
-
 </body>
-
 </html>

@@ -11,26 +11,16 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://cliffable.com/projects/cybersecurity-audit.html">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+    <script src="/scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles.css">
+    <script defer src="/scripts/layout.js"></script>
 
     <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-L41X6NGBMK');
-    </script>
+    <script defer src="/scripts/analytics-consent.js"></script>
 </head>
 
 <body>
@@ -53,7 +43,7 @@
     </header>
 
     <main>
-        <section class="hero">
+        <section class="hero project-watermark" style="--watermark: url(/assets/icons/services/audit-cybersecurity.svg)">
             <div class="container">
                 <h1>Cybersecurity Audit: A Risk-Based Approach to Security and Digital Resilience</h1>
                 <p class="project-date">Completed November 2026</p>
@@ -63,41 +53,65 @@
                     The project focused on making proportionate, evidence-based security decisions rather
                     than treating every recommendation as equally urgent.
                 </p>
+                <div class="tags">
+                    <span>Cybersecurity</span>
+                    <span>Risk Assessment</span>
+                    <span>Identity &amp; Access Management</span>
+                    <span>Endpoint Security</span>
+                    <span>Network Security</span>
+                    <span>Infrastructure Security</span>
+                    <span>Monitoring &amp; Alerting</span>
+                    <span>Disaster Recovery</span>
+                    <span>Defence in Depth</span>
+                </div>
             </div>
         </section>
 
         <section>
             <div class="container">
 
-                <!-- CONTEXT -->
-                <h2>Context</h2>
+                <h2 id="context">Requirement</h2>
                 <div class="content-block">
                     <p>
-                        A series of high-profile cybersecurity incidents and newly disclosed
-                        vulnerabilities in widely used software during October 2026 prompted
-                        me to take a broader look at cybersecurity. These events highlighted
-                        how quickly the threat landscape can change and reinforced the
-                        importance of reviewing security arrangements proactively rather
-                        than waiting for an incident.
+                        A series of high-profile cybersecurity incidents and newly disclosed software vulnerabilities
+                        in October 2026 prompted me to undertake a comprehensive review of my digital security
+                        arrangements.
                     </p>
 
                     <p>
-                        Security is an ongoing process, not a one-time configuration task.
-                        As digital environments grow, access permissions, configurations,
-                        dependencies and recovery arrangements all need periodic review.
+                        I needed to identify potential vulnerabilities, evaluate the effectiveness of existing security
+                        controls and assess my ability to recover from a security incident.
                     </p>
+
                     <p>
-                        This was a self-directed, practical security assessment designed to identify and
-                        prioritise risks, evaluate existing controls and strengthen operational resilience.
-                        It was not a penetration test or an independent security certification.
+                        Improvements needed to be prioritised according to likelihood and potential impact, while
+                        minimising disruption to existing systems and established workflows. Sensitive findings,
+                        configurations and recovery information also needed to remain confidential.
                     </p>
-                    <p><strong>Key constraints:</strong></p>
-                    <ul>
-                        <li>Prioritise improvements according to risk and potential impact.</li>
-                        <li>Avoid unnecessary disruption to systems and established workflows.</li>
-                        <li>Verify changes rather than assuming a configuration is effective.</li>
-                        <li>Keep sensitive findings, configurations and recovery information private.</li>
-                    </ul>
+                </div>
+
+                <h2 id="solution">Solution</h2>
+                <div class="content-block">
+                    <p>
+                        I designed and conducted a self-directed cybersecurity audit covering six key areas: identity
+                        and access, endpoint security, networking, infrastructure, monitoring and recovery.
+                    </p>
+
+                    <p>
+                        I developed a repeatable five-stage methodology to inventory assets, assess existing controls,
+                        prioritise risks, implement improvements and verify their effectiveness.
+                    </p>
+
+                    <p>
+                        I applied defence-in-depth principles and used a risk assessment matrix to prioritise
+                        remediation, taking into account potential impact, implementation effort and operational
+                        dependencies.
+                    </p>
+
+                    <p>
+                        I documented findings, decisions and outstanding actions in a structured audit tracker,
+                        establishing a framework for ongoing security reviews and continuous improvement.
+                    </p>
                 </div>
 
                 <!-- SCOPE -->
@@ -106,7 +120,7 @@
                     <div class="project-architecture">
                         <a href="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-scope.png"
                             class="lightbox-trigger">
-                            <img src="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-scope.png"
+                            <img width="1621" height="970" loading="lazy" src="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-scope.png"
                                 alt="Illustrative cybersecurity audit scope covering identity, endpoints, networks, infrastructure, monitoring and recovery"
                                 class="architecture-diagram" loading="lazy">
                         </a>
@@ -116,6 +130,10 @@
                         endpoint security, networking, infrastructure, monitoring and recovery. Reviewing
                         these areas together helped identify how preventive, detective and recovery
                         controls complement one another.
+                    </p>
+                    <p>
+                        This was a self-directed, practical security assessment. It was not a penetration test or an
+                        independent security certification.
                     </p>
                 </div>
 
@@ -153,7 +171,7 @@
                     <div class="project-architecture">
                         <a href="../assets/images/projects/cybersecurity-audit/cybersecurity-risk-assessment-matrix.png"
                             class="lightbox-trigger">
-                            <img src="../assets/images/projects/cybersecurity-audit/cybersecurity-risk-assessment-matrix.png"
+                            <img width="1619" height="971" loading="lazy" src="../assets/images/projects/cybersecurity-audit/cybersecurity-risk-assessment-matrix.png"
                                 alt="Illustrative cybersecurity risk matrix showing priority based on likelihood and impact"
                                 class="architecture-diagram" loading="lazy">
                         </a>
@@ -207,7 +225,7 @@
                     <div class="project-architecture">
                         <a href="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-workflow.png"
                             class="lightbox-trigger">
-                            <img src="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-workflow.png"
+                            <img width="1672" height="941" loading="lazy" src="../assets/images/projects/cybersecurity-audit/cybersecurity-audit-workflow.png"
                                 alt="Five-stage cybersecurity audit workflow: inventory, assess, prioritise, remediate and verify, followed by continuous improvement"
                                 class="architecture-diagram" loading="lazy">
                         </a>
@@ -293,33 +311,10 @@
                 </div>
             </div>
             <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
                 <p>© 2026 Cliff Smith</p>
             </div>
         </div>
     </footer>
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-            trigger.addEventListener('click', event => {
-                event.preventDefault();
-                lightbox.style.display = 'flex';
-                lightboxImg.src = trigger.href;
-            });
-        });
-
-        lightbox.addEventListener('click', () => {
-            lightbox.style.display = 'none';
-            lightboxImg.src = '';
-        });
-    </script>
 </body>
-
 </html>

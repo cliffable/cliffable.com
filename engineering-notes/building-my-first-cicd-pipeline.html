@@ -11,30 +11,16 @@
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://cliffable.com/engineering-notes/building-my-first-cicd-pipeline.html">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+    <script src="/scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles.css">
+    <script defer src="/scripts/layout.js"></script>
 
     <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-
-        gtag('config', 'G-L41X6NGBMK');
-    </script>
+    <script defer src="/scripts/analytics-consent.js"></script>
 </head>
 
 <body>
@@ -59,12 +45,8 @@
 
     <main>
 
-        <section class="hero engineering-note-article-hero">
+        <section class="hero engineering-note-article-hero project-watermark" style="--watermark: url(/assets/icons/services/github-actions.svg)">
             <div class="container engineering-note-container">
-
-                <p class="engineering-note-article-meta">
-                    AWS • CI/CD • GitHub Actions
-                </p>
 
                 <p class="engineering-note-date">
                     Published 23 May 2026
@@ -77,23 +59,18 @@
                     CloudFront invalidation.
                 </p>
 
-            </div>
-        </section>
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/building-my-first-cicd-pipeline/automated-deployment-pipeline.png"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/building-my-first-cicd-pipeline/automated-deployment-pipeline.png"
-                        alt="GitHub Actions automated deployment pipeline architecture diagram">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    From local code changes to automated live deployment.
-                </p>
+                <div class="tags">
+                    <div class="badge-row">
+                        <span>GitHub</span>
+                        <span>GitHub Actions</span>
+                        <span>OpenID Connect</span>
+                    </div>
+                    <div class="badge-row">
+                        <span>AWS IAM</span>
+                        <span>Amazon S3</span>
+                        <span>Amazon CloudFront</span>
+                    </div>
+                </div>
 
             </div>
         </section>
@@ -127,18 +104,44 @@
                 <h2>How the pipeline works</h2>
                 <p>
                     The automated deployment pipeline connects GitHub, GitHub Actions and AWS into a single workflow
-                    that deploys website updates automatically whenever new code is pushed to the repository.
+                    that deploys website updates automatically on each push to the main branch.
                 </p>
+
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/building-my-first-cicd-pipeline/automated-deployment-pipeline.png"
+                        class="lightbox-trigger">
+
+                        <img width="2048" height="1152" loading="lazy" src="../assets/images/engineering-notes/building-my-first-cicd-pipeline/automated-deployment-pipeline.png"
+                            alt="GitHub Actions automated deployment pipeline architecture diagram">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        From local code changes to automated live deployment.
+                    </p>
+                </div>
+
                 <p>
-                    When code is pushed to the main branch, GitHub Actions automatically triggers a workflow defined
-                    inside the repository. The workflow authenticates to AWS using OpenID Connect (OIDC), temporarily
-                    assumes a tightly scoped IAM role and synchronises the website files to the S3 bucket hosting the
-                    site.
+                    GitHub Actions checks for accidental <code>noindex</code> tags, generates WebP thumbnails with
+                    Python and Pillow, updates the project and engineering note indexes and homepage cards, then
+                    builds the XML sitemap.
+                </p>
+
+                <p>
+                    I originally synced the whole repository to S3 with a few exclusions. When I checked the bucket,
+                    I found my VS Code settings and page templates alongside the live site. I changed the workflow
+                    to copy only the files visitors need into a temporary folder. For example, the Python script
+                    that builds the sitemap stays in the repository and only the finished sitemap goes into that folder.
+                </p>
+
+                <p>
+                    The workflow checks that the main indexes, sitemap and thumbnails are present before it
+                    assumes an AWS role and synchronises the folder with S3.
                 </p>
 
                 <p>
                     After deployment, the workflow creates a CloudFront invalidation so cached files are refreshed
-                    across the CDN. This ensures visitors immediately receive the latest version of the website.
+                    across the CDN.
                 </p>
 
                 <h2>Security improvements</h2>
@@ -153,7 +156,7 @@
                     <a href="../assets/images/engineering-notes/building-my-first-cicd-pipeline/github-actions-oidc-permissions.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/building-my-first-cicd-pipeline/github-actions-oidc-permissions.png"
+                        <img width="800" height="217" loading="lazy" src="../assets/images/engineering-notes/building-my-first-cicd-pipeline/github-actions-oidc-permissions.png"
                             alt="GitHub Actions deploy.yml permissions block using OIDC authentication">
 
                     </a>
@@ -227,35 +230,11 @@
             </div>
 
             <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
                 <p>© 2026 Cliff Smith</p>
             </div>
 
         </div>
     </footer>
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-            trigger.addEventListener('click', event => {
-                event.preventDefault();
-                lightbox.style.display = 'flex';
-                lightboxImg.src = trigger.href;
-            });
-        });
-
-        lightbox.addEventListener('click', () => {
-            lightbox.style.display = 'none';
-            lightboxImg.src = '';
-        });
-    </script>
-
 </body>
-
 </html>

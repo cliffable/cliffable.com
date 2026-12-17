@@ -15,13 +15,9 @@
 
     <link rel="canonical" href="https://cliffable.com/engineering-notes/rethinking-backups-after-a-failed-restore.html">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+    <script src="/scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles.css">
+    <script defer src="/scripts/layout.js"></script>
 
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
@@ -32,22 +28,7 @@
 
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-
-    <script>
-
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'G-L41X6NGBMK');
-
-    </script>
+    <script defer src="/scripts/analytics-consent.js"></script>
 
 </head>
 
@@ -87,13 +68,9 @@
 
         <!-- HERO -->
 
-        <section class="hero engineering-note-article-hero">
+        <section class="hero engineering-note-article-hero project-watermark" style="--watermark: url(/assets/icons/services/aws-lightsail.svg)">
 
             <div class="container engineering-note-container">
-
-                <p class="engineering-note-article-meta">
-                    Operations • Backups • AWS
-                </p>
 
                 <p class="engineering-note-date">
                     Published May 2026
@@ -107,28 +84,19 @@
                     difficult to recover from under pressure.
                 </p>
 
-            </div>
-
-        </section>
-
-        <!-- FEATURED IMAGE -->
-
-        <section class="engineering-note-featured-image">
-
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-architecture.png"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-architecture.png"
-                        alt="AWS Lightsail snapshot backup strategy diagram">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    Original layered backup strategy combining Lightsail snapshots, S3 backups and manual restoration
-                    procedures.
-                </p>
+                <div class="tags">
+                    <div class="badge-row">
+                        <span>WordPress</span>
+                        <span>Amazon Lightsail</span>
+                        <span>Amazon S3</span>
+                    </div>
+                    <div class="badge-row">
+                        <span>Amazon EventBridge</span>
+                        <span>AWS Lambda</span>
+                        <span>Amazon CloudWatch</span>
+                        <span>Amazon SNS</span>
+                    </div>
+                </div>
 
             </div>
 
@@ -163,6 +131,21 @@
                     Success or failure notifications were sent automatically each day so I could confirm backup jobs
                     had completed successfully.
                 </p>
+
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-architecture.png"
+                        class="lightbox-trigger">
+
+                        <img width="3999" height="2250" loading="lazy" src="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-architecture.png"
+                            alt="AWS Lightsail snapshot backup strategy diagram">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        Original layered backup strategy combining Lightsail snapshots, S3 backups and manual restoration
+                        procedures.
+                    </p>
+                </div>
 
                 <p>
                     On the surface, the system appeared comprehensive:
@@ -212,25 +195,6 @@
                     <li>Backups are meaningless until restores are tested successfully</li>
                 </ul>
 
-                <!-- OPTIONAL INLINE IMAGE -->
-
-                <div class="engineering-note-inline-image">
-
-                    <a href="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-production-architecture.png"
-                        class="lightbox-trigger">
-
-                        <img src="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-production-architecture.png"
-                            alt="Bitnami WordPress on AWS Lightsail">
-
-                    </a>
-
-                    <p class="engineering-note-image-caption">
-                        Revised snapshot-first recovery architecture with automated retention, monitoring and
-                        simplified restoration workflows.
-                    </p>
-
-                </div>
-
                 <h2>Redesigning the recovery strategy</h2>
 
                 <p>
@@ -276,6 +240,23 @@
                     CloudWatch monitoring and SNS email alerts were also added so failed snapshot operations could be
                     detected automatically instead of relying on manual verification.
                 </p>
+
+                <div class="engineering-note-inline-image">
+
+                    <a href="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-production-architecture.png"
+                        class="lightbox-trigger">
+
+                        <img width="3999" height="2250" loading="lazy" src="../assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-production-architecture.png"
+                            alt="Bitnami WordPress on AWS Lightsail">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        Revised snapshot-first recovery architecture with automated retention, monitoring and
+                        simplified restoration workflows.
+                    </p>
+
+                </div>
 
                 <h2>What changed most</h2>
 
@@ -359,6 +340,7 @@
             </div>
 
             <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
                 <p>© 2026 Cliff Smith</p>
             </div>
 
@@ -367,44 +349,5 @@
     </footer>
 
     <!-- LIGHTBOX -->
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>
-```

@@ -12,26 +12,16 @@
     <link rel="canonical"
         href="https://cliffable.com/projects/designing-an-event-driven-website-monitoring-system.html">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+    <script src="/scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles.css">
+    <script defer src="/scripts/layout.js"></script>
 
     <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-L41X6NGBMK');
-    </script>
+    <script defer src="/scripts/analytics-consent.js"></script>
 </head>
 
 <body>
@@ -57,7 +47,7 @@
 
     <main>
 
-        <section class="hero">
+        <section class="hero project-watermark" style="--watermark: url(/assets/icons/watermarks/aws-eventbridge.svg)">
             <div class="container">
                 <h1>Designing an Event-Driven Website Monitoring System</h1>
 
@@ -69,42 +59,76 @@
                     The solution demonstrates serverless architecture, event-driven automation and the use of managed
                     AWS services.
                 </p>
+                <div class="tags">
+                    <div class="badge-row">
+                        <span>Amazon S3</span>
+                        <span>Amazon CloudFront</span>
+                        <span>Amazon EventBridge Scheduler</span>
+                        <span>AWS Lambda</span>
+                    </div>
+                    <div class="badge-row">
+                        <span>Amazon SNS</span>
+                        <span>AWS IAM</span>
+                        <span>Amazon CloudWatch</span>
+                        <span>Python</span>
+                    </div>
+                </div>
             </div>
         </section>
 
         <section>
             <div class="container">
 
-                <!-- CONTEXT -->
-                <h2>Context</h2>
+                <!-- REQUIREMENT -->
+                <h2 id="context">Requirement</h2>
 
                 <div class="content-block">
-
                     <p>
-                        This project was completed as one of the capstone projects in the Digital Cloud Training 'AWS
-                        Solutions Architect (Associate)' module. The project brief was provided as part of the course,
-                        while the
-                        architecture, implementation, testing and documentation shown here are my own work.
+                        This project was completed as a capstone project within the AWS Solutions Architect Associate
+                        module of the Digital Cloud Training Cloud Mastery Bootcamp.
                     </p>
 
                     <p>
-                        The objective was to create an event-driven monitoring solution that automatically checks
-                        website availability and sends email notifications based on the result.
+                        The brief was to design and implement a fully serverless monitoring system capable of automatically
+                        checking website availability at scheduled intervals and delivering email notifications for both
+                        successful and failed checks.
                     </p>
 
                     <p>
-                        The monitored website was hosted as a private static website on AWS. The monitoring components
-                        were implemented using AWS Lambda, Amazon EventBridge Scheduler and Amazon SNS.
+                        The website needed to be publicly accessible over HTTPS while its underlying storage remained
+                        private. The monitoring system needed to operate without continuously running compute resources
+                        and follow the principle of least privilege.
                     </p>
 
-                    <p><strong>Key requirements:</strong></p>
-                    <ul>
-                        <li>Use a fully serverless architecture with no continuously running compute resources.</li>
-                        <li>Check the public CloudFront website endpoint automatically on a defined schedule.</li>
-                        <li>Send email notifications for both successful and failed availability checks.</li>
-                        <li>Keep IAM permissions limited to the actions and resources required by each component.</li>
-                        <li>Test both healthy and unavailable website states end to end.</li>
-                    </ul>
+                    <p>
+                        Both healthy and unavailable website states needed to be tested and verified end to end.
+                    </p>
+                </div>
+
+                <!-- SOLUTION -->
+                <h2 id="solution">Solution</h2>
+
+                <div class="content-block">
+                    <p>
+                        I designed and deployed a static website using a private Amazon S3 bucket and Amazon CloudFront,
+                        securing access to the underlying content through Origin Access Control (OAC).
+                    </p>
+
+                    <p>
+                        I implemented an event-driven monitoring workflow using Amazon EventBridge Scheduler to invoke
+                        an AWS Lambda function at regular intervals. The function checked the same public HTTPS endpoint
+                        used by website visitors and published the result to Amazon SNS for email delivery.
+                    </p>
+
+                    <p>
+                        I configured separate IAM roles with restricted permissions and validated the complete monitoring
+                        workflow by simulating a website outage and confirming that the appropriate email notifications
+                        were delivered.
+                    </p>
+
+                    <p>
+                        The architecture, implementation, testing and documentation were my own work.
+                    </p>
                 </div>
 
                 <!-- ARCHITECTURE -->
@@ -114,7 +138,7 @@
                     <div class="project-architecture">
                         <a href="../assets/images/projects/designing-an-event-driven-website-monitoring-system/serverless-website-monitoring-architecture.png"
                             class="lightbox-trigger">
-                            <img src="../assets/images/projects/designing-an-event-driven-website-monitoring-system/serverless-website-monitoring-architecture.png"
+                            <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/designing-an-event-driven-website-monitoring-system/serverless-website-monitoring-architecture.png"
                                 alt="AWS event-driven serverless website monitoring architecture using CloudFront, private S3, EventBridge Scheduler, Lambda and SNS"
                                 class="architecture-diagram">
                         </a>
@@ -337,7 +361,7 @@
                     <div class="project-architecture">
                         <a href="../assets/images/projects/designing-an-event-driven-website-monitoring-system/serverless-website-monitoring-results.png"
                             class="lightbox-trigger">
-                            <img src="../assets/images/projects/designing-an-event-driven-website-monitoring-system/serverless-website-monitoring-results.png"
+                            <img width="1536" height="1024" loading="lazy" src="../assets/images/projects/designing-an-event-driven-website-monitoring-system/serverless-website-monitoring-results.png"
                                 alt="EventBridge website monitoring schedule with successful and failed Amazon SNS email notifications"
                                 class="architecture-diagram">
                         </a>
@@ -470,36 +494,11 @@
             </div>
 
             <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
                 <p>© 2026 Cliff Smith</p>
             </div>
 
         </div>
     </footer>
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-            trigger.addEventListener('click', event => {
-                event.preventDefault();
-                lightbox.style.display = 'flex';
-                lightboxImg.src = trigger.href;
-                lightboxImg.alt = trigger.querySelector('img').alt;
-            });
-        });
-
-        lightbox.addEventListener('click', () => {
-            lightbox.style.display = 'none';
-            lightboxImg.src = '';
-            lightboxImg.alt = '';
-        });
-    </script>
 </body>
-
 </html>

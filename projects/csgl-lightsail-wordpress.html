@@ -10,26 +10,15 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cliffable.com/projects/csgl-lightsail-wordpress.html">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+  <script src="/scripts/theme.js"></script>
   <link rel="stylesheet" href="../styles.css">
+  <script defer src="/scripts/layout.js"></script>
 
   <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-L41X6NGBMK');
-  </script>
+  <script defer src="/scripts/analytics-consent.js"></script>
 </head>
 
 <body>
@@ -54,7 +43,7 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero project-watermark" style="--watermark: url(/assets/icons/services/wordpress-icon.svg)">
       <div class="container">
         <h1>WordPress on AWS Lightsail</h1>
 
@@ -65,36 +54,71 @@
           SSL, static IP configuration, backup design, a production incident, and the redesign of the recovery strategy
           using automated snapshots.
         </p>
+        <div class="tags">
+          <div class="badge-row">
+            <span>WordPress</span>
+            <span>Amazon Lightsail</span>
+            <span>Amazon CloudFront</span>
+            <span>AWS WAF</span>
+            <span>Amazon Route 53</span>
+          </div>
+          <div class="badge-row">
+            <span>AWS Lambda</span>
+            <span>Amazon EventBridge</span>
+            <span>Amazon CloudWatch</span>
+            <span>Amazon SNS</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="container">
 
-        <h2>Context</h2>
+        <h2 id="context">Requirement</h2>
 
         <div class="content-block">
           <p>
-            This project was built to migrate a live guitar teaching business website from traditional managed hosting
-            to AWS, with lower ongoing cost and more direct control over the infrastructure.
-            It is a live production site supporting an active teaching business.
+            I needed to migrate the website for
+            <a href="https://cliffsmithguitarlessons.co.uk" target="_blank" rel="noopener noreferrer">Cliff Smith Guitar Lessons</a>,
+            my online guitar teaching business, from managed hosting to AWS to reduce monthly hosting costs and gain
+            greater control over the underlying infrastructure.
           </p>
 
           <p>
-            <strong>Live site:</strong>
-            <a href="https://cliffsmithguitarlessons.co.uk" target="_blank" rel="noopener noreferrer">
-              cliffsmithguitarlessons.co.uk
-            </a>
-            (production WordPress site hosted on AWS Lightsail)
+            As a live production website supporting an active business, the migration needed to minimise disruption
+            while preserving HTTPS connectivity, email services and existing redirects.
           </p>
 
-          <p><strong>Key constraints:</strong></p>
-          <ul>
-            <li>The site had to remain publicly available during migration, with minimal disruption.</li>
-            <li>HTTPS, email-related DNS records, and redirects all had to keep working correctly after cutover.</li>
-            <li>The solution needed to stay simple enough to manage as a solo operator while still being recoverable.
-            </li>
-          </ul>
+          <p>
+            The infrastructure also needed to be secure, reliable and recoverable, while remaining straightforward
+            enough for me to maintain independently.
+          </p>
+        </div>
+
+        <h2 id="solution">Solution</h2>
+
+        <div class="content-block">
+          <p>
+            I migrated the WordPress website to Amazon Lightsail in the London region, configuring a static IP address,
+            DNS records and SSL certificates to maintain secure access to the existing domain.
+          </p>
+
+          <p>
+            As the requirements of the production environment evolved, I extended the architecture to include Amazon
+            CloudFront and AWS WAF for content delivery and protection against malicious traffic, consolidating domain
+            and DNS management in Amazon Route 53.
+          </p>
+
+          <p>
+            I implemented an automated backup strategy using Lightsail snapshots, AWS Lambda and Amazon EventBridge,
+            alongside external health checks, Amazon CloudWatch alarms and Amazon SNS email notifications.
+          </p>
+
+          <p>
+            The resulting architecture provides a secure, monitored and recoverable hosting environment at a
+            substantially lower monthly cost than the previous managed hosting service.
+          </p>
         </div>
 
         <h2>Architecture (Initial Design)</h2>
@@ -103,7 +127,7 @@
           <div class="project-architecture">
             <a href="../assets/images/projects/csgl-lightsail-wordpress/csgl-lightsail-architecture.png"
               class="lightbox-trigger">
-              <img src="../assets/images/projects/csgl-lightsail-wordpress/csgl-lightsail-architecture.png"
+              <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/csgl-lightsail-wordpress/csgl-lightsail-architecture.png"
                 alt="AWS Lightsail WordPress architecture with DNS, SSL, static IP and S3 backups"
                 class="architecture-diagram">
             </a>
@@ -216,7 +240,7 @@
           <div class="project-architecture">
             <a href="../assets/images/projects/csgl-lightsail-wordpress/csgl-lightsail-production-architecture.png"
               class="lightbox-trigger">
-              <img src="../assets/images/projects/csgl-lightsail-wordpress/csgl-lightsail-production-architecture.png"
+              <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/csgl-lightsail-wordpress/csgl-lightsail-production-architecture.png"
                 alt="Current AWS Lightsail WordPress production architecture with monitoring, automated snapshots, rollback recovery and alerting"
                 class="architecture-diagram">
             </a>
@@ -325,7 +349,7 @@
           <div class="project-architecture">
             <a href="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png"
               class="lightbox-trigger">
-              <img
+              <img width="3999" height="2250" loading="lazy"
                 src="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png"
                 alt="Current CSGL production architecture using Route 53, CloudFront, AWS WAF and a protected Lightsail WordPress origin"
                 class="architecture-diagram">
@@ -420,32 +444,11 @@
       </div>
 
       <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
         <p>© 2026 Cliff Smith</p>
       </div>
 
     </div>
   </footer>
-  <div id="lightbox" class="lightbox">
-    <img id="lightbox-img" src="" alt="">
-  </div>
-  <script>
-    const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-
-    lightboxTriggers.forEach(trigger => {
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        lightbox.style.display = 'flex';
-        lightboxImg.src = trigger.href;
-      });
-    });
-
-    lightbox.addEventListener('click', () => {
-      lightbox.style.display = 'none';
-      lightboxImg.src = '';
-    });
-  </script>
 </body>
-
 </html>

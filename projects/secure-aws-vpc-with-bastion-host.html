@@ -11,26 +11,16 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cliffable.com/projects/secure-aws-vpc-with-bastion-host.html">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+  <script src="/scripts/theme.js"></script>
   <link rel="stylesheet" href="../styles.css">
+  <script defer src="/scripts/layout.js"></script>
 
   <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-L41X6NGBMK');
-  </script>
+  <script defer src="/scripts/analytics-consent.js"></script>
 </head>
 
 <body>
@@ -56,7 +46,7 @@
 
   <main>
 
-    <section class="hero">
+    <section class="hero project-watermark" style="--watermark: url(/assets/icons/watermarks/aws-vpc.svg)">
       <div class="container">
         <h1>Secure AWS VPC with Bastion Host</h1>
 
@@ -66,28 +56,68 @@
           A secure AWS networking project using public and private subnets, a bastion host, NAT Gateway, Internet
           Gateway and route tables to control access to private EC2 instances.
         </p>
+        <div class="tags">
+          <div class="badge-row">
+            <span>Amazon VPC</span>
+            <span>Amazon EC2</span>
+            <span>Bastion Host</span>
+            <span>NAT Gateway</span>
+          </div>
+          <div class="badge-row">
+            <span>Internet Gateway</span>
+            <span>Security Groups</span>
+            <span>Route Tables</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="container">
 
-        <!-- CONTEXT -->
-        <h2>Context</h2>
+        <h2 id="context">Requirement</h2>
 
         <div class="content-block">
           <p>
-            This project was built as a practical AWS networking lab to understand how secure access to private compute
-            resources can be designed inside a VPC.
+            As part of a practical AWS networking lab, I needed to design and implement a secure network
+            architecture that would allow administrative access to a private EC2 instance without exposing it
+            directly to the public internet.
           </p>
 
-          <p><strong>Key constraints:</strong></p>
-          <ul>
-            <li>Keep the private EC2 instance inaccessible directly from the public internet.</li>
-            <li>Allow controlled SSH access through a bastion host in the public subnet.</li>
-            <li>Allow the private instance to reach the internet for updates and external services without exposing it
-              to inbound internet traffic.</li>
-          </ul>
+          <p>
+            The instance also required outbound internet connectivity to download software updates, install
+            packages and access external services.
+          </p>
+
+          <p>
+            The architecture needed to provide separate, controlled paths for inbound administrative access and
+            outbound internet traffic.
+          </p>
+        </div>
+
+        <h2 id="solution">Solution</h2>
+
+        <div class="content-block">
+          <p>
+            I built a custom Amazon VPC with separate public and private subnets, deploying a bastion host in the
+            public subnet and an EC2 instance in the private subnet.
+          </p>
+
+          <p>
+            I configured security groups to restrict SSH access to the private instance to connections originating
+            from the bastion host, allowing administrative access without assigning the private instance a public
+            IP address.
+          </p>
+
+          <p>
+            I implemented a NAT Gateway in the public subnet and configured separate route tables to provide
+            outbound internet connectivity from the private subnet via an Internet Gateway.
+          </p>
+
+          <p>
+            I then verified SSH connectivity through the bastion host and confirmed that the private instance
+            could access the internet without being directly accessible from it.
+          </p>
         </div>
 
         <!-- ARCHITECTURE -->
@@ -97,7 +127,7 @@
           <div class="project-architecture">
             <a href="../assets/images/projects/secure-aws-vpc-with-bastion-host/Secure-AWS-VPC-with-bastion-host.png"
               class="lightbox-trigger">
-              <img src="../assets/images/projects/secure-aws-vpc-with-bastion-host/Secure-AWS-VPC-with-bastion-host.png"
+              <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/secure-aws-vpc-with-bastion-host/Secure-AWS-VPC-with-bastion-host.png"
                 alt="Secure AWS VPC architecture diagram with bastion host, public subnet, private subnet, NAT Gateway, Internet Gateway and route tables"
                 class="architecture-diagram">
             </a>
@@ -277,35 +307,11 @@
       </div>
 
       <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
         <p>© 2026 Cliff Smith</p>
       </div>
 
     </div>
   </footer>
-
-  <div id="lightbox" class="lightbox">
-    <img id="lightbox-img" src="" alt="">
-  </div>
-
-  <script>
-    const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-
-    lightboxTriggers.forEach(trigger => {
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        lightbox.style.display = 'flex';
-        lightboxImg.src = trigger.href;
-      });
-    });
-
-    lightbox.addEventListener('click', () => {
-      lightbox.style.display = 'none';
-      lightboxImg.src = '';
-    });
-  </script>
-
 </body>
-
 </html>

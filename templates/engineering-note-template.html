@@ -1,44 +1,39 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
+  <!--
+    Publishing checklist
+    1. Copy into /engineering-notes/ with a unique lowercase, hyphenated filename.
+       Edit the copy. Keep the template itself excluded from search results.
+    2. Replace bracketed text, remove unused examples and set the canonical URL
+       to the published page. Set the robots meta content to "index, follow".
+    3. Enter the actual date in this format: Published 4 September 2026.
+       The listing uses the H1, intro paragraph and first article image.
+    4. Replace the sample AWS Lambda and Amazon S3 badges.
+       Replace the sample watermark with the relevant transparent SVG.
+       For no watermark, remove project-watermark and its style attribute.
+       Match badge names to scripts/layout.js. Use one span per badge.
+    5. Check the image paths, alt text, links and footer year. Use unique H2s
+       for automatic navigation and alternating sections. About is automatic.
+    6. Preview both themes and run python3 .github/notes_index.py
+       from the repository root to check the generated cards before committing.
+  -->
 
-    <!--
-    ENGINEERING NOTE TEMPLATE
-
-    Duplicate this file for new Engineering Notes articles.
-
-    BEFORE PUBLISHING:
-    - Change robots from "noindex, nofollow" to "index, follow"
-    - Replace the title
-    - Replace the meta description
-    - Replace the canonical URL
-    - Replace all template placeholders
-    -->
-
-    <meta charset="UTF-8">
+  <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>[Engineering Note Title] | Cliffable</title>
 
     <meta name="description" content="[Short SEO description of the article.]">
 
-    <!-- IMPORTANT: TEMPLATE ONLY
-     Before publishing a live Engineering Note, change the robots tag below to:
-     <meta name="robots" content="index, follow">
-    -->
-
     <meta name="robots" content="noindex, nofollow">
 
     <link rel="canonical" href="https://cliffable.com/engineering-notes/[engineering-note-file-name].html">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+    <script src="/scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles.css">
+    <script defer src="/scripts/layout.js"></script>
 
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
@@ -46,21 +41,14 @@
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
+    <script defer src="/scripts/analytics-consent.js"></script>
 
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'G-L41X6NGBMK');
-    </script>
-
+  <style>
+    /* Keep the watermark inside short title blocks. */
+    @media (min-width: 1101px) {
+      .project-watermark h1::after { max-height: calc(100% + 48px); }
+    }
+  </style>
 </head>
 
 <body>
@@ -88,52 +76,31 @@
 
         <!-- HERO -->
 
-        <section class="hero engineering-note-article-hero">
+        <section class="hero engineering-note-article-hero project-watermark" style="--watermark: url(/assets/icons/watermarks/aws-lambda.svg)">
             <div class="container engineering-note-container">
 
-                <p class="engineering-note-article-meta">
-                    [Category] • [Category] • [Category]
-                </p>
-
-                <p class="engineering-note-date">
-                    Published {{Date}}
-                </p>
-
+                <p class="engineering-note-date">Published [Day Month Year]</p>
                 <h1>[Engineering Note Title]</h1>
-
-                <p class="engineering-note-intro">
-                    [Short article summary.]
-                </p>
-
+                <p class="engineering-note-intro">[Short article summary.]</p>
+                <div class="tags">
+                    <span>AWS Lambda</span>
+                    <span>Amazon S3</span>
+                </div>
             </div>
         </section>
-
-        <!-- FEATURED IMAGE -->
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/[article-folder]/[hero-image-file]"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/[article-folder]/[hero-image-file]"
-                        alt="[Featured image description]">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    [Featured image caption.]
-                </p>
-
-            </div>
-        </section>
-
-        <!-- ARTICLE CONTENT -->
 
         <section class="engineering-note-content-section">
             <div class="container engineering-note-container">
+                <h2>[Opening section heading]</h2>
 
-                <h2>[Section Heading]</h2>
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/[article-folder]/[hero-image-file]"
+                        class="lightbox-trigger">
+                        <img src="../assets/images/engineering-notes/[article-folder]/[hero-image-file]"
+                            alt="[Featured image description]">
+                    </a>
+                    <p class="engineering-note-image-caption">[Featured image caption.]</p>
+                </div>
 
                 <p>
                     [Paragraph text.]
@@ -227,6 +194,7 @@
             </div>
 
             <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
                 <p>© 2026 Cliff Smith</p>
             </div>
 
@@ -234,44 +202,5 @@
     </footer>
 
     <!-- LIGHTBOX -->
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>
-```

@@ -10,27 +10,16 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cliffable.com/projects/static-site-on-aws.html">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+  <script src="/scripts/theme.js"></script>
   <link rel="stylesheet" href="../styles.css">
+  <script defer src="/scripts/layout.js"></script>
 
   <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-L41X6NGBMK');
-  </script>
+  <script defer src="/scripts/analytics-consent.js"></script>
 </head>
 
 <body>
@@ -55,7 +44,7 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero project-watermark" style="--watermark: url(/assets/icons/services/github-actions.svg)">
       <div class="container">
         <h1>Static Website on AWS with CI/CD (S3 + CloudFront)</h1>
 
@@ -71,27 +60,78 @@
           <a href="https://github.com/cliffable/cliffable.com" target="_blank" rel="noopener noreferrer">View source on
             GitHub →</a>
         </p>
+        <div class="tags">
+          <div class="badge-row">
+            <span>Amazon S3</span>
+            <span>Amazon CloudFront</span>
+            <span>Amazon Route 53</span>
+            <span>AWS Certificate Manager</span>
+            <span>AWS IAM</span>
+          </div>
+          <div class="badge-row">
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>GitHub Actions</span>
+            <span>OpenID Connect</span>
+            <span>Python</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="container">
 
-        <h2>Context</h2>
+        <h2 id="context">Requirement</h2>
 
         <div class="content-block">
           <p>
-            This project was built to create a fast, secure and low-maintenance portfolio site on AWS.
-            It is used in production to serve <a href="/">this website</a>.
+            I needed a fast, secure and low-maintenance website to showcase my cloud engineering projects,
+            technical documentation and AWS architecture designs.
           </p>
 
-          <p><strong>Key constraints:</strong></p>
-          <ul>
-            <li>Keep the architecture simple and low cost</li>
-            <li>Serve the site securely over HTTPS</li>
-            <li>Maintain minimal operational overhead</li>
-            <li>Make updates easy to manage and recover</li>
-          </ul>
+          <p>
+            The website needed to support a custom domain, secure HTTPS delivery and global content distribution
+            while keeping infrastructure costs and operational overhead to a minimum.
+          </p>
+
+          <p>
+            As the portfolio expanded, I also needed a reliable publishing workflow that would allow me to develop
+            and test changes locally, maintain a complete version history, automate deployment and recover previous
+            versions when necessary.
+          </p>
+
+          <p>
+            The website itself would also serve as a practical demonstration of my ability to design, deploy and
+            maintain production infrastructure on AWS.
+          </p>
+        </div>
+
+        <h2 id="solution">Solution</h2>
+
+        <div class="content-block">
+          <p>
+            I designed and built Cliffable using a serverless architecture, hosting the website files in a private
+            Amazon S3 bucket and delivering content globally through Amazon CloudFront, secured using Origin Access
+            Control (OAC).
+          </p>
+
+          <p>
+            I configured Amazon Route 53 for DNS management and AWS Certificate Manager (ACM) for HTTPS,
+            subsequently extending the architecture to support permanent redirects from secondary domains.
+          </p>
+
+          <p>
+            I implemented a CI/CD pipeline using GitHub Actions to automate deployment, including sitemap generation,
+            synchronisation with Amazon S3 and CloudFront cache invalidation.
+          </p>
+
+          <p>
+            The pipeline uses OpenID Connect (OIDC) to assume an AWS IAM role, eliminating the need to store
+            long-lived AWS credentials in GitHub.
+          </p>
+
+          <p>The resulting infrastructure hosts the <a href="/">website you are currently viewing</a>.</p>
         </div>
 
         <h2>Architecture</h2>
@@ -102,7 +142,7 @@
           <div class="project-architecture">
             <a href="../assets/images/projects/static-site-on-aws/cloudfront-s3-static-site-architecture.png"
               class="lightbox-trigger" title="View full AWS static website architecture diagram">
-              <img src="../assets/images/projects/static-site-on-aws/cloudfront-s3-static-site-architecture.png"
+              <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/static-site-on-aws/cloudfront-s3-static-site-architecture.png"
                 alt="AWS static website architecture using S3, CloudFront, Route 53 and ACM"
                 class="architecture-diagram">
             </a>
@@ -229,7 +269,7 @@
           <div class="project-architecture">
             <a href="../assets/images/projects/static-site-on-aws/automated-deployment-pipeline.png"
               class="lightbox-trigger" title="View full automated deployment pipeline diagram">
-              <img src="../assets/images/projects/static-site-on-aws/automated-deployment-pipeline.png"
+              <img width="2048" height="1152" loading="lazy" src="../assets/images/projects/static-site-on-aws/automated-deployment-pipeline.png"
                 alt="CI/CD pipeline using GitHub Actions and OIDC to deploy a static website to AWS S3 and CloudFront"
                 class="architecture-diagram">
             </a>
@@ -273,7 +313,7 @@
           <div class="project-architecture">
             <a href="../assets/images/projects/static-site-on-aws/domain-redirect-architecture.png"
               class="lightbox-trigger" title="View full domain redirect architecture diagram">
-              <img src="../assets/images/projects/static-site-on-aws/domain-redirect-architecture.png"
+              <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/static-site-on-aws/domain-redirect-architecture.png"
                 alt="AWS domain redirect architecture using Route 53, CloudFront, ACM and S3 redirect buckets"
                 class="architecture-diagram">
             </a>
@@ -355,33 +395,11 @@
       </div>
 
       <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
         <p>© 2026 Cliff Smith</p>
       </div>
 
     </div>
   </footer>
-  <div id="lightbox" class="lightbox">
-    <img id="lightbox-img" src="" alt="">
-  </div>
-
-  <script>
-    const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-
-    lightboxTriggers.forEach(trigger => {
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        lightbox.style.display = 'flex';
-        lightboxImg.src = trigger.href;
-      });
-    });
-
-    lightbox.addEventListener('click', () => {
-      lightbox.style.display = 'none';
-      lightboxImg.src = '';
-    });
-  </script>
 </body>
-
 </html>

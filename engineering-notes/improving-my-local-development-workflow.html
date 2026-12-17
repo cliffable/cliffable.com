@@ -14,12 +14,9 @@
 
     <link rel="canonical" href="https://cliffable.com/engineering-notes/improving-my-local-development-workflow.html">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+    <script src="/scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles.css">
+    <script defer src="/scripts/layout.js"></script>
 
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
@@ -27,20 +24,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'G-L41X6NGBMK');
-    </script>
+    <script defer src="/scripts/analytics-consent.js"></script>
 
 </head>
 
@@ -67,12 +51,8 @@
 
     <main>
 
-        <section class="hero engineering-note-article-hero">
+        <section class="hero engineering-note-article-hero project-watermark" style="--watermark: url(/assets/icons/services/visual-studio-code.svg)">
             <div class="container engineering-note-container">
-
-                <p class="engineering-note-article-meta">
-                    VS Code • Workflow • Static Sites
-                </p>
 
                 <p class="engineering-note-date">
                     Published 23 May 2026
@@ -84,6 +64,19 @@
                     Discovering Live Server and automatic code formatting dramatically improved the speed, structure and
                     efficiency of building the Cliffable website locally.
                 </p>
+
+                <div class="tags">
+                    <div class="badge-row">
+                        <span>VS Code</span>
+                        <span>Live Server</span>
+                        <span>HTML</span>
+                    </div>
+                    <div class="badge-row">
+                        <span>GitHub</span>
+                        <span>GitHub Actions</span>
+                        <span>Amazon CloudFront</span>
+                    </div>
+                </div>
 
             </div>
         </section>
@@ -133,7 +126,7 @@
                         <a href="../assets/images/engineering-notes/improving-my-local-development-workflow/cliffable-live-server-preview.png"
                             class="lightbox-trigger">
 
-                            <img src="../assets/images/engineering-notes/improving-my-local-development-workflow/cliffable-live-server-preview.png"
+                            <img width="1672" height="941" loading="lazy" src="../assets/images/engineering-notes/improving-my-local-development-workflow/cliffable-live-server-preview.png"
                                 alt="Cliffable website preview running locally with Live Server">
 
                         </a>
@@ -182,7 +175,7 @@
                     <a href="../assets/images/engineering-notes/improving-my-local-development-workflow/vscode-automatic-html-formatting.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/improving-my-local-development-workflow/vscode-automatic-html-formatting.png"
+                        <img width="2745" height="1690" loading="lazy" src="../assets/images/engineering-notes/improving-my-local-development-workflow/vscode-automatic-html-formatting.png"
                             alt="Automatically formatted HTML structure in Visual Studio Code">
 
                     </a>
@@ -274,49 +267,11 @@
             </div>
 
             <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
                 <p>© 2026 Cliff Smith</p>
             </div>
 
         </div>
     </footer>
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>
-```

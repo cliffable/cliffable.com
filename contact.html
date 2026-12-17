@@ -10,26 +10,15 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cliffable.com/contact.html">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+  <script src="/scripts/theme.js"></script>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="/scripts/layout.js"></script>
 
   <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-L41X6NGBMK');
-  </script>
+  <script defer src="/scripts/analytics-consent.js"></script>
 </head>
 
 <body>
@@ -55,13 +44,17 @@
 
   <main>
 
-    <section class="hero">
+    <section class="hero page-hero project-watermark" style="--watermark: url(/assets/icons/watermarks/envelope.svg)">
       <div class="container">
         <h1>Contact Cliff Smith</h1>
+      </div>
+    </section>
 
+    <section class="contact-details">
+      <div class="container">
         <div class="contact-intro">
 
-          <img src="/assets/images/profile/cliff-smith-headshot.jpg" alt="Cliff Smith headshot" class="contact-photo">
+          <img width="540" height="540" src="/assets/images/profile/cliff-smith-headshot.webp" alt="Cliff Smith headshot" class="contact-photo">
 
           <p>
             The best way to reach me is by <a href="mailto:mailcliffsmith@gmail.com">email</a>.
@@ -71,8 +64,6 @@
             I’m always open to connecting about cloud engineering, AWS architecture, and real-world project work.
           </p>
         </div>
-
-      </div>
 
       </div>
     </section>
@@ -93,6 +84,7 @@
       </div>
 
       <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
         <p>© 2026 Cliff Smith</p>
       </div>
 

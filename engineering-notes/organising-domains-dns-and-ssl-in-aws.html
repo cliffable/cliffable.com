@@ -20,12 +20,9 @@
 
     <link rel="canonical" href="https://cliffable.com/engineering-notes/organising-domains-dns-and-ssl-in-aws.html">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+    <script src="/scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles.css">
+    <script defer src="/scripts/layout.js"></script>
 
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
@@ -33,20 +30,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'G-L41X6NGBMK');
-    </script>
+    <script defer src="/scripts/analytics-consent.js"></script>
 
 </head>
 
@@ -75,12 +59,8 @@
 
         <!-- HERO -->
 
-        <section class="hero engineering-note-article-hero">
+        <section class="hero engineering-note-article-hero project-watermark" style="--watermark: url(/assets/icons/watermarks/aws-route53.svg)">
             <div class="container engineering-note-container">
-
-                <p class="engineering-note-article-meta">
-                    AWS • DNS • Networking
-                </p>
 
                 <p class="engineering-note-date">
                     Published 5 June 2026
@@ -94,27 +74,12 @@
                     CloudFront, ACM and S3.
                 </p>
 
-            </div>
-        </section>
-
-        <!-- FEATURED IMAGE -->
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/domain-redirect-architecture.png"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/domain-redirect-architecture.png"
-                        alt="AWS domain redirect architecture diagram using Route 53, CloudFront, ACM and S3 redirect buckets">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    HTTPS redirect architecture for apex and www domains, using Route 53, CloudFront, ACM and S3
-                    redirect
-                    buckets.
-                </p>
+                <div class="tags">
+                    <span>Amazon Route 53</span>
+                    <span>Amazon CloudFront</span>
+                    <span>AWS Certificate Manager</span>
+                    <span>Amazon S3</span>
+                </div>
 
             </div>
         </section>
@@ -209,6 +174,22 @@
                     <li>S3 returns a 301 permanent redirect to https://cliffable.com</li>
                 </ul>
 
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/domain-redirect-architecture.png"
+                        class="lightbox-trigger">
+
+                        <img width="3999" height="2250" loading="lazy" src="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/domain-redirect-architecture.png"
+                            alt="AWS domain redirect architecture diagram using Route 53, CloudFront, ACM and S3 redirect buckets">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        HTTPS redirect architecture for apex and www domains, using Route 53, CloudFront, ACM and S3
+                        redirect
+                        buckets.
+                    </p>
+                </div>
+
                 <p>
                     To support this design, I first created ACM certificates in <strong>us-east-1</strong>, because
                     CloudFront requires certificates to be issued in that region.
@@ -252,7 +233,7 @@
                     <a href="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/cloudfront-redirect-distribution.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/cloudfront-redirect-distribution.png"
+                        <img width="527" height="447" loading="lazy" src="../assets/images/engineering-notes/organising-domains-dns-and-ssl-in-aws/cloudfront-redirect-distribution.png"
                             alt="CloudFront redirect distribution configured with cliffable.co.uk and www.cliffable.co.uk alternate domain names and SSL certificate">
 
                     </a>
@@ -391,6 +372,7 @@
             </div>
 
             <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
                 <p>© 2026 Cliff Smith</p>
             </div>
 
@@ -398,44 +380,5 @@
     </footer>
 
     <!-- LIGHTBOX -->
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>
-```

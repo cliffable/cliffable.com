@@ -14,12 +14,9 @@
 
     <link rel="canonical" href="https://cliffable.com/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough.html">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+    <script src="/scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles.css">
+    <script defer src="/scripts/layout.js"></script>
 
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
@@ -27,20 +24,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'G-L41X6NGBMK');
-    </script>
+    <script defer src="/scripts/analytics-consent.js"></script>
 
 </head>
 
@@ -69,12 +53,8 @@
 
         <!-- HERO -->
 
-        <section class="hero engineering-note-article-hero">
+        <section class="hero engineering-note-article-hero project-watermark" style="--watermark: url(/assets/icons/services/aws-lightsail.svg)">
             <div class="container engineering-note-container">
-
-                <p class="engineering-note-article-meta">
-                    Operations • Capacity • AWS
-                </p>
 
                 <p class="engineering-note-date">
                     Published 30 May 2026
@@ -88,26 +68,13 @@
                     instance, with very little operational headroom.
                 </p>
 
-            </div>
-        </section>
-
-        <!-- FEATURED IMAGE -->
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/csgl-lightsail-1gb-2gb-instances.png"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/csgl-lightsail-1gb-2gb-instances.png"
-                        alt="AWS Lightsail console showing the original 1GB instance and upgraded 2GB instance">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    Comparing the original 1 GB Lightsail instance with the upgraded 2 GB production instance after
-                    investigating the outage.
-                </p>
+                <div class="tags">
+                    <span>WordPress</span>
+                    <span>Amazon Lightsail</span>
+                    <span>Amazon Route 53</span>
+                    <span>Amazon CloudWatch</span>
+                    <span>Amazon SNS</span>
+                </div>
 
             </div>
         </section>
@@ -188,7 +155,7 @@
                     <a href="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/cpu-spike-before-instance-upgrade.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/cpu-spike-before-instance-upgrade.png"
+                        <img width="2004" height="1345" loading="lazy" src="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/cpu-spike-before-instance-upgrade.png"
                             alt="AWS Lightsail CPU overview showing a spike before the instance upgrade">
 
                     </a>
@@ -246,6 +213,21 @@
                     costs more, but it also provides more breathing room and reduces the chance that routine workload
                     spikes become outages.
                 </p>
+
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/csgl-lightsail-1gb-2gb-instances.png"
+                        class="lightbox-trigger">
+
+                        <img width="2914" height="633" loading="lazy" src="../assets/images/engineering-notes/when-a-1gb-lightsail-instance-wasnt-enough/csgl-lightsail-1gb-2gb-instances.png"
+                            alt="AWS Lightsail console showing the original 1GB instance and upgraded 2GB instance">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        Comparing the original 1 GB Lightsail instance with the upgraded 2 GB production instance after
+                        investigating the outage.
+                    </p>
+                </div>
 
                 <h2>Conclusion</h2>
 
@@ -308,6 +290,7 @@
             </div>
 
             <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
                 <p>© 2026 Cliff Smith</p>
             </div>
 
@@ -315,43 +298,5 @@
     </footer>
 
     <!-- LIGHTBOX -->
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>

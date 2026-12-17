@@ -10,26 +10,37 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://cliffable.com/projects/designing-the-cliffable-brand.html">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+  <script src="/scripts/theme.js"></script>
   <link rel="stylesheet" href="../styles.css">
+  <script defer src="/scripts/layout.js"></script>
 
   <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-
-    gtag('config', 'G-L41X6NGBMK');
-  </script>
+  <script defer src="/scripts/analytics-consent.js"></script>
+  <style>
+    .design-comparison { margin: 1.5rem 0 2.5rem; }
+    .design-comparison [role="group"] { display: flex; gap: .5rem; flex-wrap: wrap; margin: .8rem 0; }
+    .design-comparison button {
+      font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer;
+      color: var(--heading); background: var(--background); padding: .5rem .8rem;
+      border: 1px solid var(--line); border-radius: 6px;
+    }
+    .design-comparison button:hover { border-color: var(--accent); }
+    .design-comparison button[aria-pressed="true"] { color: var(--background); background: var(--accent); }
+    .design-comparison a { display: block; cursor: zoom-in; }
+    .design-comparison img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+    /* Hide the 41px capture margin at the top of each 2048 x 1325 screenshot. */
+    .design-comparison img, #lightbox #lightbox-img.screenshot {
+      aspect-ratio: 2048 / 1284; height: auto; object-fit: cover; object-position: bottom; filter: none;
+    }
+    #lightbox-img.screenshot { width: min(90vw, (100dvh - 132px) * 1.595, 2048px); }
+    @media (max-width: 480px) {
+      .design-comparison [role="group"] { gap: .25rem; }
+      .design-comparison button { flex: 1; padding: .4rem .15rem; font-size: .78rem; min-height: 44px; }
+    }
+  </style>
 </head>
 
 <body>
@@ -54,49 +65,52 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
+    <section class="hero project-watermark" style="--watermark: url(/assets/logos/cliffable-icon-black.svg)">
+      <div class="container" style="--icon-size: min(16vw, 200px)">
         <h1>Cliffable Brand Design</h1>
+        <p class="project-date">Completed April 2026</p>
 
         <p>
           This project documents the design of the Cliffable brand, including naming, logo creation, visual identity and
           a minimal portfolio website for presenting AWS architecture projects.
         </p>
+        <div class="tags">
+          <span>Branding</span>
+          <span>Design</span>
+          <span>Adobe Illustrator</span>
+          <span>Adobe Photoshop</span>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="container">
 
-        <!-- CONTEXT -->
-        <h2>Context</h2>
+        <!-- REQUIREMENT -->
+        <h2 id="context">Requirement</h2>
 
         <div class="content-block">
-          <p>
-            This project focused on creating a clear, minimal brand for a portfolio of real-world AWS architecture
-            projects.
-          </p>
+          <p>I needed a distinctive visual identity for my cloud engineering portfolio that would present my AWS projects professionally and consistently.</p>
+
+          <p>The brand needed to be simple, recognisable and scalable across different applications, from a browser favicon to a full website logo, while avoiding clichéd cloud and technology imagery.</p>
+
+          <p>I also wanted a name that could accommodate a future business.</p>
+        </div>
+
+        <!-- SOLUTION -->
+        <h2 id="solution">Solution</h2>
+
+        <div class="content-block">
+          <p>I created Cliffable, developing the name, logo, typography and visual identity from scratch.</p>
+
+          <p>The name combines my first name with the familiar “-able” suffix used by technology brands such as Audible and Remarkable. It also lends itself to a playful question — “Is this project Cliffable?”</p>
+
+          <p>I designed a geometric C symbol and lowercase wordmark in Adobe Illustrator, creating a scalable vector-based identity that could be applied consistently across the website and other digital assets.</p>
 
           <p>
-            The name <strong>Cliffable</strong> is a light play on modern tech naming conventions (e.g. Audible,
-            Remarkable) and works as a flexible label — “Is this project Cliffable?”
-          </p>
-
-          <p>
-            It was also chosen with the option of becoming a future business name.
-          </p>
-
-          <p>
-            <strong>Live system:</strong>
+            <strong>Live website:</strong>
             <a href="https://cliffable.com" target="_blank" rel="noopener noreferrer">cliffable.com</a>
           </p>
-
-          <p><strong>Key constraints:</strong></p>
-          <ul>
-            <li>No cliché cloud or tech visuals</li>
-            <li>Must scale across favicon, logo, and website</li>
-            <li>Simple, clean design aligned with engineering aesthetics</li>
-          </ul>
         </div>
 
         <!-- ARCHITECTURE -->
@@ -105,16 +119,13 @@
         <div class="content-block">
           <div class="project-architecture">
             <a href="../assets/images/projects/designing-the-cliffable-brand/cliffable-brand-system.png" class="lightbox-trigger">
-              <img src="../assets/images/projects/designing-the-cliffable-brand/cliffable-brand-system.png"
+              <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/designing-the-cliffable-brand/cliffable-brand-system.png"
                 alt="Cliffable brand design system including logo, icon, typography and website structure"
                 class="architecture-diagram">
             </a>
           </div>
 
-          <p>
-            The brand was designed as a system rather than a single logo — combining naming, visual identity, and
-            website structure into a consistent framework for presenting technical work.
-          </p>
+          <p>The diagram illustrates the original Cliffable brand system, including the logo, typography and website structure. The website was subsequently redesigned in December 2026, retaining the core brand identity.</p>
         </div>
 
         <!-- KEY DECISIONS -->
@@ -152,21 +163,74 @@
           </div>
 
           <div class="decision">
-            <p><strong>Dark-mode first website</strong></p>
-            <p class="decision-detail"><strong>Why:</strong> Aligns with developer environments and enhances contrast
-              for diagrams</p>
-            <p class="decision-detail"><strong>Trade-off:</strong> Requires careful typography and contrast for
-              readability</p>
+            <p><strong>Dark-mode first website (original design)</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> Reflected the appearance of familiar development environments.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> Limited visitor choice and visual differentiation between sections.</p>
           </div>
+        </div>
 
-          <div class="decision">
-            <p><strong>Choosing the name “Cliffable”</strong></p>
-            <p class="decision-detail"><strong>Why:</strong> The name feels modern, memorable, and slightly playful,
-              while still fitting a technical brand. It also has flexibility as both a portfolio name and a possible
-              future business name.</p>
-            <p class="decision-detail"><strong>Trade-off:</strong> The meaning is not immediately obvious on first
-              encounter, so the brand has to earn recognition through the quality of the work it presents.</p>
-          </div>
+        <h2>Website Redesign — December 2026</h2>
+        <div class="content-block">
+          <p>As the portfolio grew, increasingly detailed technical articles exposed the limitations of the original monochrome design. I redesigned the website to improve readability, navigation and visual consistency while retaining the existing brand identity and hosting architecture.</p>
+
+          <h3>Colour palette</h3>
+          <p>I explored colour theory, including complementary colours, contrast and visual hierarchy, to develop a cohesive colour palette for the website.</p>
+          <p>I selected slate and silver for light mode and graphite for dark mode, providing neutral backgrounds that allow technical content and architecture diagrams to remain prominent.</p>
+          <p>Orange was selected as a contrasting accent colour, introducing warmth to the predominantly neutral palette and drawing attention to links, active navigation elements and interactive features.</p>
+          <p>Colour values are centrally managed through CSS custom properties, allowing future adjustments across the website without editing individual pages.</p>
+
+          <figure class="design-comparison">
+            <figcaption><strong>Homepage</strong> — Colour palette, typography, photographic background and project cards.</figcaption>
+            <div role="group" aria-label="Homepage design">
+              <button type="button" aria-pressed="true" data-src="/assets/images/projects/designing-the-cliffable-brand/homepage-original.webp">Original</button>
+              <button type="button" aria-pressed="false" data-src="/assets/images/projects/designing-the-cliffable-brand/homepage-light.webp">Light mode</button>
+              <button type="button" aria-pressed="false" data-src="/assets/images/projects/designing-the-cliffable-brand/homepage-dark.webp">Dark mode</button>
+            </div>
+            <a class="lightbox-trigger" href="/assets/images/projects/designing-the-cliffable-brand/homepage-original.webp">
+              <img src="/assets/images/projects/designing-the-cliffable-brand/homepage-original.webp" alt="Homepage — Original" loading="lazy" width="2048" height="1284">
+            </a>
+          </figure>
+
+          <h3>Content hierarchy and readability</h3>
+          <p>I introduced alternating section backgrounds to break up longer articles and improve visual separation between topics.</p>
+          <p>Project introductions were standardised around Requirement and Solution headings, making it easier for readers to understand the purpose of each project before exploring its technical implementation.</p>
+          <p>An interactive contents panel provides direct navigation between sections and highlights the reader’s current position within the article.</p>
+
+          <figure class="design-comparison">
+            <figcaption><strong>Article layout</strong> — Section navigation, alternating backgrounds and the new project structure.</figcaption>
+            <div role="group" aria-label="Article layout design">
+              <button type="button" aria-pressed="true" data-src="/assets/images/projects/designing-the-cliffable-brand/article-original.webp">Original</button>
+              <button type="button" aria-pressed="false" data-src="/assets/images/projects/designing-the-cliffable-brand/article-light.webp">Light mode</button>
+              <button type="button" aria-pressed="false" data-src="/assets/images/projects/designing-the-cliffable-brand/article-dark.webp">Dark mode</button>
+            </div>
+            <a class="lightbox-trigger" href="/assets/images/projects/designing-the-cliffable-brand/article-original.webp">
+              <img src="/assets/images/projects/designing-the-cliffable-brand/article-original.webp" alt="Article layout — Original" loading="lazy" width="2048" height="1284">
+            </a>
+          </figure>
+
+          <h3>Visual identity</h3>
+          <p>I introduced subtle monochrome imagery within page title blocks, using data centre photography on the homepage and index pages, and relevant technology watermarks on individual projects and engineering notes.</p>
+          <p>Full-colour service badges allow readers to identify the technologies used in each project at a glance.</p>
+
+          <figure class="design-comparison">
+            <figcaption><strong>Project page</strong> — The OpenAI watermark and service badges on the Zoom lesson summary project.</figcaption>
+            <div role="group" aria-label="Project page design">
+              <button type="button" aria-pressed="true" data-src="/assets/images/projects/designing-the-cliffable-brand/project-original.webp">Original</button>
+              <button type="button" aria-pressed="false" data-src="/assets/images/projects/designing-the-cliffable-brand/project-light.webp">Light mode</button>
+              <button type="button" aria-pressed="false" data-src="/assets/images/projects/designing-the-cliffable-brand/project-dark.webp">Dark mode</button>
+            </div>
+            <a class="lightbox-trigger" href="/assets/images/projects/designing-the-cliffable-brand/project-original.webp">
+              <img src="/assets/images/projects/designing-the-cliffable-brand/project-original.webp" alt="Project page — Original" loading="lazy" width="2048" height="1284">
+            </a>
+          </figure>
+
+          <h3>Responsive design</h3>
+          <p>The layout adapts to different screen sizes, including the positioning and dimensions of title block imagery, service badges, navigation and article contents.</p>
+          <p>Diagrams and infographics can be enlarged for detailed inspection. Their brightness is reduced to 90% in dark mode to soften the contrast between white image backgrounds and the surrounding page.</p>
+
+          <h3>Maintainability</h3>
+          <p>I used shared CSS and JavaScript to manage recurring design elements across the website, reducing duplication and simplifying future changes.</p>
+          <p>Project and engineering note listings are generated automatically during deployment, with selected projects featured prominently and recent engineering notes displayed in reverse chronological order.</p>
         </div>
 
         <!-- CHALLENGES -->
@@ -200,56 +264,25 @@
 
         <!-- COST -->
         <h2>Cost</h2>
-
         <div class="content-block">
-          <p><strong>Estimated cost:</strong> ~£0/month</p>
-
-          <ul>
-            <li>Photoshop → existing subscription</li>
-            <li>Illustrator → free trial</li>
-            <li>Preview → free</li>
-          </ul>
-
-          <p>The brand has no ongoing cost once created.</p>
-
-          <p><strong>Previous cost:</strong> N/A</p>
-          <p><strong>Cost reduction:</strong> N/A</p>
-
-          <p>
-            Costs are based on a mix of existing tools and free trial usage, with no ongoing infrastructure overhead
-            from the brand assets themselves.
-          </p>
-
-          <p>
-            The brand itself is effectively free to maintain once created.
-          </p>
+          <p>I created the brand using an existing Photoshop subscription, a free trial of Illustrator and macOS Preview.</p>
+          <p><strong>Additional cost: £0</strong></p>
+          <p>The brand assets have no ongoing licensing or infrastructure costs of their own.</p>
         </div>
 
-        <!-- OUTCOME -->
         <h2>Outcome</h2>
-
         <div class="content-block">
-          <p>
-            A clean, consistent brand aligned with technical work and architecture presentation, supporting a growing
-            collection of <a href="/projects/">AWS architecture projects</a>.
-          </p>
+          <p>The project established a distinctive visual identity and a reusable design system that supports the continued growth of Cliffable.</p>
+          <p>New projects and engineering notes inherit consistent styling, responsive layouts and navigation through shared templates, CSS and JavaScript.</p>
+        </div>
 
+        <h2>Next Steps</h2>
+        <div class="content-block">
           <ul>
-            <li>Custom icon and wordmark</li>
-            <li>Consistent visual system</li>
-            <li>Live portfolio site</li>
+            <li>Evaluate website performance and optimise image delivery.</li>
+            <li>Refine the design system as the portfolio expands.</li>
           </ul>
         </div>
-
-        <!-- NEXT STEPS -->
-        <h2>Next Steps</h2>
-
-        <div class="content-block">
-          <p>
-            Refine typography, standardise diagram styling, and expand the project library.
-          </p>
-        </div>
-
       </div>
     </section>
   </main>
@@ -268,33 +301,27 @@
       </div>
 
       <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
         <p>© 2026 Cliff Smith</p>
       </div>
 
     </div>
   </footer>
-  <div id="lightbox" class="lightbox">
-    <img id="lightbox-img" src="" alt="">
-  </div>
 
   <script>
-    const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-
-    lightboxTriggers.forEach(trigger => {
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        lightbox.style.display = 'flex';
-        lightboxImg.src = trigger.href;
-      });
-    });
-
-    lightbox.addEventListener('click', () => {
-      lightbox.style.display = 'none';
-      lightboxImg.src = '';
-    });
+    for (const figure of document.querySelectorAll('.design-comparison')) {
+      const link = figure.querySelector('a');
+      const img = figure.querySelector('img');
+      const title = figure.querySelector('strong').textContent;
+      const buttons = figure.querySelectorAll('button');
+      for (const button of buttons) {
+        button.onclick = () => {
+          for (const option of buttons) option.setAttribute('aria-pressed', option === button);
+          link.href = img.src = button.dataset.src;
+          img.alt = title + ' — ' + button.textContent;
+        };
+      }
+    }
   </script>
 </body>
-
 </html>

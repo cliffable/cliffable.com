@@ -3,51 +3,47 @@
 
 <head>
   <!--
-  PROJECT TEMPLATE
-
-  Duplicate this file for new Project pages.
-
-  BEFORE PUBLISHING:
-  - Change robots from "noindex, nofollow" to "index, follow"
-  - Replace the title
-  - Replace the meta description
-  - Replace the canonical URL
-  - Replace the H1 and completion date
-  - Replace all template placeholders
+    Publishing checklist
+    1. Copy into /projects/ with a unique lowercase, hyphenated filename.
+       Edit the copy. Keep the template itself excluded from search results.
+    2. Replace bracketed text, remove unused examples and set the canonical URL
+       to the published page. Set the robots meta content to "index, follow".
+    3. Enter the actual date in this format: Completed April 2026.
+       The listing uses the H1, meta description and first article image.
+    4. Replace the sample AWS Lambda and Amazon S3 badges.
+       Replace the sample watermark with the relevant transparent SVG.
+       For no watermark, remove project-watermark and its style attribute.
+       Match badge names to scripts/layout.js. Use one span per badge.
+    5. Check the image paths, alt text, links and footer year. Use unique H2s
+       for automatic navigation and alternating sections. About is automatic.
+    6. Preview both themes and run python3 .github/project_index.py
+       from the repository root to check the generated cards before committing.
   -->
-  
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>[SEO Project Title] | Cliffable</title>
   <meta name="description" content="[Keyword-rich summary of the project in 150–160 characters.]">
 
-  <!-- IMPORTANT: TEMPLATE ONLY
-     Before publishing a live Project page, change the robots tag below to:
-     <meta name="robots" content="index, follow">
-  -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://cliffable.com/projects/[page-file-name].html">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+  <script src="/scripts/theme.js"></script>
   <link rel="stylesheet" href="../styles.css">
+  <script defer src="/scripts/layout.js"></script>
 
   <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'G-L41X6NGBMK');
-  </script>
+  <script defer src="/scripts/analytics-consent.js"></script>
+  <style>
+    /* Keep the watermark inside short title blocks. */
+    @media (min-width: 1101px) {
+      .project-watermark h1::after { max-height: calc(100% + 48px); }
+    }
+  </style>
 </head>
 
 <body>
@@ -73,7 +69,7 @@
 
   <main>
 
-    <section class="hero">
+    <section class="hero project-watermark" style="--watermark: url(/assets/icons/watermarks/aws-lambda.svg)">
       <div class="container">
         <h1>[SEO H1 Project Title]</h1>
 
@@ -83,32 +79,29 @@
           [One short introductory paragraph using relevant keywords naturally.
           Explain what the project is and why it matters.]
         </p>
+        <div class="tags">
+          <div class="badge-row">
+            <span>AWS Lambda</span>
+            <span>Amazon S3</span>
+          </div>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="container">
 
-        <!-- CONTEXT -->
-        <h2>Context</h2>
-
+        <h2>Requirement</h2>
         <div class="content-block">
-          <p>
-            This project was built to [primary purpose].
-            [State whether it is live, production, internal, experimental, or personal.]
-          </p>
+          <p>[Who needed what, and why? Include relevant constraints.]</p>
+        </div>
 
-          <p>
-            <strong>Live system (optional):</strong>
+        <h2>Solution</h2>
+        <div class="content-block">
+          <p>[What did you build, how does it work and how does it meet the requirement?]</p>
+          <p><strong>Live system (optional):</strong>
             <a href="[URL]" target="_blank" rel="noopener noreferrer">[link]</a>
           </p>
-
-          <p><strong>Key constraints:</strong></p>
-          <ul>
-            <li>[Constraint 1]</li>
-            <li>[Constraint 2]</li>
-            <li>[Constraint 3]</li>
-          </ul>
         </div>
 
         <!-- ARCHITECTURE -->
@@ -116,8 +109,8 @@
 
         <div class="content-block">
           <div class="project-architecture">
-            <a href="../assets/images/[diagram-file-name].png" class="lightbox-trigger">
-              <img src="../assets/images/[diagram-file-name].png" alt="[Descriptive diagram alt text with keywords]"
+            <a href="../assets/images/projects/[page-file-name]/[diagram-file-name].png" class="lightbox-trigger">
+              <img src="../assets/images/projects/[page-file-name]/[diagram-file-name].png" alt="[Describe the architecture shown]"
                 class="architecture-diagram">
             </a>
           </div>
@@ -240,34 +233,11 @@
       </div>
 
       <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
         <p>© 2026 Cliff Smith</p>
       </div>
 
     </div>
   </footer>
-
-  <div id="lightbox" class="lightbox">
-    <img id="lightbox-img" src="" alt="">
-  </div>
-
-  <script>
-    const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-
-    lightboxTriggers.forEach(trigger => {
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        lightbox.style.display = 'flex';
-        lightboxImg.src = trigger.href;
-      });
-    });
-
-    lightbox.addEventListener('click', () => {
-      lightbox.style.display = 'none';
-      lightboxImg.src = '';
-    });
-  </script>
 </body>
-
 </html>

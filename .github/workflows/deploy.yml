@@ -13,31 +13,101 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
 
+    env:
+      AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      S3_BUCKET_NAME: ${{ vars.S3_BUCKET_NAME }}
+      CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+
     steps:
+      - name: Check deployment variables
+        shell: bash
+        run: |
+          for key in AWS_ROLE_ARN AWS_REGION S3_BUCKET_NAME CLOUDFRONT_DISTRIBUTION_ID; do
+            if [[ -z "${!key:-}" ]]; then
+              echo "::error::Missing GitHub Actions variable $key"
+              exit 1
+            fi
+          done
+          # A bucket name must not include a path or URI scheme.
+          [[ "$S3_BUCKET_NAME" =~ ^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$ ]] || {
+            echo "::error::Invalid S3_BUCKET_NAME"
+            exit 1
+          }
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Check live pages for accidental noindex
+      - name: Install Pillow for card thumbnails
         run: |
-          if grep -R "noindex" --include="*.html" --exclude-dir="templates" .; then
-            echo "ERROR: noindex found on a live HTML page."
-            exit 1
-          fi
+          python3 -m venv "$RUNNER_TEMP/thumbnails"
+          "$RUNNER_TEMP/thumbnails/bin/python" -m pip install --only-binary=:all: --no-deps Pillow==13.0.0
+
+      - name: Generate projects index and homepage project previews
+        run: |
+          "$RUNNER_TEMP/thumbnails/bin/python" .github/project_index.py --thumbnails
+
+      - name: Generate Engineering Notes index and homepage cards
+        run: |
+          "$RUNNER_TEMP/thumbnails/bin/python" .github/notes_index.py --thumbnails
 
       - name: Generate sitemap
         run: python3 scripts/generate-sitemap.py
 
+      - name: Prepare public website files
+        shell: bash
+        run: |
+          site="$RUNNER_TEMP/public-site"
+          mkdir "$site"
+          cp --parents index.html about.html contact.html privacy.html styles.css sitemap.xml \
+            projects/*.html engineering-notes/*.html \
+            scripts/{analytics-consent,layout,theme}.js \
+            assets/fonts/OFL.txt assets/fonts/*.woff2 assets/icons/LICENSE \
+            favicon/*.{png,ico,webmanifest} "$site/"
+          if [[ -f robots.txt ]]; then cp robots.txt "$site/"; fi
+          find assets/images assets/icons assets/logos -type f ! -path '*/.*' \
+            -iregex '.*\.\(png\|jpe?g\|svg\|webp\|gif\|avif\)' \
+            -exec cp --parents -t "$site/" {} +
+          # Stop before sync --delete if essential build output is missing.
+          for file in index.html projects/index.html engineering-notes/index.html sitemap.xml; do
+            test -s "$site/$file"
+          done
+          compgen -G "$site/assets/images/thumbnails/*.webp" > /dev/null
+
+      - name: Check live pages for accidental noindex
+        run: |
+          cd "$RUNNER_TEMP/public-site"
+          python3 - <<'PYTHON'
+          import re
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          class RobotsCheck(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  if tag != "meta":
+                      return
+                  fields = dict(attrs)
+                  name = (fields.get("name") or "").strip().lower()
+                  if name in ("robots", "googlebot", "bingbot", "googlebot-news"):
+                      if re.search(r"\b(noindex|none)\b", fields.get("content") or "", re.I):
+                          raise SystemExit(f"Indexing blocked by {name} in {page}")
+
+          for page in Path(".").rglob("*.html"):
+              parser = RobotsCheck()
+              parser.feed(page.read_text(encoding="utf-8"))
+              parser.close()
+          PYTHON
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::143876479570:role/GitHubActionsDeployCliffable
-          aws-region: eu-west-2
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
 
       - name: Sync files to S3
-        run: aws s3 sync . s3://cliffable.com --delete --exclude ".git/*" --exclude ".github/*"
+        run: aws s3 sync "$RUNNER_TEMP/public-site/" "s3://$S3_BUCKET_NAME" --delete
 
       - name: Invalidate CloudFront cache
-        run: aws cloudfront create-invalidation --distribution-id E23DXCUNR3EV6E --paths "/*"
-        
+        run: aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*"

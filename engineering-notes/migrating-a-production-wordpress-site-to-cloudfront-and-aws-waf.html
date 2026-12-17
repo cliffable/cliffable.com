@@ -20,12 +20,9 @@
     <link rel="canonical"
         href="https://cliffable.com/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf.html">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+    <script src="/scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles.css">
+    <script defer src="/scripts/layout.js"></script>
 
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
@@ -33,20 +30,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'G-L41X6NGBMK');
-    </script>
+    <script defer src="/scripts/analytics-consent.js"></script>
 
 </head>
 
@@ -75,12 +59,8 @@
 
         <!-- HERO -->
 
-        <section class="hero engineering-note-article-hero">
+        <section class="hero engineering-note-article-hero project-watermark" style="--watermark: url(/assets/icons/watermarks/aws-cloudfront.svg)">
             <div class="container engineering-note-container">
-
-                <p class="engineering-note-article-meta">
-                    AWS • Security • Operations
-                </p>
 
                 <p class="engineering-note-date">
                     Published 4 September 2026
@@ -94,26 +74,20 @@
                     disrupting the website or business email.
                 </p>
 
-            </div>
-        </section>
-
-        <!-- FEATURED IMAGE -->
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png"
-                        alt="Current production architecture showing Route 53, CloudFront, AWS WAF and a protected AWS Lightsail WordPress origin">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    Current CSGL production architecture after migrating public traffic through
-                    Route 53, CloudFront and AWS WAF.
-                </p>
+                <div class="tags">
+                    <div class="badge-row">
+                        <span>WordPress</span>
+                        <span>Amazon Lightsail</span>
+                        <span>Amazon CloudFront</span>
+                        <span>AWS WAF</span>
+                    </div>
+                    <div class="badge-row">
+                        <span>Amazon Route 53</span>
+                        <span>AWS Certificate Manager</span>
+                        <span>Amazon CloudWatch</span>
+                        <span>Amazon SNS</span>
+                    </div>
+                </div>
 
             </div>
         </section>
@@ -126,7 +100,7 @@
                 <h2>Why change a working production architecture?</h2>
 
                 <p>
-                    Cliff Smith Guitar Lessons is a live WordPress business website running on
+                    <a href="https://cliffsmithguitarlessons.co.uk/" target="_blank" rel="noopener noreferrer">Cliff Smith Guitar Lessons</a> is a live WordPress business website running on
                     AWS Lightsail in eu-west-2. The architecture already included monitoring,
                     alerting, automated snapshots and a tested recovery process.
                 </p>
@@ -171,7 +145,7 @@
                     <a href="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-before-cloudfront-waf.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-before-cloudfront-waf.png"
+                        <img width="3999" height="2250" loading="lazy" src="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-before-cloudfront-waf.png"
                             alt="CSGL production architecture before CloudFront and AWS WAF were added">
 
                     </a>
@@ -291,7 +265,7 @@
                     add the origin hostname, and Apache was updated accordingly:
                 </p>
 
-                <pre><code>ServerName cliffsmithguitarlessons.co.uk
+                <pre tabindex="0" role="region" aria-label="Apache server names"><code>ServerName cliffsmithguitarlessons.co.uk
 ServerAlias www.cliffsmithguitarlessons.co.uk
 ServerAlias origin.cliffsmithguitarlessons.co.uk</code></pre>
 
@@ -459,6 +433,21 @@ ServerAlias origin.cliffsmithguitarlessons.co.uk</code></pre>
                     the existing Lightsail workload, monitoring, alerting or backup systems.
                 </p>
 
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png"
+                        class="lightbox-trigger">
+
+                        <img width="3999" height="2250" loading="lazy" src="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png"
+                            alt="Current production architecture showing Route 53, CloudFront, AWS WAF and a protected AWS Lightsail WordPress origin">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        Current CSGL production architecture after migrating public traffic through
+                        Route 53, CloudFront and AWS WAF.
+                    </p>
+                </div>
+
                 <ul>
                     <li>Domains and authoritative DNS consolidated in Route 53</li>
                     <li>Cloudflare and Xilo removed from the production architecture</li>
@@ -531,6 +520,7 @@ ServerAlias origin.cliffsmithguitarlessons.co.uk</code></pre>
             </div>
 
             <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
                 <p>© 2026 Cliff Smith</p>
             </div>
 
@@ -538,43 +528,5 @@ ServerAlias origin.cliffsmithguitarlessons.co.uk</code></pre>
     </footer>
 
     <!-- LIGHTBOX -->
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>

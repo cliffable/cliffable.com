@@ -19,12 +19,9 @@
 
     <link rel="canonical" href="https://cliffable.com/engineering-notes/a-wordpress-infrastructure-review.html">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-
+    <script src="/scripts/theme.js"></script>
     <link rel="stylesheet" href="../styles.css">
+    <script defer src="/scripts/layout.js"></script>
 
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="../favicon/favicon.ico">
@@ -32,20 +29,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="../favicon/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../favicon/apple-touch-icon.png">
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L41X6NGBMK"></script>
-
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'G-L41X6NGBMK');
-    </script>
+    <script defer src="/scripts/analytics-consent.js"></script>
 
 </head>
 
@@ -74,12 +58,8 @@
 
         <!-- HERO -->
 
-        <section class="hero engineering-note-article-hero">
+        <section class="hero engineering-note-article-hero project-watermark" style="--watermark: url(/assets/icons/services/wordpress-icon.svg)">
             <div class="container engineering-note-container">
-
-                <p class="engineering-note-article-meta">
-                    WordPress • AWS Lightsail • Infrastructure
-                </p>
 
                 <p class="engineering-note-date">
                     Published 12 June 2026
@@ -92,26 +72,12 @@
                     server sizing, WordPress hardening, DNS management and domain operations.
                 </p>
 
-            </div>
-        </section>
-
-        <!-- FEATURED IMAGE -->
-
-        <section class="engineering-note-featured-image">
-            <div class="container engineering-note-container">
-
-                <a href="../assets/images/engineering-notes/a-wordpress-infrastructure-review/wordpress-infrastructure-review-before-and-after.png"
-                    class="lightbox-trigger">
-
-                    <img src="../assets/images/engineering-notes/a-wordpress-infrastructure-review/wordpress-infrastructure-review-before-and-after.png"
-                        alt="Before and after comparison of a WordPress infrastructure review">
-
-                </a>
-
-                <p class="engineering-note-image-caption">
-                    Infrastructure changes made following a review prompted by monitoring alerts, security concerns and
-                    domain management issues.
-                </p>
+                <div class="tags">
+                    <span>WordPress</span>
+                    <span>Amazon Lightsail</span>
+                    <span>Amazon CloudWatch</span>
+                    <span>Amazon Route 53</span>
+                </div>
 
             </div>
         </section>
@@ -203,7 +169,7 @@
                     <a href="../assets/images/engineering-notes/a-wordpress-infrastructure-review/xilo-domain-management-errors.png"
                         class="lightbox-trigger">
 
-                        <img src="../assets/images/engineering-notes/a-wordpress-infrastructure-review/xilo-domain-management-errors.png"
+                        <img width="1774" height="887" loading="lazy" src="../assets/images/engineering-notes/a-wordpress-infrastructure-review/xilo-domain-management-errors.png"
                             alt="Examples of Xilo portal and domain management errors">
 
                     </a>
@@ -244,6 +210,21 @@
                     a cleaner WordPress configuration. The .co.uk domain uses Route 53 for DNS, while the .com domain
                     remains with Cloudflare for now because the registrar-side transfer process is delayed.
                 </p>
+
+                <div class="engineering-note-inline-image">
+                    <a href="../assets/images/engineering-notes/a-wordpress-infrastructure-review/wordpress-infrastructure-review-before-and-after.png"
+                        class="lightbox-trigger">
+
+                        <img width="3999" height="2250" loading="lazy" src="../assets/images/engineering-notes/a-wordpress-infrastructure-review/wordpress-infrastructure-review-before-and-after.png"
+                            alt="Before and after comparison of a WordPress infrastructure review">
+
+                    </a>
+
+                    <p class="engineering-note-image-caption">
+                        Infrastructure changes made following a review prompted by monitoring alerts, security concerns and
+                        domain management issues.
+                    </p>
+                </div>
 
                 <p>
                     The next planned improvement is to place the .co.uk WordPress site behind CloudFront and AWS WAF.
@@ -305,6 +286,7 @@
             </div>
 
             <div class="footer-meta">
+        <a class="privacy-link" href="/privacy.html">Privacy policy</a>
                 <p>© 2026 Cliff Smith</p>
             </div>
 
@@ -312,43 +294,5 @@
     </footer>
 
     <!-- LIGHTBOX -->
-
-    <div id="lightbox" class="lightbox">
-        <img id="lightbox-img" src="" alt="">
-    </div>
-
-    <script>
-
-        const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
-
-        const lightbox = document.getElementById('lightbox');
-
-        const lightboxImg = document.getElementById('lightbox-img');
-
-        lightboxTriggers.forEach(trigger => {
-
-            trigger.addEventListener('click', event => {
-
-                event.preventDefault();
-
-                lightbox.style.display = 'flex';
-
-                lightboxImg.src = trigger.href;
-
-            });
-
-        });
-
-        lightbox.addEventListener('click', () => {
-
-            lightbox.style.display = 'none';
-
-            lightboxImg.src = '';
-
-        });
-
-    </script>
-
 </body>
-
 </html>
