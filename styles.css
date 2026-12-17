@@ -1296,3 +1296,12 @@ main p a:hover, .contents a:hover, .engineering-note-link:hover {
     overflow-wrap: anywhere;
   }
 }
+
+/* Title-only pages have less vertical space than articles. */
+.page-hero.project-watermark .container {
+  --icon-size: 120px;
+}
+.page-hero.project-watermark h1 {
+  display: flex;
+  align-items: center;
+}
