@@ -72,8 +72,7 @@
       The _ga and _ga_L41X6NGBMK cookies distinguish visitors and sessions for up to 180 days.
       <a href="https://policies.google.com/technologies/partner-sites" rel="noreferrer" target="_blank">How Google uses this data</a>.</p>
       <p>Your browser remembers either choice for 180 days if storage is available.
-      Change it any time in Cookie settings in the footer. Rejecting stops analytics and clears these cookies.
-      <a href="/contact.html" target="_blank" rel="noopener">Contact Cliff Smith</a>.</p>
+      Change it any time in Cookie settings in the footer. Rejecting stops analytics and clears these cookies.</p>
     </details>
     <p role="status"></p>
     <div class="analytics-actions">

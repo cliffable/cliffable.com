@@ -1343,7 +1343,7 @@ html:has(.analytics-choice[open]) { overflow: hidden; }
 .analytics-choice p { font-size: 1rem; margin: .75rem 0; line-height: 1.55; }
 .analytics-choice p:empty { display: none; }
 .analytics-choice details, .analytics-choice details p { font-size: .9rem; }
-.analytics-choice summary, .analytics-settings { color: var(--accent); cursor: pointer; text-decoration: underline; }
+.analytics-choice details a, .analytics-choice summary, .analytics-settings { color: var(--accent); cursor: pointer; text-decoration: underline; }
 .analytics-actions { display: flex; gap: .75rem; margin-top: 1.25rem; }
 .analytics-actions button {
   flex: 1 1 0; background: var(--background); color: var(--heading);
