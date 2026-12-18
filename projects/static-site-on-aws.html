@@ -301,6 +301,29 @@
 
         </div>
 
+        <h2>Backup and Recovery</h2>
+
+        <div class="content-block">
+          <p>
+            I can recover a single file or roll back an entire deployment, depending on what went wrong.
+          </p>
+
+          <ul>
+            <li><strong>GitHub:</strong> If a deployment introduces a problem, I can revert the change and push
+              to <code>main</code> to redeploy the site through GitHub Actions.</li>
+            <li><strong>Amazon S3 Versioning:</strong> If I accidentally overwrite or delete a file, I can restore
+              a previous version directly from S3.</li>
+            <li><strong>Time Machine and Backblaze:</strong> I use these for local and off-site backups of my
+              development environment.</li>
+          </ul>
+
+          <p>
+            I configured an S3 lifecycle rule to delete previous versions 365 days after they become noncurrent.
+            This gives me a year to recover from mistakes that may take time to spot, while limiting storage
+            costs. Current versions have no expiry date.
+          </p>
+        </div>
+
         <h2>Cost</h2>
 
         <div class="content-block">
