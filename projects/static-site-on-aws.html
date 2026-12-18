@@ -112,22 +112,32 @@
         <div class="content-block">
           <div class="decision">
             <p><strong>Keep S3 private behind CloudFront</strong></p>
-            <p class="decision-detail">Using the S3 REST endpoint with OAC lets me block public access to the bucket. Visitors get cached content over HTTPS, but I have to manage cache freshness when files change.</p>
+            <p class="decision-detail"><strong>Why:</strong> CloudFront serves cached pages over HTTPS. Origin Access Control lets me keep public access to S3 blocked.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> I have to manage cache expiry and invalidate cached files when I publish changes.</p>
           </div>
 
           <div class="decision">
-            <p><strong>Use Route 53 alias records</strong></p>
-            <p class="decision-detail">An alias record lets me point the root domain, cliffable.com, directly at the CloudFront distribution. A standard CNAME record cannot be used at the root of a domain.</p>
+            <p><strong>Use Route 53 for DNS</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> An alias record lets me point the root domain, cliffable.com, directly at CloudFront.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> I pay a monthly fee for each hosted zone and rely on AWS for DNS as well as hosting.</p>
           </div>
 
           <div class="decision">
-            <p><strong>Deploy from a separate build folder</strong></p>
-            <p class="decision-detail">I use GitHub Actions to assemble the public site before running <code>aws s3 sync --delete</code>. This removes obsolete files, but a missing file in the build folder can also cause its live copy to be deleted.</p>
+            <p><strong>Automate deployment with GitHub Actions</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> I can validate and publish the site in one push without uploading files manually.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> I have to maintain the build scripts and check that the deployment includes every file the site needs.</p>
           </div>
 
           <div class="decision">
-            <p><strong>Use temporary AWS credentials</strong></p>
-            <p class="decision-detail">With OpenID Connect (OIDC), GitHub Actions can assume an IAM role for the deployment. I don’t need to store or rotate long-lived AWS access keys in GitHub.</p>
+            <p><strong>Use OpenID Connect (OIDC) for AWS authentication</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> GitHub Actions obtains temporary credentials for each deployment, so I don’t store long-lived AWS access keys in GitHub.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> I had to configure an IAM trust policy for the repository and its <code>main</code> branch. Renaming either would require a policy update.</p>
+          </div>
+
+          <div class="decision">
+            <p><strong>Enable S3 Versioning with lifecycle management</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> I can restore an overwritten or deleted file without redeploying the whole site.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> Previous versions consume storage. I chose a 365-day recovery window to limit how long I pay to keep them.</p>
           </div>
         </div>
 
@@ -140,13 +150,22 @@
           </div>
 
           <div class="challenge">
-            <p><strong>The old diagram viewer still appeared on my laptop</strong></p>
-            <p class="challenge-detail">After I replaced the large Close button with a small ×, my laptop still showed the old button. A hard refresh loaded the new version. Invalidating CloudFront removes cached copies at the edge, but browsers can still hold their own copies.</p>
+            <p><strong>Preventing accidental search engine exclusion</strong></p>
+            <p class="challenge-detail">
+              Four published pages had inherited a <code>noindex</code> instruction from development templates.
+              I corrected the pages, updated the templates and added a check to stop deployment if the problem recurred.
+              The first check also blocked my <a href="/engineering-notes/building-my-first-cicd-pipeline.html">CI/CD
+              Engineering Note</a> because it mentioned <code>noindex</code>. I narrowed the check to robots meta tags.
+            </p>
           </div>
 
           <div class="challenge">
-            <p><strong>Limit what the deployment role can do</strong></p>
-            <p class="challenge-detail">I restricted the role’s trust policy to the <code>main</code> branch of the Cliffable repository. The role can list the site bucket, upload and delete its objects, and invalidate the cache for the Cliffable distribution. I replaced a wildcard in the invalidation permission with that distribution’s ARN.</p>
+            <p><strong>Supporting HTTPS redirects across multiple domains</strong></p>
+            <p class="challenge-detail">
+              S3 website endpoints only support HTTP, so visitors using HTTPS couldn’t receive a redirect directly from S3.
+              I put CloudFront in front of the redirect buckets and used AWS Certificate Manager to cover both the root
+              and www addresses of each secondary domain.
+            </p>
           </div>
         </div>
 
@@ -164,30 +183,17 @@
           </div>
 
           <p>
-            When I <a href="/projects/designing-the-cliffable-brand.html">redesigned Cliffable in December 2026</a>,
-            I kept the same AWS architecture. The biggest change behind the scenes was how I publish new work.
-            I used to update several pages by hand each time I added an Engineering Note.
+            During the <a href="/projects/designing-the-cliffable-brand.html">December 2026 redesign</a>,
+            I automated the updates I used to make by hand. GitHub Actions now builds both indexes,
+            updates the homepage cards and generates the XML sitemap. A Python script uses Pillow to
+            create WebP thumbnails.
           </p>
 
           <p>
-            Now, when I push to <code>main</code>, GitHub Actions builds the Projects and Engineering Notes
-            indexes, updates the homepage cards and generates the XML sitemap. A Python script uses Pillow to
-            create WebP thumbnails for the cards.
+            The workflow assembles the public files in a separate folder, leaving out build scripts and templates.
+            It checks the homepage, both indexes, the sitemap and thumbnail output before running
+            <code>aws s3 sync --delete</code>. This keeps S3 in sync with the public folder by removing files that are no longer in the build. The workflow then invalidates the CloudFront cache.
           </p>
-
-          <p>
-            The workflow copies only the files visitors need into a separate folder, leaving build scripts and
-            templates out of S3. It checks the finished HTML for indexing restrictions before syncing that
-            folder to S3 and invalidating the CloudFront cache.
-          </p>
-
-          <p>
-            One useful test came from the <a href="/engineering-notes/building-my-first-cicd-pipeline.html">CI/CD
-            Engineering Note</a> itself. The original check stopped the build because the article mentioned
-            <code>noindex</code>. I changed the check to look for instructions in robots meta tags so I could
-            explain the safeguard without triggering it.
-          </p>
-
         </div>
 
         <h2>Backup and Recovery</h2>
@@ -227,23 +233,10 @@
           </div>
 
           <p>
-            As the site developed, I consolidated the Cliffable domains into the dedicated AWS account and configured
-            secondary
-            domains to redirect permanently to the primary domain.
+            I consolidated the domains in the Cliffable AWS account. Both the root and www addresses of
+            <strong>cliffable.net</strong> and <strong>cliffable.co.uk</strong> now redirect permanently
+            to <strong>https://cliffable.com</strong>.
           </p>
-
-          <p>
-            The primary site remains <strong>cliffable.com</strong>, while <strong>cliffable.net</strong>,
-            <strong>www.cliffable.net</strong>, <strong>cliffable.co.uk</strong> and
-            <strong>www.cliffable.co.uk</strong> now redirect to it using HTTPS.
-          </p>
-
-          <p>
-            Because S3 website redirects only support HTTP, I used CloudFront and ACM certificates in front of S3
-            redirect
-            buckets to provide secure HTTPS redirects for both apex and www domains.
-          </p>
-
         </div>
 
         <h2>Cost</h2>
