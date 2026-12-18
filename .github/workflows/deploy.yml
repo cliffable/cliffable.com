@@ -109,5 +109,29 @@ jobs:
       - name: Sync files to S3
         run: aws s3 sync "$RUNNER_TEMP/public-site/" "s3://$S3_BUCKET_NAME" --delete
 
-      - name: Invalidate CloudFront cache
-        run: aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*"
+      - name: Invalidate CloudFront cache and wait for completion
+        shell: bash
+        timeout-minutes: 65
+        run: |
+          set -euo pipefail
+          id=$(aws cloudfront create-invalidation \
+            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*" \
+            --query 'Invalidation.Id' --output text)
+          echo "Requested CloudFront invalidation $id"
+          deadline=$((SECONDS + 3600))
+          while true; do
+            status=$(aws cloudfront get-invalidation \
+              --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --id "$id" \
+              --query 'Invalidation.Status' --output text)
+            case "$status" in
+              Completed) echo "CloudFront invalidation $id completed"; break ;;
+              InProgress) ;;
+              *) echo "::error::Unexpected status $status for invalidation $id"; exit 1 ;;
+            esac
+            if (( SECONDS >= deadline )); then
+              echo "::error::Invalidation $id still pending after one hour. Check CloudFront before redeploying."
+              exit 1
+            fi
+            echo "Waiting for invalidation $id ($SECONDS seconds elapsed)"
+            sleep 30
+          done
