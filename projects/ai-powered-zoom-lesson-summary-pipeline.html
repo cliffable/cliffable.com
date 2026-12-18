@@ -201,7 +201,7 @@
 
           <div class="decision">
             <p><strong>Use OpenAI for summary generation</strong></p>
-            <p class="decision-detail"><strong>Why:</strong> In my transcript tests, the selected OpenAI model preserved more of the musical detail and lesson-specific advice.</p>
+            <p class="decision-detail"><strong>Why:</strong> Using the OpenAI API directly meant I could proceed without waiting for Bedrock model access. In my transcript tests, the selected OpenAI model preserved more of the musical detail and lesson-specific advice.</p>
             <p class="decision-detail"><strong>Trade-off:</strong> I depend on an external API and have to manage data processing and billing separately from AWS.</p>
           </div>
 
@@ -215,13 +215,15 @@
         <h2>Challenges</h2>
         <div class="content-block">
           <div class="challenge">
-            <p><strong>Preserving musical detail</strong></p>
-            <p class="challenge-detail">Early models misinterpreted chords and left out playing instructions. I compared summaries against real lesson transcripts and refined the prompt to preserve details such as which finger to use and when to change strumming direction.</p>
+            <p><strong>Restricted model access in Amazon Bedrock</strong></p>
+            <p class="challenge-detail">I originally planned to run the entire application within AWS, but my account couldn’t access any of the OpenAI or Anthropic models offered through Amazon Bedrock. The restriction remains in place after nearly 20 interactions with AWS Support and Sales, who repeatedly referred me back to each other.</p>
+            <p class="challenge-detail">AWS explained that the restriction was intended to limit my spending and that increasing my Bedrock usage could help me qualify for access. AWS gave me no spending threshold or timeframe. I would have had to keep paying for models that didn’t meet my requirements without knowing when, or even whether, access would change.</p>
+            <p class="challenge-detail">I integrated directly with the OpenAI API and kept the existing AWS infrastructure for orchestration, processing, monitoring and email delivery.</p>
           </div>
 
           <div class="challenge">
-            <p><strong>Identifying pupils reliably</strong></p>
-            <p class="challenge-detail">Zoom speaker labels don’t always identify the pupil. I moved the fallback name check into the same OpenAI request that generates the notes. This removed a separate inference call, the remaining Amazon Bedrock dependency and two IAM policies. If the name is still uncertain, the email uses a generic subject.</p>
+            <p><strong>Preserving musical detail</strong></p>
+            <p class="challenge-detail">Early models misinterpreted chords and left out playing instructions. I compared summaries against real lesson transcripts and refined the prompt to preserve details such as which finger to use and when to change strumming direction.</p>
           </div>
 
           <div class="challenge">
