@@ -167,6 +167,20 @@
               and www addresses of each secondary domain.
             </p>
           </div>
+
+          <div class="challenge">
+            <p><strong>GitHub Actions reported success while CloudFront was still serving an older page</strong></p>
+            <p class="challenge-detail">
+              A new link still appeared as plain text after a successful deployment. I matched the invalidation ID in the
+              GitHub Actions log to a request still in progress in CloudFront. The workflow finished as soon as CloudFront
+              accepted the request.
+            </p>
+            <p class="challenge-detail">
+              I updated the workflow to check that request every 30 seconds and report success only when CloudFront
+              confirms completion. If the request is still pending after an hour, the workflow fails.
+              On the first test, the wait took just over five minutes.
+            </p>
+          </div>
         </div>
 
         <h2>Deployment Automation</h2>
