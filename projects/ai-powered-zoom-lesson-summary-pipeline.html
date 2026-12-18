@@ -86,24 +86,14 @@
 
         <div class="content-block">
           <p>
-            I needed a way to automatically generate concise, accurate and personalised lesson summaries for pupils of
-            <a href="https://cliffsmithguitarlessons.co.uk/" target="_blank" rel="noopener noreferrer">Cliff Smith Guitar Lessons</a>,
-            my online guitar teaching business.
+            I wanted pupils at
+            <a href="https://cliffsmithguitarlessons.co.uk/" target="_blank" rel="noopener noreferrer">Cliff Smith Guitar Lessons</a>
+            to receive concise, personalised notes after each lesson, with clear instructions on what to practise and how.
           </p>
 
           <p>
-            The summaries needed to capture the technical details of each lesson and give pupils clear guidance on
-            what to practise and how to practise it.
-          </p>
-
-          <p>
-            Zoom's built-in AI Companion summaries were long and repetitive, often including social conversation
-            and meeting logistics while omitting important musical and technical instructions.
-          </p>
-
-          <p>
-            Despite spending several hours exploring Zoom's customisation options, including creating custom templates
-            and attempting a subscription upgrade, I was unable to configure the service to meet these requirements.
+            Even with custom templates, Zoom’s AI Companion often included social conversation and meeting logistics
+            while leaving out important musical details.
           </p>
         </div>
 
@@ -138,15 +128,13 @@
 
           <p>
             The Python application runs in AWS Europe (London), using an event-driven serverless architecture.
-            Zoom still handles meetings and transcription. Building the rest of the pipeline gave me control over
-            the AI model, prompt, formatting and delivery. The trade-off is that I maintain the application and its integrations.
           </p>
 
           <ul>
             <li>A Zoom transcript-completed webhook triggers a Lambda function that places the meeting identifiers on an Amazon SQS queue.</li>
-            <li>A second Lambda function retrieves the transcript through the Zoom API and extracts the pupil name from speaker labels where possible. A single OpenAI request generates the notes and provides fallback name identification.</li>
+            <li>A second Lambda function retrieves the transcript through the Zoom API and extracts the pupil name from speaker labels where possible. The processor sends the transcript to OpenAI to generate the notes.</li>
             <li>AWS Secrets Manager stores Zoom OAuth credentials and the OpenAI API key.</li>
-            <li>Amazon SES emails the generated notes to the teacher for review before forwarding to the pupil.</li>
+            <li>Amazon SES emails the generated notes to me for review.</li>
             <li>Persistent processing failures are transferred to a dead-letter queue (DLQ), monitored by CloudWatch with email alerts through Amazon SNS.</li>
           </ul>
 
@@ -211,6 +199,35 @@
             </p>
           </div>
 
+          <div class="decision">
+            <p><strong>Use OpenAI for summary generation</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> In my transcript tests, the selected OpenAI model preserved more of the musical detail and lesson-specific advice.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> I depend on an external API and have to manage data processing and billing separately from AWS.</p>
+          </div>
+
+          <div class="decision">
+            <p><strong>Review each summary before sending it</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> I can correct inaccurate musical advice and check that the notes are going to the right pupil.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> Pupils have to wait until I’ve reviewed and forwarded the email.</p>
+          </div>
+        </div>
+
+        <h2>Challenges</h2>
+        <div class="content-block">
+          <div class="challenge">
+            <p><strong>Preserving musical detail</strong></p>
+            <p class="challenge-detail">Early models misinterpreted chords and left out playing instructions. I compared summaries against real lesson transcripts and refined the prompt to preserve details such as which finger to use and when to change strumming direction.</p>
+          </div>
+
+          <div class="challenge">
+            <p><strong>Identifying pupils reliably</strong></p>
+            <p class="challenge-detail">Zoom speaker labels don’t always identify the pupil. I moved the fallback name check into the same OpenAI request that generates the notes. This removed a separate inference call, the remaining Amazon Bedrock dependency and two IAM policies. If the name is still uncertain, the email uses a generic subject.</p>
+          </div>
+
+          <div class="challenge">
+            <p><strong>Keeping summaries concise</strong></p>
+            <p class="challenge-detail">Short summaries lost useful instructions and longer ones became repetitive. I set a limit of 1,100 words with no minimum. Python checks the JSON structure and word count. If the summary is too long, the processor requests one shorter version and rejects any invalid or still oversized result.</p>
+          </div>
         </div>
 
         <!-- AI MODEL EVALUATION -->
@@ -223,21 +240,21 @@
             technical detail, readability and inference cost over generic benchmarks.
           </p>
 
-          <ul>
-            <li><strong>Amazon Nova Lite:</strong> Insufficient accuracy for specialist lesson summaries; later used for fallback pupil identification.</li>
-            <li><strong>Amazon Nova 2 Lite:</strong> Improved on Nova Lite but remained unreliable.</li>
-            <li><strong>Amazon Nova Pro:</strong> The initial summary-generation benchmark, but still made errors in chord interpretation and the context of technical advice.</li>
-            <li><strong>Amazon Ergo 1.0:</strong> Tested for inference and Lambda integration; not formally benchmarked against the other models.</li>
-            <li><strong>OpenAI GPT-6.1 Terra:</strong> Evaluated alongside Sol in Playground comparisons.</li>
-            <li><strong>OpenAI GPT-6.2 Sol:</strong> Selected for production with medium reasoning effort. Manual comparisons showed better preservation of lesson-specific instructions and musical detail, although omissions remained possible.</li>
-          </ul>
-
-          <p>
-            On 15 December 2026, fallback pupil identification was consolidated into the existing OpenAI request.
-            This removed the remaining Bedrock dependency, separate inference call and two redundant IAM policies.
-            If neither speaker labels nor AI reliably identify the pupil, the email uses a generic subject.
-          </p>
-
+          <div class="comparison-table-wrapper">
+            <table class="comparison-table" style="min-width: 0" aria-label="AI model evaluation">
+              <thead>
+                <tr><th scope="col" style="width: 34%">Model</th><th scope="col" style="width: 66%">Findings from lesson transcripts</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Amazon Nova Lite</th><td style="text-align: left; font-weight: normal">Missed musical details. I later used it for fallback pupil identification.</td></tr>
+                <tr><th scope="row">Amazon Nova 2 Lite</th><td style="text-align: left; font-weight: normal">Improved on Nova Lite but still produced inconsistent summaries.</td></tr>
+                <tr><th scope="row">Amazon Nova Pro</th><td style="text-align: left; font-weight: normal">Misinterpreted some chords and the context of technical advice.</td></tr>
+                <tr><th scope="row">Amazon Ergo 1.0</th><td style="text-align: left; font-weight: normal">Worked with Lambda, but token usage was excessive for a lesson summary. One test used about 41,800 input tokens and 29,100 output tokens. I didn’t formally benchmark Ergo against the other models.</td></tr>
+                <tr><th scope="row">OpenAI GPT-6.1 Terra</th><td style="text-align: left; font-weight: normal">I compared its summaries with Sol’s in the OpenAI Playground.</td></tr>
+                <tr><th scope="row">OpenAI GPT-6.2 Sol</th><td style="text-align: left; font-weight: normal">Selected for production with medium reasoning effort. It preserved lesson-specific instructions best in my manual comparisons, though omissions remain possible.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <!-- PROMPT ENGINEERING -->
@@ -263,14 +280,6 @@
 
           <p>
             Only relevant headings are included. Practice instructions appear within their subject sections, using bullets and nested bullets for multi-step exercises rather than a separate, repetitive action list.
-          </p>
-
-          <p>
-            Different summary lengths were tested to find a balance between preserving useful musical detail and producing a document pupils would be likely to read. Shorter outputs risked losing important instructions; longer outputs recreated the original problem.
-          </p>
-
-          <p>
-            The final design specifies a maximum of 1,100 words with no minimum. Python validates the JSON structure and word count, requesting one shorter regeneration if necessary and rejecting invalid or still over-length output.
           </p>
 
         </div>
@@ -346,7 +355,14 @@
         <div class="content-block">
 
           <p>
-            The application is operational in production, replacing generic meeting summaries with specialist guitar lesson notes in my existing teaching workflow. It automates transcript processing and email delivery while retaining teacher oversight.
+            I now use the pipeline in my daily teaching. My pupils have told me they’re very happy with the summaries.
+            Having a personalised record of what we covered and how to practise it has added real value to the service
+            I offer between lessons.
+          </p>
+
+          <p>
+            A typical lesson takes one AI request to generate the notes. The pipeline validates the result, handles
+            retries and alerts me to persistent failures. I review the notes before sending them to the pupil.
           </p>
 
           <div class="project-architecture">
@@ -373,12 +389,9 @@
         <div class="content-block">
 
           <ul>
-            <li>Monitor production usage and establish average monthly operating costs.</li>
-            <li>Continue refining summary accuracy, relevance and consistency.</li>
-            <li>Reassess model selection as new AI models become available.</li>
-            <li>Consider sending summaries directly to pupils once accuracy
-              and consistency have been demonstrated, with reliable
-              verification of pupil identity and email address.</li>
+            <li>Establish the average monthly operating cost.</li>
+            <li>Measure summary accuracy and the time saved per lesson.</li>
+            <li>Evaluate direct delivery once I can reliably verify each pupil’s identity and email address.</li>
           </ul>
 
         </div>
