@@ -47,12 +47,12 @@
       <div class="container">
         <h1>WordPress on AWS Lightsail</h1>
 
-        <p class="project-date">Completed January 2026 · Updated September 2026</p>
+        <p class="project-date">Completed January 2026 · Updated December 2026</p>
 
         <p>
-          This project documents the migration of a live WordPress business website to AWS Lightsail, including DNS,
-          SSL, static IP configuration, backup design, a production incident, and the redesign of the recovery strategy
-          using automated snapshots.
+          I moved my guitar teaching website from managed WordPress hosting to Amazon Lightsail.
+          In November 2026, hosting cost about 81% less than my previous monthly fee. A failed restore
+          test changed how I back up the site and check that I can recover it.
         </p>
         <div class="tags">
           <div class="badge-row">
@@ -79,50 +79,20 @@
 
         <div class="content-block">
           <p>
-            I needed to migrate the website for
+            I wanted to reduce hosting costs for
             <a href="https://cliffsmithguitarlessons.co.uk" target="_blank" rel="noopener noreferrer">Cliff Smith Guitar Lessons</a>,
-            my online guitar teaching business, from managed hosting to AWS to reduce monthly hosting costs and gain
-            greater control over the underlying infrastructure.
-          </p>
-
-          <p>
-            As a live production website supporting an active business, the migration needed to minimise disruption
-            while preserving HTTPS connectivity, email services and existing redirects.
-          </p>
-
-          <p>
-            The infrastructure also needed to be secure, reliable and recoverable, while remaining straightforward
-            enough for me to maintain independently.
+            my online teaching business, and take direct control of the server. I needed to keep downtime
+            to a minimum, preserve HTTPS, redirects and email delivery, and be able to maintain the site myself.
           </p>
         </div>
 
         <h2 id="solution">Solution</h2>
-
         <div class="content-block">
-          <p>
-            I migrated the WordPress website to Amazon Lightsail in the London region, configuring a static IP address,
-            DNS records and SSL certificates to maintain secure access to the existing domain.
-          </p>
-
-          <p>
-            As the requirements of the production environment evolved, I extended the architecture to include Amazon
-            CloudFront and AWS WAF for content delivery and protection against malicious traffic, consolidating domain
-            and DNS management in Amazon Route 53.
-          </p>
-
-          <p>
-            I implemented an automated backup strategy using Lightsail snapshots, AWS Lambda and Amazon EventBridge,
-            alongside external health checks, Amazon CloudWatch alarms and Amazon SNS email notifications.
-          </p>
-
-          <p>
-            The resulting architecture provides a secure, monitored and recoverable hosting environment at a
-            substantially lower monthly cost than the previous managed hosting service.
-          </p>
+          <p>I migrated WordPress to Amazon Lightsail in London. I later added automated snapshots,
+            external monitoring and email alerts, then put CloudFront and AWS WAF in front of the site.</p>
         </div>
 
-        <h2>Architecture (Initial Design)</h2>
-
+        <h2>Architecture — January 2026</h2>
         <div class="content-block">
           <div class="project-architecture">
             <a href="../assets/images/projects/csgl-lightsail-wordpress/csgl-lightsail-architecture.png"
@@ -132,74 +102,68 @@
                 class="architecture-diagram">
             </a>
           </div>
-
-          <p>
-            The website originally ran on an Amazon Lightsail instance in the London region using a Bitnami WordPress
-            stack, with a static IP, DNS and SSL providing a stable HTTPS endpoint.
-          </p>
-
-          <p>
-            The original recovery model combined Lightsail snapshots with S3-based backups. Lightsail kept the
-            production stack simple and cost-effective without the overhead of a more complex EC2-based architecture.
-          </p>
+          <p>I started with a Bitnami WordPress instance, a static IP and an SSL certificate for the existing domain. I combined Lightsail snapshots with separate backups of the database and WordPress content in Amazon S3.</p>
         </div>
 
         <h2>Key Decisions</h2>
-
         <div class="content-block">
           <div class="decision">
-            <p><strong>Use Amazon Lightsail instead of a fully custom EC2-based architecture</strong></p>
-            <p class="decision-detail"><strong>Why:</strong> Lightsail provided a fast, simple way to deploy a
-              production-ready WordPress environment with predictable monthly cost and minimal setup overhead.</p>
-            <p class="decision-detail"><strong>Trade-off:</strong> Reduced flexibility compared to a custom architecture
-              using EC2, ALB and RDS, and less control over scaling and infrastructure design.</p>
+            <p><strong>Choose Lightsail over a custom EC2 architecture</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> The predictable monthly price and simple setup suited a small WordPress site.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> I had less flexibility to scale the web and database tiers independently.</p>
           </div>
 
           <div class="decision">
-            <p><strong>Attach a static IP to ensure a stable public endpoint</strong></p>
-            <p class="decision-detail"><strong>Why:</strong> A fixed IP simplifies DNS configuration and ensures the
-              site remains reachable even if the underlying instance is restarted or replaced.</p>
-            <p class="decision-detail"><strong>Trade-off:</strong> Introduces a small amount of additional
-              infrastructure management and dependency on correct IP association.</p>
+            <p><strong>Attach a static IP address</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> I could move the public IP to a replacement instance without waiting for DNS changes to propagate.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> I had to coordinate the switch and verify that the replacement was ready to serve traffic.</p>
           </div>
 
           <div class="decision">
-            <p><strong>Implement an initial layered backup strategy using snapshots and S3</strong></p>
-            <p class="decision-detail"><strong>Why:</strong> The initial design combined Lightsail snapshots with S3
-              backups to provide redundancy and support recovery from both instance-level and application-level
-              failures.</p>
-            <p class="decision-detail"><strong>Trade-off:</strong> Adds operational overhead and requires ongoing
-              validation to ensure backups are usable.</p>
+            <p><strong>Replace partial S3 backups with instance snapshots</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> I could restore the server configuration, application and database together.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> Snapshots incur storage costs and make individual file recovery less convenient.</p>
           </div>
 
           <div class="decision">
-            <p><strong>Maintain direct control of DNS during migration</strong></p>
-            <p class="decision-detail"><strong>Why:</strong> Managing DNS directly allowed precise control over cutover
-              timing and ensured that web traffic, SSL validation, and email records were handled correctly.</p>
-            <p class="decision-detail"><strong>Trade-off:</strong> Increased complexity during migration and a higher
-              risk of misconfiguration if not handled carefully.</p>
+            <p><strong>Automate long-term snapshot retention</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> Weekly snapshots let me go back further than the seven daily snapshots if a problem took time to surface.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> I had to maintain the schedule, Lambda permissions and failure alerts.</p>
+          </div>
+
+          <div class="decision">
+            <p><strong>Put CloudFront and AWS WAF in front of WordPress</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> I could restrict direct access to the origin and filter malicious requests before they reached WordPress.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> Caching and firewall rules require testing against legitimate WordPress activity, especially in the admin area.</p>
+          </div>
+
+          <div class="decision">
+            <p><strong>Keep a single production instance</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> One instance kept costs and maintenance manageable for my business.</p>
+            <p class="decision-detail"><strong>Trade-off:</strong> The instance remains a single point of failure. If it fails, the site can be offline while I restore service.</p>
           </div>
         </div>
 
         <h2>Challenges</h2>
-
         <div class="content-block">
           <div class="challenge">
-            <p><strong>Preserving DNS and email behaviour during migration</strong></p>
-            <p class="challenge-detail">
-              Migrating the site required more than moving the web server. DNS changes had to preserve existing MX, SPF,
-              DKIM and DMARC records to avoid disrupting email delivery. This required careful validation before and
-              after cutover to ensure both the website and email services continued to function correctly.
-            </p>
+            <p><strong>Failed restore test</strong></p>
+            <p class="challenge-detail">The S3 backup left me rebuilding parts of the server manually. I switched to testing full snapshots on a separate instance.</p>
           </div>
 
           <div class="challenge">
-            <p><strong>Managing a self-hosted WordPress stack on AWS</strong></p>
-            <p class="challenge-detail">
-              Moving away from managed hosting introduced responsibility for server updates, SSL configuration,
-              redirects and recovery planning. While this provided greater control and significantly reduced cost, it
-              also required a deeper understanding of the underlying Bitnami and Apache configuration.
-            </p>
+            <p><strong>Migration size limits</strong></p>
+            <p class="challenge-detail">A plugin’s size limit blocked the initial restore. I used Duplicator to move the full site to the new instance.</p>
+          </div>
+
+          <div class="challenge">
+            <p><strong>Memory exhaustion</strong></p>
+            <p class="challenge-detail">The 1 GB instance ran out of memory. I added swap space and later upgraded to 2 GB after monitoring detected another outage.</p>
+          </div>
+
+          <div class="challenge">
+            <p><strong>Blocked WordPress admin requests</strong></p>
+            <p class="challenge-detail">AWS WAF blocked legitimate admin actions during production testing. I tuned the managed rules to allow those requests.</p>
           </div>
         </div>
 
@@ -235,117 +199,43 @@
         </div>
 
         <h2>Production Architecture — May 2026</h2>
-
         <div class="content-block">
           <div class="project-architecture">
             <a href="../assets/images/projects/csgl-lightsail-wordpress/csgl-lightsail-production-architecture.png"
               class="lightbox-trigger">
               <img width="3999" height="2250" loading="lazy" src="../assets/images/projects/csgl-lightsail-wordpress/csgl-lightsail-production-architecture.png"
-                alt="Current AWS Lightsail WordPress production architecture with monitoring, automated snapshots, rollback recovery and alerting"
+                alt="May 2026 AWS Lightsail WordPress production architecture with monitoring, automated snapshots, rollback recovery and alerting"
                 class="architecture-diagram">
             </a>
           </div>
-
-          <p>
-            By May 2026, the architecture had evolved to include automated snapshots, external health checks,
-            CloudWatch monitoring, SNS alerts and a tested recovery workflow.
-          </p>
-
-          <p>
-            The WordPress site remained on Lightsail in eu-west-2, with a separate recovery instance allowing
-            snapshots to be restored and tested before production cutover.
-          </p>
+          <p>I restored snapshots to a separate Lightsail instance so I could test the recovered site before moving production traffic to it. External health checks and email alerts gave me a way to detect outages.</p>
         </div>
 
-        <h2>Recovery & Backup Strategy</h2>
-
+        <h2>Recovery &amp; Backup Strategy</h2>
         <div class="content-block">
-          <p>
-            The original S3-based backup system was replaced with a snapshot-based recovery strategy using Amazon
-            Lightsail.
-          </p>
-
-          <p><strong>New approach:</strong></p>
-          <ul>
-            <li>Daily automatic snapshots (7-day rolling window — automatic snapshots in Lightsail are limited to 7
-              days)</li>
-            <li>Weekly automated snapshots via Lambda (12-month retention, to bypass the above limitation)</li>
-          </ul>
-
-          <p>
-            An EventBridge schedule triggers a Lambda function to create weekly snapshots, with CloudWatch monitoring
-            and SNS email alerts for failure detection.
-          </p>
+          <p>Lightsail keeps seven daily automatic snapshots. For longer-term recovery, Amazon EventBridge schedules a Lambda function to create weekly snapshots, which I retain for 12 months. CloudWatch monitors the automation and Amazon SNS sends failure alerts.</p>
         </div>
 
         <h2>Platform Migration</h2>
-
         <div class="content-block">
-          <p>
-            After AWS announced the retirement of Bitnami-packaged Lightsail blueprints, the site was migrated from the
-            older Bitnami WordPress stack to the official AWS Lightsail WordPress blueprint.
-          </p>
-
-          <p><strong>Migration approach:</strong></p>
-          <ul>
-            <li>Built a new official Lightsail WordPress instance in eu-west-2</li>
-            <li>Migrated the full WordPress site using Duplicator after plugin size limits blocked the initial restore
-              method</li>
-            <li>Reattached the existing production static IP to avoid DNS propagation and preserve mail-related DNS
-              behaviour</li>
-            <li>Reconfigured HTTPS manually using Certbot after Lightsail SSL validation issues</li>
-            <li>Updated the backup Lambda target and verified snapshot automation on the new instance</li>
-          </ul>
-
-          <p>
-            The migration preserved the live domain, email, SSL and recovery systems while moving production onto
-            the official AWS Lightsail WordPress blueprint.
-          </p>
-
+          <p>When AWS announced the retirement of the Bitnami blueprint, I moved the site to the official Lightsail WordPress blueprint in London. I reattached the static IP, leaving the existing DNS and mail records intact. After certificate validation problems, I configured HTTPS manually with Certbot.</p>
+          <p>I updated the backup Lambda function to target the new instance and verified that it created snapshots successfully.</p>
         </div>
 
-        <h2>Monitoring & Operational Stability</h2>
-
+        <h2>Monitoring &amp; Operational Stability</h2>
         <div class="content-block">
-
-          <p>
-            After migration, the production site experienced intermittent instability caused by memory pressure on
-            the 1 GB Lightsail instance, which had no swap configured.
-          </p>
-
-          <p><strong>Operational improvements implemented:</strong></p>
-
-          <ul>
-            <li>Configured a persistent 1 GB swap file for improved stability under memory pressure</li>
-            <li>Implemented Route 53 HTTPS health checks for external uptime monitoring</li>
-            <li>Added CloudWatch alarms and SNS email notifications for outage detection</li>
-            <li>Added Lightsail alarms for CPU utilisation, burst capacity and status check failures</li>
-            <li>Validated end-to-end alerting using a real Apache outage test</li>
-          </ul>
-
-          <p>
-            Shortly after deployment, the monitoring system detected a genuine production outage caused by memory
-            exhaustion. Further investigation and capacity analysis eventually led to an upgrade from 1 GB to 2 GB.
-          </p>
-
+          <p>I configured a persistent 1 GB swap file and added Lightsail alarms for CPU utilisation, burst capacity and failed status checks. A Route 53 HTTPS health check monitored the public site independently of the server.</p>
+          <p>I tested the full alert path by deliberately stopping Apache. The same monitoring later detected a real outage caused by memory exhaustion, prompting the capacity review.</p>
           <p>
             The incidents also prompted a wider review of WordPress security and infrastructure.
             <a href="../engineering-notes/a-wordpress-infrastructure-review.html">
               Read: A WordPress Infrastructure Review →
             </a>
           </p>
-
         </div>
 
-        <h2>Project Update — September 2026</h2>
-
+        <h2>Production Architecture — September 2026</h2>
         <div class="content-block">
-
-          <p>
-            Following further production instability and sustained automated login attempts, the architecture was
-            extended to reduce direct exposure of the WordPress server.
-          </p>
-
           <div class="project-architecture">
             <a href="../assets/images/engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf/csgl-production-architecture-cloudfront-waf.png"
               class="lightbox-trigger">
@@ -355,78 +245,68 @@
                 class="architecture-diagram">
             </a>
           </div>
-
-          <p>
-            Domain and DNS management are now consolidated in Route 53, with public traffic passing through
-            CloudFront and AWS WAF. The Lightsail origin is protected against direct access using a dedicated
-            origin hostname and secret CloudFront header. WAF managed rules were tuned after production
-            testing identified legitimate WordPress admin requests being blocked.
-          </p>
-
-          <p>
-            Monitoring was also extended with an application-level Route 53 health check and a separate
-            CloudFront 5xx error-rate alarm, integrated with CloudWatch and SNS. End-to-end alerting was
-            validated using controlled failure testing.
-          </p>
-
+          <p>Sustained automated login attempts prompted me to change how traffic reaches WordPress. I consolidated DNS management in Route 53 and routed public traffic through CloudFront and AWS WAF. I configured a dedicated origin hostname and a secret header to restrict direct access to Lightsail.</p>
+          <p>I added an application-level Route 53 health check and a separate CloudFront 5xx error-rate alarm. Controlled failures confirmed that alerts reached me through CloudWatch and SNS.</p>
           <p>
             <a href="../engineering-notes/migrating-a-production-wordpress-site-to-cloudfront-and-aws-waf.html">
               Read: Migrating a Production WordPress Site to CloudFront and AWS WAF →
             </a>
           </p>
-
         </div>
 
         <h2>Cost</h2>
-
         <div class="content-block">
-
-          <p><strong>Current production infrastructure cost:</strong> approximately $23–24/month including tax</p>
-
-          <ul>
-            <li>Lightsail → $17.95/month</li>
-            <li>Route 53 → $1.60/month</li>
-            <li>S3 → ~$0.01/month</li>
-            <li>CloudFront, CloudWatch, Lambda and SNS → currently within free or included usage</li>
-          </ul>
-
-          <p>
-            The September 2026 AWS bill was $19.56 before tax, or $23.48 including tax.
-            This reflects the evolved production architecture, including the larger 2 GB Lightsail instance,
-            snapshots, DNS and monitoring infrastructure.
-          </p>
-
-          <p><strong>Previous managed hosting cost:</strong> £94.80/month (incl. VAT)</p>
-
-          <p>
-            Although the AWS cost has increased as the architecture has developed, it remains substantially
-            lower than the previous managed hosting service while providing greater control over hosting,
-            monitoring, recovery and security.
-          </p>
-
+          <p>In November 2026, my estimated website hosting cost was £17.69 including VAT.
+            That’s an <strong>81% reduction</strong> compared with my previous managed hosting fee.</p>
+          <div class="comparison-table-wrapper">
+            <table class="comparison-table" style="min-width: 0" aria-label="Hosting costs including VAT">
+              <thead>
+                <tr>
+                  <th scope="col" style="width: 40%">Hosting</th>
+                  <th scope="col" style="width: 29%">Monthly</th>
+                  <th scope="col" style="width: 31%">Annualised</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Managed WordPress</th><td>£94.80</td><td>£1,137.60</td></tr>
+                <tr><th scope="row">AWS</th><td>£17.69</td><td>£212.28</td></tr>
+                <tr><th scope="row">Saving</th><td>£77.11</td><td>£925.32</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>I used the exchange rate on my November AWS invoice and excluded Amazon Bedrock testing for
+            the lesson summary application and its share of VAT. I included the full Secrets Manager charge
+            because the service may be shared. The annual figures assume November’s costs continue for 12 months.</p>
         </div>
 
         <h2>Outcome</h2>
-
         <div class="content-block">
-
-          <p>
-            The project successfully moved a live business website from managed hosting to AWS and developed into
-            a production platform with automated recovery, monitoring and security controls.
-          </p>
-
-          <ul>
-            <li>Production WordPress hosting on AWS Lightsail</li>
-            <li>Substantially lower hosting cost than the previous managed hosting service</li>
-            <li>Automated snapshots and tested recovery workflows</li>
-            <li>Route 53 health checks, CloudWatch monitoring and SNS alerts</li>
-            <li>Migration from the deprecated Bitnami stack to the official Lightsail WordPress blueprint</li>
-            <li>Domain and DNS management consolidated in Route 53</li>
-            <li>CloudFront and AWS WAF added to protect the production site</li>
-          </ul>
-
+          <p>I reduced monthly hosting costs by about 81% while taking responsibility for updates, security
+            and recovery. The site continues to support my teaching business.</p>
+          <p>I’ve tested recovery on a separate instance and seen the monitoring detect a genuine production outage.</p>
         </div>
 
+        <h2>Lessons Learned</h2>
+        <div class="content-block">
+          <p>The most useful recovery test was trying to bring the site back on a fresh instance. That exposed
+            a gap I couldn’t see by checking whether the backup files existed. I now apply the same principle
+            to monitoring by checking whether a visitor can load the site as well as whether the server is running.</p>
+        </div>
+
+        <h2>Next Steps</h2>
+        <div class="content-block">
+          <h3>Website redesign</h3>
+          <p>The WordPress theme is no longer maintained and pages are loading slowly. I plan to redesign
+            the site to improve performance and simplify maintenance while preserving existing content,
+            URLs and search visibility.</p>
+          <h3>Evaluate serverless hosting</h3>
+          <p>Before choosing a replacement theme, I’ll compare WordPress with a static site on Amazon S3
+            and CloudFront. I want to find out whether static hosting would be faster, cheaper and easier to maintain.</p>
+          <p>I’ll compare page load times, running costs, security and the work involved in publishing updates.
+            I’ll also assess how to migrate contact forms and embedded videos and preserve existing search rankings.</p>
+        </div>
+
+      </div>
     </section>
   </main>
 
