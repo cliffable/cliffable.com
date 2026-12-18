@@ -50,9 +50,9 @@
         <p class="project-date">Completed January 2026 · Updated December 2026</p>
 
         <p>
-          I moved my guitar teaching website from managed WordPress hosting to Amazon Lightsail.
-          In November 2026, hosting cost about 81% less than my previous monthly fee. A failed restore
-          test changed how I back up the site and check that I can recover it.
+          I migrated my guitar teaching website from managed WordPress hosting to Amazon Lightsail,
+          cutting monthly hosting costs by 81%. Over time, I automated backups, expanded monitoring
+          and strengthened the site’s security.
         </p>
         <div class="tags">
           <div class="badge-row">
@@ -138,8 +138,8 @@
           </div>
 
           <div class="decision">
-            <p><strong>Keep a single production instance</strong></p>
-            <p class="decision-detail"><strong>Why:</strong> One instance kept costs and maintenance manageable for my business.</p>
+            <p><strong>Run WordPress on one Lightsail instance instead of several behind a load balancer</strong></p>
+            <p class="decision-detail"><strong>Why:</strong> One instance kept hosting costs down and meant I only had one WordPress server to maintain.</p>
             <p class="decision-detail"><strong>Trade-off:</strong> The instance remains a single point of failure. If it fails, the site can be offline while I restore service.</p>
           </div>
         </div>
@@ -274,9 +274,6 @@
               </tbody>
             </table>
           </div>
-          <p>I used the exchange rate on my November AWS invoice and excluded Amazon Bedrock testing for
-            the lesson summary application and its share of VAT. I included the full Secrets Manager charge
-            because the service may be shared. The annual figures assume November’s costs continue for 12 months.</p>
         </div>
 
         <h2>Outcome</h2>
