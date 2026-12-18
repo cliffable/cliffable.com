@@ -3,6 +3,23 @@
 
 <head>
   <!--
+    Project writing standard
+    Keep the following order where possible. Remove unused optional sections,
+    including their headings, so they stay out of the page navigation.
+
+    Required      Project title, completion date, summary and badges
+    Required      Requirement
+    Required      Solution
+    If applicable Architecture
+    Required      Key Decisions — pair each Why with a Trade-off
+    Required      Challenges — describe the problem, difficulty and resolution
+    If useful     Implementation
+    If useful     Testing and Validation
+    If applicable Cost
+    Required      Outcome
+    Optional      Lessons Learned — include only new insights
+    Optional      Next Steps — include only genuine plans
+
     Publishing checklist
     1. Copy into /projects/ with a unique lowercase, hyphenated filename.
        Edit the copy. Keep the template itself excluded from search results.
@@ -104,7 +121,7 @@
           </p>
         </div>
 
-        <!-- ARCHITECTURE -->
+        <!-- Architecture, where applicable -->
         <h2>Architecture</h2>
 
         <div class="content-block">
@@ -116,11 +133,7 @@
           </div>
 
           <p>
-            [High-level system description.]
-          </p>
-
-          <p>
-            [Why this architecture was chosen.]
+            [Walk through the diagram. Explain how the components work together.]
           </p>
         </div>
 
@@ -151,20 +164,32 @@
           <div class="challenge">
             <p><strong>[Challenge]</strong></p>
             <p class="challenge-detail">
-              [Problem → difficulty → solution]
+              [What went wrong, why was it difficult and how did you resolve it?]
             </p>
           </div>
 
           <div class="challenge">
             <p><strong>[Challenge]</strong></p>
             <p class="challenge-detail">
-              [Problem → difficulty → solution]
+              [What went wrong, why was it difficult and how did you resolve it?]
             </p>
           </div>
 
         </div>
 
-        <!-- COST -->
+        <!-- Optional when the build process adds useful detail -->
+        <h2>Implementation</h2>
+        <div class="content-block">
+          <p>[Which steps mattered most when putting the design into practice?]</p>
+        </div>
+
+        <!-- Optional when testing provides useful evidence -->
+        <h2>Testing and Validation</h2>
+        <div class="content-block">
+          <p>[What did you test, what did you expect and what actually happened?]</p>
+        </div>
+
+        <!-- Cost, where applicable -->
         <h2>Cost</h2>
 
         <div class="content-block">
@@ -204,12 +229,18 @@
           </p>
         </div>
 
-        <!-- NEXT STEPS -->
+        <!-- Optional when the lesson adds something beyond the decisions and challenges -->
+        <h2>Lessons Learned</h2>
+        <div class="content-block">
+          <p>[What did you learn that would change how you approach a similar project?]</p>
+        </div>
+
+        <!-- Optional when there is a genuine follow-up planned -->
         <h2>Next Steps</h2>
 
         <div class="content-block">
           <p>
-            [Future improvements, scaling, automation, redesign.]
+            [What do you plan to do next, and why?]
           </p>
         </div>
 
