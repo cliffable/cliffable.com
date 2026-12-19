@@ -310,22 +310,15 @@
                     easier to understand and maintain.
                 </p>
 
-                <h2>Conclusion</h2>
+                <h2>Outcome</h2>
 
                 <p>
-                    What looked like a simple redirect task became a useful lesson in how DNS, SSL certificates,
-                    CloudFront and S3 fit together on AWS.
+                    Consolidating domain registration, DNS and certificate management within a dedicated AWS account
+                    simplified administration and separated production infrastructure from my training environment.
                 </p>
 
                 <p>
-                    S3 redirect buckets handled the redirect response, but CloudFront and ACM were required to make the
-                    redirects work properly over HTTPS for custom domains.
-                </p>
-
-                <p>
-                    Consolidating the domains into the Cliffable AWS account also made the platform cleaner. Training
-                    resources now live separately from production infrastructure, while the close integration between
-                    Route 53, ACM and CloudFront simplified ongoing management.
+                    All secondary domains now redirect securely to cliffable.com over HTTPS.
                 </p>
 
                 <!-- RELATED PROJECT -->
