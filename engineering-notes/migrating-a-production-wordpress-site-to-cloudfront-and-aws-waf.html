@@ -459,21 +459,21 @@ ServerAlias origin.cliffsmithguitarlessons.co.uk</code></pre>
                     <li>Application health and CloudFront 5xx monitoring integrated with CloudWatch and SNS</li>
                 </ul>
 
-                <h2>Conclusion</h2>
+                <h2>Outcome</h2>
 
                 <p>
-                    This work extended an existing production architecture rather than rebuilding it from scratch.
-                    The existing WordPress, monitoring and recovery architecture remained in place
-                    while DNS management, edge security and origin protection were strengthened
-                    around it.
+                    I successfully migrated the production WordPress website to CloudFront and AWS WAF without
+                    disrupting website availability or business email.
                 </p>
 
                 <p>
-                    The main technical lessons were the importance of treating viewer and origin TLS
-                    separately, preventing direct origin bypass, and correctly forwarding viewer
-                    requests when placing a dynamic WordPress application behind CloudFront. Just as
-                    importantly, the migration was staged and tested while the website remained a
-                    live business service.
+                    The migration consolidated DNS management within Route 53, introduced filtering of malicious
+                    traffic, restricted direct access to the origin server and extended monitoring to cover
+                    application health and CloudFront errors.
+                </p>
+
+                <p>
+                    The existing Lightsail instance, backup strategy and recovery procedures remained in place.
                 </p>
 
                 <!-- RELATED PROJECT -->
