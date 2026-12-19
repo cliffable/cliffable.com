@@ -76,6 +76,9 @@ jobs:
           done
           compgen -G "$site/assets/images/thumbnails/*.webp" > /dev/null
 
+      - name: Generate Open Graph previews in the public build
+        run: '"$RUNNER_TEMP/thumbnails/bin/python" .github/social_previews.py "$RUNNER_TEMP/public-site"'
+
       - name: Check live pages for accidental noindex
         run: |
           cd "$RUNNER_TEMP/public-site"
