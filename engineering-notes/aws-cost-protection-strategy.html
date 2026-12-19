@@ -251,19 +251,22 @@
                     deductible accounts.
                 </p>
 
-                <h2>Conclusion</h2>
+                <h2>Outcome</h2>
 
                 <p>
-                    The biggest lesson from this work was that AWS cost management is not just about watching the bill.
-                    Budget alerts are important, but they are detection controls. IAM guardrails add a preventive layer
-                    by stopping selected high-risk actions before they can create charges.
+                    I implemented a consistent cost protection strategy across my AWS accounts, combining monthly
+                    billing audits, budget alerts, regional restrictions and IAM policies to restrict access to
+                    high-cost services and resources.
                 </p>
 
                 <p>
-                    The final setup is intentionally simple: monthly audits, budget alerts, emergency thresholds,
-                    approved-region restrictions and deny policies for services and instance types I do not currently
-                    need. It is not a hard spending cap, but it makes expensive mistakes much harder to make
-                    accidentally.
+                    Testing confirmed that the policies prevented unauthorised regional access and blocked attempts
+                    to launch restricted EC2 instance types.
+                </p>
+
+                <p>
+                    Although these controls cannot enforce a hard spending cap, they reduce the risk of unexpected
+                    charges and provide earlier warning of unusual expenditure.
                 </p>
 
                 <h2>Related project</h2>
