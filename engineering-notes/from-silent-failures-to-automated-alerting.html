@@ -200,33 +200,16 @@
                     AWS resources.
                 </p>
 
-                <h2>What changed most</h2>
+                <h2>Outcome</h2>
 
                 <p>
-                    Before this work, production failures depended on me noticing them manually.
+                    Adding swap improved resilience under memory pressure, while automated monitoring removed my
+                    reliance on manual checks to detect website outages.
                 </p>
 
                 <p>
-                    After adding health checks, alarms and email notifications, the system became capable of reporting
-                    failures automatically.
-                </p>
-
-                <p>
-                    The main improvement was not just technical stability. It was operational awareness.
-                </p>
-
-                <h2>Conclusion</h2>
-
-                <p>
-                    This was a useful reminder that keeping a production site online is not only about the server
-                    running successfully most of the time. It is also about knowing quickly when something has gone
-                    wrong.
-                </p>
-
-                <p>
-                    Adding swap improved resilience under memory pressure, while Route 53 health checks, CloudWatch
-                    alarms, Lightsail alarms and SNS notifications improved visibility. The site moved from silent
-                    failure to monitored operation.
+                    End-to-end testing confirmed that a website failure would trigger an email notification,
+                    enabling a faster response to production incidents.
                 </p>
 
                 <!-- RELATED PROJECT -->
