@@ -173,31 +173,16 @@
                     repository and the main branch.
                 </p>
 
-                <h2>What I learned</h2>
+                <h2>Outcome</h2>
+
                 <p>
-                    This project was my first experience building a real CI/CD deployment workflow using GitHub Actions
-                    and AWS. It reinforced how much operational complexity can be removed with relatively simple
-                    automation.
+                    I can now publish website updates with a single Git push. GitHub Actions automatically
+                    validates and deploys the website to S3 and refreshes the CloudFront cache.
                 </p>
 
                 <p>
-                    It also highlighted the importance of security boundaries in cloud systems. Learning how OIDC trust
-                    relationships, IAM policies and repository restrictions work together gave me a much better
-                    understanding of secure deployment design.
-                </p>
-
-                <p>
-                    Beyond the technical implementation itself, the project changed the way I think about infrastructure
-                    management. Deployments became faster, more repeatable and significantly less stressful than manual
-                    uploads.
-                </p>
-
-                <h2>Conclusion</h2>
-                <p>
-                    Automating deployments removed a large amount of manual operational overhead from the Cliffable
-                    website workflow while also improving security and consistency. It was a relatively small project
-                    technically, but a significant step forward in understanding how modern cloud deployment pipelines
-                    are designed and operated.
+                    Using OpenID Connect eliminated the need to store long-lived AWS credentials in GitHub,
+                    improving deployment security.
                 </p>
 
                 <h2>Related project</h2>
