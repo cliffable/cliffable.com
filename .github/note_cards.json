@@ -33,18 +33,14 @@
     "summary": "How intermittent WordPress outages after a Lightsail migration led to swap configuration, Route 53 health checks, CloudWatch alarms and SNS email notifications for automated failure detection.",
     "topics": "AWS • Monitoring • Operations",
     "src": "/assets/images/engineering-notes/from-silent-failures-to-automated-alerting/cloudwatch-alarm-email-alert.png",
-    "alt": "CloudWatch alarm email notification showing a website down alert",
-    "month_only": "Published May 2026",
-    "full_date": "Published 26 May 2026"
+    "alt": "CloudWatch alarm email notification showing a website down alert"
   },
   "rethinking-backups-after-a-failed-restore": {
     "title": "Rethinking backups after a failed restore",
     "summary": "How a failed WordPress restore test exposed weaknesses in my backup strategy and led to a simpler, recovery-first approach using AWS Lightsail snapshots, Lambda automation and monitoring.",
     "topics": "AWS • Operations • Backups",
     "src": "/assets/images/engineering-notes/rethinking-backups-after-a-failed-restore/csgl-lightsail-production-architecture.png",
-    "alt": "AWS Lightsail backup and recovery architecture diagram",
-    "month_only": "Published May 2026",
-    "full_date": "Published 25 May 2026"
+    "alt": "AWS Lightsail backup and recovery architecture diagram"
   },
   "improving-my-local-development-workflow": {
     "summary": "How Live Server and automatic code formatting improved the speed, structure and efficiency of building Cliffable locally.",
